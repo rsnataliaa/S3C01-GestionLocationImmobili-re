@@ -1,0 +1,36 @@
+package modele.dao;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+
+import modele.*;
+import modele.dao.requetes.Requete;
+import modele.dao.requetes.RequeteSelectDocument;
+
+public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
+
+    @Override
+    public List<Document> findAll() throws SQLException {
+return find(new RequeteSelectDocument());
+    }
+
+@Override
+public void update(Document obj) throws SQLException {
+miseAJour(new RequeteSelectDocument(), obj);
+}
+
+@Override
+    public void create(Document obj) {
+    }
+
+    @Override
+    public void delete(Document obj) throws SQLException {
+    }
+
+    @Override
+    protected Document creerInstance(ResultSet curseur) throws SQLException {
+		// à completer
+        return null;
+    }
+}
