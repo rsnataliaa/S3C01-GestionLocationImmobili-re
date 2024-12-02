@@ -22,6 +22,7 @@ public class ChargeLocation {
 	private String IDChargeBatiment;
 	
 	
+	// TODO À re-travailler (totalCharge = totalChargeEau + montantElec + ...
 	public ChargeLocation(String iDChargeLocation, String dateCharge, int nouvelIndice, int ancienIndice,
 			double consommation, double prixConso, double location, double totalChargeEau, double montantOrdureMenagere,
 			double montantElectricite, double montantEntretien, double totalCharges, double resteACharge,
