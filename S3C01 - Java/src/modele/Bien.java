@@ -6,7 +6,7 @@ public class Bien {
 	private String NumeroFiscal;
 	private double Surface;
 	private String StatutBien;
-	
+
 	private String IDBatiment;
 	private String IDBienAssocie;
 	
@@ -23,5 +23,4 @@ public class Bien {
 	public String getIDBien() {
 		return this.IDBien;
 	}
-
 }

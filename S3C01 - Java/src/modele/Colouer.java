@@ -1,7 +1,5 @@
 package modele;
 
-import java.util.List;
-
 public class Colouer {
 	
 	private String IDContratColoc;
