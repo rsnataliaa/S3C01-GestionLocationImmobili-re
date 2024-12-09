@@ -10,8 +10,9 @@ public class Location extends Bail {
     private Boolean paiementAJour;
     private String IDLocataire;
 
-    public Location(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit, String Statut, Bien bien,
-                    String dateFinBail, String statutActuelBail, String DateDernierLoyer, float paiementAEffectuer, Boolean paiementAJour, Locataire loc) {
+    public Location(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit,
+                    String Statut, Bien bien, String dateFinBail, String statutActuelBail, String DateDernierLoyer,
+                    float paiementAEffectuer, Boolean paiementAJour, Locataire loc) {
         super(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit, Statut, bien);
         this.DateFinBail = dateFinBail;
         this.StatutBail = statutActuelBail;

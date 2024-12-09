@@ -5,26 +5,26 @@ public class ChargeBatiment {
 	private String IDChargeBatiment;
 	private String AnneeCharge;
 	private String FrequenceChargeElec;
-	private double MontantElectricite;
+	private float MontantElectricite;
 	private int TotalCotisationTaxeFonciere;
-	private double MontantOrdureMenagere;
-	private double MontantADeclarer;
-	private double Pourcentage;
-	private double MontantEntretien;
+	private float MontantOrdureMenagere;
+	private float MontantADeclarer;
+	private float Pourcentage;
+	private float MontantEntretien;
 	private String FrequenceChargeEau;
 	private int eauConsommation;
-	private double eauTotalFacture;
-	private double eauMontantBaseCompteur;
-	private double eauPrixMoyenConsommation;
+	private float eauTotalFacture;
+	private float eauMontantBaseCompteur;
+	private float eauPrixMoyenConsommation;
 	private String StatutRegularisationBatiment;
 	
 	private String IDBatiment;
 
 	
 	public ChargeBatiment(String iDChargeBatiment, String anneeCharge, String frequenceChargeElec,
-			double montantElectricite, int totalCotisationTaxeFonciere, double montantOrdureMenagere,
-			double montantADeclarer, double pourcentage, double montantEntretien, String frequenceChargeEau,
-			int eauConsommation, double eauTotalFacture, double eauMontantBaseCompteur, double eauPrixMoyenConsommation,
+			float montantElectricite, int totalCotisationTaxeFonciere, float montantOrdureMenagere,
+			float montantADeclarer, float pourcentage, float montantEntretien, String frequenceChargeEau,
+			int eauConsommation, float eauTotalFacture, float eauMontantBaseCompteur, float eauPrixMoyenConsommation,
 			String statutRegularisationBatiment, Batiment Batiment) {
 		this.IDChargeBatiment = iDChargeBatiment;
 		this.AnneeCharge = anneeCharge;
