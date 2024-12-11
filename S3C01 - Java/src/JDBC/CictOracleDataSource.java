@@ -9,6 +9,7 @@ public class CictOracleDataSource extends OracleDataSource {
 
     private static Connection connection = null;
 
+    // Patron singleton
     private CictOracleDataSource(String userName, String mdp) throws SQLException {
         this.setURL("jdbc:oracle:thin:@telline.univ-tlse3.fr:1521:etupre");
         this.setUser(userName);
