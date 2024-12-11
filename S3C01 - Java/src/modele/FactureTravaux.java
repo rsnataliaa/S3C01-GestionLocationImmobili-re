@@ -1,0 +1,27 @@
+package modele;
+
+public class FactureTravaux {
+
+    private String NumFacture;
+    private float MontantFacture;
+    private String Entreprise;
+    private String NatureTravaux;
+    private float MontantNonDeductible;
+    private float Réduction;
+    private String DatePaiement;
+    private String NumDevis;
+    private String IDBien;
+
+    public FactureTravaux(String Num, float Montant, String Entreprise, String NatureTravaux, float MontantNonDeductible, float Réduction, String DatePaiement, Devis devis, Bien bien) {
+        this.NumFacture = Num;
+        this.MontantFacture = Montant;
+        this.Entreprise = Entreprise;
+        this.NatureTravaux = NatureTravaux;
+        this.MontantNonDeductible = MontantNonDeductible;
+        this.Réduction = Réduction;
+        this.DatePaiement = DatePaiement;
+        this.NumDevis = devis.getNumDevis();
+        this.IDBien = bien.getIDBien();
+    }
+
+}
