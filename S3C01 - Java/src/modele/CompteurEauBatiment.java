@@ -6,15 +6,15 @@ public class CompteurEauBatiment {
     private int IndiceCompteur;
     private String FactureEau;
     private float PartieFixe;
-    private float PartieVariable;
+    private Float PartieVariable;
     private String DateChargeEau;
 
-    public CompteurEauBatiment(String Num, int indice, String Facture, float fixe, float variable, String Date) {
+    public CompteurEauBatiment(String Num, int indice, String Facture, float fixe, String Date) {
         this.NumCompteur = Num;
         this.IndiceCompteur = indice;
         this.FactureEau = Facture;
         this.PartieFixe = fixe;
-        this.PartieVariable = variable;
+        this.PartieVariable = null;
         this.DateChargeEau = Date;
     }
 

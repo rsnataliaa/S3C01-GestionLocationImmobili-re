@@ -1,6 +1,5 @@
 package modele;
 
-
 public class Bail {
 
     private String IDContrat;

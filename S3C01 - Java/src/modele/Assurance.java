@@ -1,6 +1,5 @@
 package modele;
 
-
 public class Assurance {
 
     private String numContrat;
