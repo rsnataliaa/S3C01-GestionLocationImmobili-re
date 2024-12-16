@@ -8,7 +8,7 @@ public class Location extends Bail {
     private String DateDernierLoyer;
     private float PaiementAEffectuer;
     private Boolean paiementAJour;
-    private String IDLocataire;
+    private Locataire Locataire;
 
     public Location(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit,
                     String Statut, Bien bien, String dateFinBail, String statutActuelBail, String DateDernierLoyer,
@@ -19,6 +19,6 @@ public class Location extends Bail {
         this.DateDernierLoyer = DateDernierLoyer;
         this.PaiementAEffectuer = paiementAEffectuer;
         this.paiementAJour = null;
-        this.IDLocataire = loc.getIDLocataire();
+        this.Locataire = loc;
     }
 }

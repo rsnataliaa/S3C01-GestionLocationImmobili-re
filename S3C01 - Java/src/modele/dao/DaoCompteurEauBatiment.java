@@ -12,15 +12,15 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
 
     @Override
     public List<CompteurEauBatiment> findAll() throws SQLException {
-return find(new RequeteSelectCompteurEauBatiment());
+        return find(new RequeteSelectCompteurEauBatiment());
     }
 
-@Override
-public void update(CompteurEauBatiment obj) throws SQLException {
-miseAJour(new RequeteSelectCompteurEauBatiment(), obj);
-}
+    @Override
+    public void update(CompteurEauBatiment obj) throws SQLException {
+        miseAJour(new RequeteSelectCompteurEauBatiment(), obj);
+    }
 
-@Override
+    @Override
     public void create(CompteurEauBatiment obj) {
     }
 
@@ -30,7 +30,21 @@ miseAJour(new RequeteSelectCompteurEauBatiment(), obj);
 
     @Override
     protected CompteurEauBatiment creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
-        return null;
+        if (curseur.next()) {
+            String Num = curseur.getString("NumCompteur");
+            int indice = curseur.getInt("IndiceCompteur");
+            String Facture = curseur.getString("FactureEau");
+            float fixe = curseur.getFloat("PartieFixe");
+            String Date = String.valueOf(curseur.getDate("DateCompteur"));
+            CompteurEauBatiment numCompteurPrec = new DaoCompteurEauBatiment().findById(
+                    new RequeteSelectCompteurEauBatiment(), curseur.getString("numCompteurPrec"));
+
+            CompteurEauBatiment CptEauBat = new CompteurEauBatiment(Num, indice, Facture, fixe, Date, numCompteurPrec);
+            CptEauBat.setPartieVariable(curseur.getFloat("partieVariable"));
+
+            return CptEauBat;
+        } else {
+            throw new SQLException("Aucune donnée pour le compteur eau bâtiment");
+        }
     }
 }

@@ -2,13 +2,15 @@ package modele;
 
 public class ChargeElecBatiment {
 
+    private String IDChargeElecBatiment;
     private String MoisCharge;
     private float ValeurCharge;
-    private String IDChargeBatiment;
+    private ChargeBatiment ChargeBatiment;
 
-    public ChargeElecBatiment(String moisCharge, float valeurCharge, ChargeBatiment ChargeBatiment) {
+    public ChargeElecBatiment(String ID, String moisCharge, float valeurCharge, ChargeBatiment ChargeBatiment) {
+        this.IDChargeElecBatiment = ID;
         this.MoisCharge = moisCharge;
         this.ValeurCharge = valeurCharge;
-        this.IDChargeBatiment = ChargeBatiment.getIDChargeBatiment();
+        this.ChargeBatiment = ChargeBatiment;
     }
 }

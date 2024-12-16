@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Colouer {
 
-    private String IDContratColoc;
+    private Bail BailColocation;
     private List<Locataire> IDLocataires;
 
     private String DateDebutOccupation;
@@ -18,7 +18,7 @@ public class Colouer {
 
     public Colouer(Bail coloc, String DateDebut, String DateFin, float Loyer,
                    float Provision, String DernierLoyerPaye, float PaiementAFaire, boolean AJour) {
-        this.IDContratColoc = coloc.getIDContrat();
+        this.BailColocation = coloc;
         this.IDLocataires = new ArrayList<Locataire>();
         this.DateDebutOccupation = DateDebut;
         this.DateFinOccupation = DateFin;

@@ -10,13 +10,13 @@ public class Assurance {
     private Float augmentationTotale;
     private String dateContrat;
 
-    private String IDProtectionJuridique;
-    private String IDBatiment;
-    private String IDAssurancePrec;
+    private ProtectionJuridique ProtectionJuridique;
+    private Batiment Batiment;
+    private Assurance AssurancePrec;
 
 
     public Assurance(String nContrat, float prime, ProtectionJuridique PJ, float quotiteJurisprudence,
-                     String Date, Batiment BatimentAssocie, String nContratPrec) {
+                     String Date, Batiment BatimentAssocie, Assurance nContratPrec) {
         this.numContrat = nContrat;
         this.Prime = prime;
         this.quotiteJurisprudence = quotiteJurisprudence;
@@ -25,9 +25,9 @@ public class Assurance {
         this.augmentationTotale = null;
         this.dateContrat = Date;
 
-        this.IDAssurancePrec = nContratPrec;
-        this.IDBatiment = BatimentAssocie.getIDBatiment();
-        this.IDProtectionJuridique = PJ.getIDProtectionJuridique();
+        this.AssurancePrec = nContratPrec;
+        this.Batiment = BatimentAssocie;
+        this.ProtectionJuridique = PJ;
     }
 
     public void setTotal(float total) {
