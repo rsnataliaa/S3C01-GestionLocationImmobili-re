@@ -6,6 +6,7 @@ import java.util.List;
 
 import modele.*;
 import modele.dao.requetes.Requete;
+import modele.dao.requetes.RequeteSelectBail;
 import modele.dao.requetes.RequeteSelectColouer;
 
 public class DaoColouer extends DaoModele<Colouer> implements Dao<Colouer> {
@@ -30,7 +31,19 @@ miseAJour(new RequeteSelectColouer(), obj);
 
     @Override
     protected Colouer creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
-        return null;
+		if (curseur.next()) {
+            Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
+            String DateDebut = curseur.getDate("DateDebutOccupation").toString();
+            String DateFin = curseur.getDate("DateFinOccupation").toString();
+            float QuotiteLoyer = curseur.getFloat("QuotiteLoyer");
+            float QuotiteProvisions = curseur.getFloat("QuotiteProvisions");
+            String DernierLoyerPaye = curseur.getDate("DernierLoyerPayer").toString();
+            float PaiementAEffectuer = curseur.getFloat("PaiementAEffectuer");
+            boolean paiementsAJour = curseur.getBoolean("paiementsAJour");
+            return new Colouer(bail, DateDebut, DateFin, QuotiteLoyer, QuotiteProvisions, DernierLoyerPaye, PaiementAEffectuer, paiementsAJour);
+            
+        } else {
+            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        }
     }
 }

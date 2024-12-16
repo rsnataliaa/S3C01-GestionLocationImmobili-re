@@ -6,6 +6,7 @@ import java.util.List;
 
 import modele.*;
 import modele.dao.requetes.Requete;
+import modele.dao.requetes.RequeteSelectBail;
 import modele.dao.requetes.RequeteSelectDevis;
 
 public class DaoDevis extends DaoModele<Devis> implements Dao<Devis> {
@@ -30,7 +31,15 @@ miseAJour(new RequeteSelectDevis(), obj);
 
     @Override
     protected Devis creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
-        return null;
+		if (curseur.next()) {
+            String NumDevis = curseur.getString("NumDevis");
+            String Entreprise = curseur.getString("Entreprise");
+            float Montant = curseur.getFloat("Montant");
+            String DateDevis = curseur.getDate("DateDevis").toString();
+            String DescriptionTravaux = curseur.getString("DescriptionTravaux");
+            return new Devis(NumDevis, Entreprise, Montant, DateDevis, DescriptionTravaux);
+        } else {
+            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        }
     }
 }

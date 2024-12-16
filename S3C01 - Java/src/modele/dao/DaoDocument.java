@@ -6,6 +6,7 @@ import java.util.List;
 
 import modele.*;
 import modele.dao.requetes.Requete;
+import modele.dao.requetes.RequeteSelectBail;
 import modele.dao.requetes.RequeteSelectDocument;
 
 public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
@@ -30,7 +31,16 @@ miseAJour(new RequeteSelectDocument(), obj);
 
     @Override
     protected Document creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
-        return null;
+		if (curseur.next()) {
+            Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
+            String IDDocument = curseur.getString("IDDocument");
+            String NomDocument = curseur.getString("NomDocument");
+            String TypeDocument = curseur.getString("TypeDocument");
+            String LienDocument = curseur.getString("LienDocument");
+            return new Document(IDDocument, NomDocument, TypeDocument, LienDocument, bail);
+    
+        } else {
+            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        }
     }
 }
