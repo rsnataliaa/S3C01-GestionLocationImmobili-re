@@ -9,8 +9,7 @@ public class RequeteSelectLocationById extends Requete<Location> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Location WHERE ID = ?";
+        return "SELECT * FROM Location WHERE IDContrat = ?";
     }
 
     @Override

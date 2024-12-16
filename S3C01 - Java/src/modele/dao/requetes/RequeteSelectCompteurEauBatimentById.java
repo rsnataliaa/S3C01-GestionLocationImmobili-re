@@ -10,7 +10,7 @@ public class RequeteSelectCompteurEauBatimentById extends Requete<CompteurEauBat
     @Override
     public String requete() {
         // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM CompteurEauBatiment WHERE ID = ?";
+        return "SELECT * FROM CompteurEauBatiment WHERE NumCompteur = ?";
     }
 
     @Override

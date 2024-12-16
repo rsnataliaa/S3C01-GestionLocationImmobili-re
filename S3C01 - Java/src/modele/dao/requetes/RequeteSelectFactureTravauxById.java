@@ -9,8 +9,7 @@ public class RequeteSelectFactureTravauxById extends Requete<FactureTravaux> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM FactureTravaux WHERE ID = ?";
+        return "SELECT * FROM FactureTravaux WHERE NumFacture = ?";
     }
 
     @Override

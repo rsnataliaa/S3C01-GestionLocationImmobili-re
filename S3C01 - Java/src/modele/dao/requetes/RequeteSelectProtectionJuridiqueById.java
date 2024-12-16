@@ -9,8 +9,7 @@ public class RequeteSelectProtectionJuridiqueById extends Requete<ProtectionJuri
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM ProtectionJuridique WHERE ID = ?";
+        return "SELECT * FROM ProtectionJuridique WHERE IDProtectionJuridique = ?";
     }
 
     @Override

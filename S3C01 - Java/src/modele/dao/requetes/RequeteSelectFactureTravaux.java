@@ -1,9 +1,11 @@
 package modele.dao.requetes;
 
 import modele.FactureTravaux;
+
 public class RequeteSelectFactureTravaux extends Requete<FactureTravaux> {
+
 	@Override
 	public String requete() {
-		return "select * from FactureTravaux";
+		return "SELECT * FROM FactureTravaux";
 	}	
 }

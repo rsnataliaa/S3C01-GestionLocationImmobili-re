@@ -9,8 +9,7 @@ public class RequeteSelectDocumentById extends Requete<Document> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Document WHERE ID = ?";
+        return "SELECT * FROM Document WHERE IDDocument = ?";
     }
 
     @Override

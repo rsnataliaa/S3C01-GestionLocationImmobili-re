@@ -1,9 +1,11 @@
 package modele.dao.requetes;
 
 import modele.Location;
+
 public class RequeteSelectLocation extends Requete<Location> {
+
 	@Override
 	public String requete() {
-		return "select * from Location";
+		return "SELECT * FROM Location";
 	}	
 }

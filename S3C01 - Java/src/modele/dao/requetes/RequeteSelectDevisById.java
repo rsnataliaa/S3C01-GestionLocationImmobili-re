@@ -9,8 +9,7 @@ public class RequeteSelectDevisById extends Requete<Devis> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Devis WHERE ID = ?";
+        return "SELECT * FROM Devis WHERE NumDevis = ?";
     }
 
     @Override

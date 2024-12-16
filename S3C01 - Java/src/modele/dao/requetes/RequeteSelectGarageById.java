@@ -9,8 +9,7 @@ public class RequeteSelectGarageById extends Requete<Garage> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Garage WHERE ID = ?";
+        return "SELECT * FROM Garage WHERE IDBien = ?";
     }
 
     @Override
