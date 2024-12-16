@@ -25,7 +25,7 @@ public interface Dao<T> {
 
     /**
      * Supprime un objet par son/ses identifiant(s).
-     * @param id les identifiants de l'objet à supprimer.
+     * @param obj les identifiants de l'objet à supprimer.
      */
     void delete(T obj) throws SQLException;
 }
