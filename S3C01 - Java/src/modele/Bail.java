@@ -10,7 +10,7 @@ public class Bail {
     private float ValeurProvisionInitiale;
     private String StatutBail;
 
-    private String IDBien;
+    private Bien Bien;
 
 
     public Bail(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit,
@@ -22,7 +22,7 @@ public class Bail {
         this.DateSignatureBail = DateSignBail;
         this.ValeurProvisionInitiale = ValeurProvInit;
         this.StatutBail = Statut;
-        this.IDBien = bien.getIDBien();
+        this.Bien = bien;
     }
 
     public String getIDContrat() {

@@ -1,5 +1,7 @@
 package modele;
 
+import javax.swing.plaf.basic.BasicMenuItemUI;
+
 public class ChargeBatiment {
 
     private String IDChargeBatiment;
@@ -18,7 +20,7 @@ public class ChargeBatiment {
     private Float eauPrixMoyenConsommation;
     private String StatutRegularisationBatiment;
 
-    private String IDBatiment;
+    private Batiment Batiment;
 
 
     public ChargeBatiment(String iDChargeBatiment, String anneeCharge, String frequenceChargeElec,
@@ -39,7 +41,7 @@ public class ChargeBatiment {
         this.eauMontantBaseCompteur = null;
         this.eauPrixMoyenConsommation = null;
         this.StatutRegularisationBatiment = statutRegularisationBatiment;
-        this.IDBatiment = Batiment.getIDBatiment();
+        this.Batiment = Batiment;
     }
 
     public String getIDChargeBatiment() {

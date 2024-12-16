@@ -12,15 +12,15 @@ public class DaoProtectionJuridique extends DaoModele<ProtectionJuridique> imple
 
     @Override
     public List<ProtectionJuridique> findAll() throws SQLException {
-return find(new RequeteSelectProtectionJuridique());
+        return find(new RequeteSelectProtectionJuridique());
     }
 
-@Override
-public void update(ProtectionJuridique obj) throws SQLException {
-miseAJour(new RequeteSelectProtectionJuridique(), obj);
-}
+    @Override
+    public void update(ProtectionJuridique obj) throws SQLException {
+        miseAJour(new RequeteSelectProtectionJuridique(), obj);
+    }
 
-@Override
+    @Override
     public void create(ProtectionJuridique obj) {
     }
 
@@ -30,7 +30,7 @@ miseAJour(new RequeteSelectProtectionJuridique(), obj);
 
     @Override
     protected ProtectionJuridique creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
+        // à completer
         return null;
     }
 }
