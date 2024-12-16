@@ -7,10 +7,8 @@ import modele.ChargeLocation;
 
 public class RequeteSelectChargeLocationById extends Requete<ChargeLocation> {
 
-    @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM ChargeLocation WHERE ID = ?";
+        return "SELECT * FROM ChargeLocation WHERE IDChargeLocation = ?";
     }
 
     @Override

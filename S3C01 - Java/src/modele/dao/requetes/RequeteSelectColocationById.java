@@ -9,8 +9,7 @@ public class RequeteSelectColocationById extends Requete<Colocation> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Colocation WHERE ID = ?";
+        return "SELECT * FROM Colocation WHERE IDContrat = ?";
     }
 
     @Override
