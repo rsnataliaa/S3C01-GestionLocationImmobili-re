@@ -7,10 +7,8 @@ import modele.Batiment;
 
 public class RequeteSelectBatimentById extends Requete<Batiment> {
 
-    @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Batiment WHERE ID = ?";
+        return "SELECT * FROM Batiment WHERE IDBatiment = ?";
     }
 
     @Override

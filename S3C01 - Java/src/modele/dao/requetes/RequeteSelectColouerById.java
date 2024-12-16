@@ -9,8 +9,8 @@ public class RequeteSelectColouerById extends Requete<Colouer> {
 
     @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Colouer WHERE ID = ?";
+        // TODO à revoir
+        return "SELECT * FROM Colouer WHERE IDContrat = ? AND IDLocataire = ?";
     }
 
     @Override

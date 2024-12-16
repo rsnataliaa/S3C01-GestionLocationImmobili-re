@@ -7,7 +7,8 @@ public class FactureTravaux {
     private String Entreprise;
     private String NatureTravaux;
     private float MontantNonDeductible;
-    private float Réduction;
+    private float Reduction;
+    private Float MontantADeclarer;
     private String DatePaiement;
     private String NumDevis;
     private String IDBien;
@@ -19,7 +20,8 @@ public class FactureTravaux {
         this.Entreprise = Entreprise;
         this.NatureTravaux = NatureTravaux;
         this.MontantNonDeductible = MontantNonDeductible;
-        this.Réduction = Reduction;
+        this.Reduction = Reduction;
+        this.MontantADeclarer = null;
         this.DatePaiement = DatePaiement;
         this.NumDevis = devis.getNumDevis();
         this.IDBien = bien.getIDBien();

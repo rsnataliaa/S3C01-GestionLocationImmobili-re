@@ -7,10 +7,8 @@ import modele.Bail;
 
 public class RequeteSelectBailById extends Requete<Bail> {
 
-    @Override
     public String requete() {
-        // Requête SQL pour trouver un groupe par ID
-        return "SELECT * FROM Bail WHERE ID = ?";
+        return "SELECT * FROM Bail WHERE IDContrat = ?";
     }
 
     @Override

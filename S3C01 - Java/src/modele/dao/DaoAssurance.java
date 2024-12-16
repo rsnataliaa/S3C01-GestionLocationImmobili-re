@@ -12,15 +12,15 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     public List<Assurance> findAll() throws SQLException {
-return find(new RequeteSelectAssurance());
+        return find(new RequeteSelectAssurance());
     }
 
-@Override
-public void update(Assurance obj) throws SQLException {
-miseAJour(new RequeteSelectAssurance(), obj);
-}
+    @Override
+    public void update(Assurance obj) throws SQLException {
+        miseAJour(new RequeteSelectAssurance(), obj);
+    }
 
-@Override
+    @Override
     public void create(Assurance obj) {
     }
 
@@ -30,7 +30,7 @@ miseAJour(new RequeteSelectAssurance(), obj);
 
     @Override
     protected Assurance creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
+        // à completer
         return null;
     }
 }

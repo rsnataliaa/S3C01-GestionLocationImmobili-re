@@ -12,15 +12,15 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
 
     @Override
     public List<Location> findAll() throws SQLException {
-return find(new RequeteSelectLocation());
+        return find(new RequeteSelectLocation());
     }
 
-@Override
-public void update(Location obj) throws SQLException {
-miseAJour(new RequeteSelectLocation(), obj);
-}
+    @Override
+    public void update(Location obj) throws SQLException {
+        miseAJour(new RequeteSelectLocation(), obj);
+    }
 
-@Override
+    @Override
     public void create(Location obj) {
     }
 
@@ -30,7 +30,7 @@ miseAJour(new RequeteSelectLocation(), obj);
 
     @Override
     protected Location creerInstance(ResultSet curseur) throws SQLException {
-		// à completer
+        // à completer
         return null;
     }
 }
