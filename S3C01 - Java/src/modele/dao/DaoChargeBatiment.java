@@ -14,15 +14,15 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
 
     @Override
     public List<ChargeBatiment> findAll() throws SQLException {
-return find(new RequeteSelectChargeBatiment());
+        return find(new RequeteSelectChargeBatiment());
     }
 
-@Override
-public void update(ChargeBatiment obj) throws SQLException {
-miseAJour(new RequeteSelectChargeBatiment(), obj);
-}
+    @Override
+    public void update(ChargeBatiment obj) throws SQLException {
+        miseAJour(new RequeteSelectChargeBatiment(), obj);
+    }
 
-@Override
+    @Override
     public void create(ChargeBatiment obj) {
     }
 
@@ -32,7 +32,7 @@ miseAJour(new RequeteSelectChargeBatiment(), obj);
 
     @Override
     protected ChargeBatiment creerInstance(ResultSet curseur) throws SQLException {
-		if (curseur.next()) {
+        if (curseur.next()) {
             String IDChargeBatiment = curseur.getString("IDChargeBatiment");
             String AnneeCharge = curseur.getString("AnneeCharge");
             String FrequenceChargeElec = curseur.getString("FrequenceChargeElec");
@@ -41,8 +41,13 @@ miseAJour(new RequeteSelectChargeBatiment(), obj);
             float Pourcentage = curseur.getFloat("Pourcentage");
             String frequenceChargeEau = curseur.getString("FrequenceChargeEau");
             String StatutRegularisationBatiment = curseur.getString("StatutRegularisationBatiment");
-            Batiment batiment = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
-            ChargeBatiment chargeBatiment = new ChargeBatiment(IDChargeBatiment, AnneeCharge, FrequenceChargeElec, totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, StatutRegularisationBatiment, batiment);
+
+            Batiment batiment = new DaoBatiment().findById(
+                    new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
+
+            ChargeBatiment chargeBatiment = new ChargeBatiment(IDChargeBatiment, AnneeCharge, FrequenceChargeElec,
+                    totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, StatutRegularisationBatiment, batiment);
+
             chargeBatiment.setMontantElectricite(curseur.getFloat("electricite"));
             chargeBatiment.setMontantADeclarer(curseur.getFloat("aDeclarer"));
             chargeBatiment.setMontantEntretien(curseur.getFloat("entretien"));
@@ -50,6 +55,7 @@ miseAJour(new RequeteSelectChargeBatiment(), obj);
             chargeBatiment.setEauTotalFacture(curseur.getFloat("eauTotalFacture"));
             chargeBatiment.setEauMontantBaseCompteur(curseur.getFloat("eauCompteur"));
             chargeBatiment.setEauPrixMoyenConsommation(curseur.getFloat("eauPrixMoyenConso"));
+
             return chargeBatiment;
         } else {
             throw new SQLException("Aucune donnée trouvé pour cette charge de batiment");

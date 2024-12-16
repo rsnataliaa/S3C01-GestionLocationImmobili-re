@@ -12,7 +12,7 @@ import java.util.List;
 import static JDBC.CictOracleDataSource.getConnectionBD;
 
 public abstract class DaoModele<T> implements Dao<T> {
-    
+
     protected abstract T creerInstance(ResultSet curseur) throws SQLException;
 
     protected List<T> select(PreparedStatement prSt) throws SQLException {

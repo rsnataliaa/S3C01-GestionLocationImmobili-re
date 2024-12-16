@@ -14,15 +14,15 @@ public class DaoColocation extends DaoModele<Colocation> implements Dao<Colocati
 
     @Override
     public List<Colocation> findAll() throws SQLException {
-return find(new RequeteSelectColocation());
+        return find(new RequeteSelectColocation());
     }
 
-@Override
-public void update(Colocation obj) throws SQLException {
-miseAJour(new RequeteSelectColocation(), obj);
-}
+    @Override
+    public void update(Colocation obj) throws SQLException {
+        miseAJour(new RequeteSelectColocation(), obj);
+    }
 
-@Override
+    @Override
     public void create(Colocation obj) {
     }
 
@@ -32,7 +32,7 @@ miseAJour(new RequeteSelectColocation(), obj);
 
     @Override
     protected Colocation creerInstance(ResultSet curseur) throws SQLException {
-		if (curseur.next()) {
+        if (curseur.next()) {
             String ID = curseur.getString("IDContrat");
             float Loyer = curseur.getFloat("LoyerTTC");
             float Caution = curseur.getFloat("CautionTTC");
@@ -44,7 +44,7 @@ miseAJour(new RequeteSelectColocation(), obj);
             int nbColocActuel = curseur.getInt("nbActuelColocataire");
             int nbMaxColoc = curseur.getInt("NbMaxColocataire");
             return new Colocation(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien, nbColocActuel, nbMaxColoc);
-            
+
         } else {
             throw new SQLException("Aucune donnée trouvé pour ce bail");
         }

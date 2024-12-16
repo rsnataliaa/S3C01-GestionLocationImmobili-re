@@ -13,15 +13,15 @@ public class DaoDevis extends DaoModele<Devis> implements Dao<Devis> {
 
     @Override
     public List<Devis> findAll() throws SQLException {
-return find(new RequeteSelectDevis());
+        return find(new RequeteSelectDevis());
     }
 
-@Override
-public void update(Devis obj) throws SQLException {
-miseAJour(new RequeteSelectDevis(), obj);
-}
+    @Override
+    public void update(Devis obj) throws SQLException {
+        miseAJour(new RequeteSelectDevis(), obj);
+    }
 
-@Override
+    @Override
     public void create(Devis obj) {
     }
 
@@ -31,7 +31,7 @@ miseAJour(new RequeteSelectDevis(), obj);
 
     @Override
     protected Devis creerInstance(ResultSet curseur) throws SQLException {
-		if (curseur.next()) {
+        if (curseur.next()) {
             String NumDevis = curseur.getString("NumDevis");
             String Entreprise = curseur.getString("Entreprise");
             float Montant = curseur.getFloat("Montant");

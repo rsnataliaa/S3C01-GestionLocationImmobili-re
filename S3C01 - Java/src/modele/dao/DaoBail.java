@@ -43,7 +43,7 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
             Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
             return new Bail(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien);
 
-            
+
         } else {
             throw new SQLException("Aucune donnée trouvé pour ce bail");
         }

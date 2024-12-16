@@ -13,15 +13,15 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
 
     @Override
     public List<Document> findAll() throws SQLException {
-return find(new RequeteSelectDocument());
+        return find(new RequeteSelectDocument());
     }
 
-@Override
-public void update(Document obj) throws SQLException {
-miseAJour(new RequeteSelectDocument(), obj);
-}
+    @Override
+    public void update(Document obj) throws SQLException {
+        miseAJour(new RequeteSelectDocument(), obj);
+    }
 
-@Override
+    @Override
     public void create(Document obj) {
     }
 
@@ -31,14 +31,14 @@ miseAJour(new RequeteSelectDocument(), obj);
 
     @Override
     protected Document creerInstance(ResultSet curseur) throws SQLException {
-		if (curseur.next()) {
+        if (curseur.next()) {
             Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
             String IDDocument = curseur.getString("IDDocument");
             String NomDocument = curseur.getString("NomDocument");
             String TypeDocument = curseur.getString("TypeDocument");
             String LienDocument = curseur.getString("LienDocument");
             return new Document(IDDocument, NomDocument, TypeDocument, LienDocument, bail);
-    
+
         } else {
             throw new SQLException("Aucune donnée trouvé pour ce bail");
         }
