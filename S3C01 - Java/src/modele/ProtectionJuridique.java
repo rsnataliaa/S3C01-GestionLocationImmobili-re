@@ -16,4 +16,12 @@ public class ProtectionJuridique {
         this.IDProtectionJuridiquePrecedente = IDPJPrec;
     }
 
+    public String getIDProtectionJuridique() {
+        return this.IDProtectionJuridique;
+    }
+
+    public float getValeurPJ() {
+        return this.ValeurProtectionJuridique;
+    }
+
 }
