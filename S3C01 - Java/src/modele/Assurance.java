@@ -5,7 +5,7 @@ public class Assurance {
     private String numContrat;
     private float Prime;
     private float quotiteJurisprudence;
-    private float montantQuotite;
+    private Float montantQuotite;
     private Float total;
     private Float augmentationTotale;
     private String dateContrat;
@@ -20,7 +20,7 @@ public class Assurance {
         this.numContrat = nContrat;
         this.Prime = prime;
         this.quotiteJurisprudence = quotiteJurisprudence;
-        this.montantQuotite = PJ.getValeurPJ() * quotiteJurisprudence;
+        this.montantQuotite = null;
         this.total = null;
         this.augmentationTotale = null;
         this.dateContrat = Date;
@@ -30,11 +30,55 @@ public class Assurance {
         this.ProtectionJuridique = PJ;
     }
 
-    public void setTotal(float total) {
+    public String getNumContrat() {
+        return numContrat;
+    }
+
+    public float getPrime() {
+        return Prime;
+    }
+
+    public float getQuotiteJurisprudence() {
+        return quotiteJurisprudence;
+    }
+
+    public float getMontantQuotite() {
+        return montantQuotite;
+    }
+
+    public float getTotal() {
+        return total;
+    }
+
+    public float getAugmentationTotal() {
+        return augmentationTotale;
+    }
+
+    public String getDateContrat() {
+        return dateContrat;
+    }
+
+    public ProtectionJuridique getProtectionJuridique() {
+        return ProtectionJuridique;
+    }
+
+    public Batiment getBatiment() {
+        return Batiment;
+    }
+
+    public Assurance getAssurancePrec() {
+        return AssurancePrec;
+    }
+
+    public void setMontantQuotite(Float montantQuotite) {
+        this.montantQuotite = montantQuotite;
+    }
+
+    public void setTotal(Float total) {
         this.total = total;
     }
 
-    public void setAugmentationTotale(float augmentationTotale) {
+    public void setAugmentationTotale(Float augmentationTotale) {
         this.augmentationTotale = augmentationTotale;
     }
 }

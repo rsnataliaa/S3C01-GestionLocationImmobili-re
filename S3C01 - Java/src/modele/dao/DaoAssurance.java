@@ -1,11 +1,16 @@
 package modele.dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+import JDBC.CictOracleDataSource;
 import modele.*;
 import modele.dao.requetes.*;
+
+import static JDBC.CictOracleDataSource.getConnectionBD;
 
 public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance> {
 
@@ -20,8 +25,19 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
     }
 
     @Override
-    public void create(Assurance obj) {
-        // TODO À faire
+    public void create(Assurance obj) throws SQLException {
+        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
+        if (assurance == null) {
+            Connection con = getConnectionBD();
+            PreparedStatement ps = null;
+            try {
+                RequeteCreateAssurance query = new RequeteCreateAssurance();
+                query.parametres(ps, assurance);
+                ps = con.prepareStatement(query.requete());
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @Override
