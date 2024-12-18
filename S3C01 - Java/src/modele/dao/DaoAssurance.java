@@ -9,6 +9,7 @@ import java.util.List;
 import JDBC.CictOracleDataSource;
 import modele.*;
 import modele.dao.requetes.*;
+import oracle.jdbc.proxy.annotation.Pre;
 
 import static JDBC.CictOracleDataSource.getConnectionBD;
 
@@ -28,21 +29,28 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
     public void create(Assurance obj) throws SQLException {
         Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
         if (assurance == null) {
-            Connection con = getConnectionBD();
-            PreparedStatement ps = null;
             try {
-                RequeteCreateAssurance query = new RequeteCreateAssurance();
-                query.parametres(ps, assurance);
-                ps = con.prepareStatement(query.requete());
+                miseAJour(new RequeteCreateAssurance(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
+        } else {
+            throw new IllegalArgumentException("L'assurance existe déjà dans la BD");
         }
     }
 
     @Override
     public void delete(Assurance obj) throws SQLException {
-        // TODO À faire
+        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
+        if (assurance != null) {
+            try {
+                miseAJour(new RequeteDeleteAssuranceById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("L'assurance ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
