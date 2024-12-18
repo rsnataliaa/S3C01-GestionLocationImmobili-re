@@ -1,17 +1,11 @@
 package modele.dao;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-import JDBC.CictOracleDataSource;
 import modele.*;
 import modele.dao.requetes.*;
-import oracle.jdbc.proxy.annotation.Pre;
-
-import static JDBC.CictOracleDataSource.getConnectionBD;
 
 public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance> {
 
@@ -22,7 +16,16 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     public void update(Assurance obj) throws SQLException {
-        miseAJour(new RequeteSelectAssurance(), obj);
+        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
+        if (assurance != null) {
+            try {
+                miseAJour(new RequeteUpdateAssurance(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("L'assurance ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
