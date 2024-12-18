@@ -1,14 +1,11 @@
 package modele.dao;
 
-import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBail;
-import modele.dao.requetes.RequeteSelectBien;
+import modele.dao.requetes.*;
 
 public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
@@ -19,15 +16,44 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
     @Override
     public void update(Bail obj) throws SQLException {
-        miseAJour(new RequeteSelectBail(), obj);
+        Bail bail = new DaoBail().findById(new RequeteSelectBail(), obj.getIDContrat());
+        if (bail != null) {
+            try {
+                miseAJour(new RequeteUpdateBail(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bail ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(Bail obj) {
+    public void create(Bail obj) throws SQLException {
+        Bail bail = new DaoBail().findById(new RequeteSelectBail(), obj.getIDContrat());
+        if (bail == null) {
+            try {
+                miseAJour(new RequeteCreateBail(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bail existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Bail obj) throws SQLException {
+        Bail bail = new DaoBail().findById(new RequeteSelectBail(), obj.getIDContrat());
+        if (bail != null) {
+            try {
+                miseAJour(new RequeteDeleteBailById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bail ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
