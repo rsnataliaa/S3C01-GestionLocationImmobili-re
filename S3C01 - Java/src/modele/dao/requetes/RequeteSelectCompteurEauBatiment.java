@@ -6,6 +6,6 @@ public class RequeteSelectCompteurEauBatiment extends Requete<CompteurEauBatimen
 
 	@Override
 	public String requete() {
-		return "SELECT * FROM CompteurEauBatiment";
+		return "SELECT * FROM SAE_CompteurEauBatiment";
 	}	
 }

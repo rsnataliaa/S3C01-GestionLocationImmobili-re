@@ -9,7 +9,7 @@ public class RequeteSelectGarageById extends Requete<Garage> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Garage WHERE IDBien = ?";
+        return "SELECT * FROM SAE_Garage WHERE IDBien = ?";
     }
 
     @Override

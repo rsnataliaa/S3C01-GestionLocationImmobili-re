@@ -9,7 +9,7 @@ public class RequeteDeleteAssuranceById extends Requete<Assurance> {
 
     @Override
     public String requete() {
-        return "DELETE FROM ASSURANCE WHERE numContrat = ?";
+        return "DELETE FROM SAE_ASSURANCE WHERE numContrat = ?";
     }
 
     @Override

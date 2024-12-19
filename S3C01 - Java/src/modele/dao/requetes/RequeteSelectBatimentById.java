@@ -8,7 +8,7 @@ import modele.Batiment;
 public class RequeteSelectBatimentById extends Requete<Batiment> {
 
     public String requete() {
-        return "SELECT * FROM Batiment WHERE IDBatiment = ?";
+        return "SELECT * FROM SAE_Batiment WHERE IDBatiment = ?";
     }
 
     @Override

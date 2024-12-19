@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class RequeteDeleteBailById extends Requete<Bail> {
     @Override
     public String requete() {
-        return "DELETE FROM BAIL WHERE IDContrat = ?";
+        return "DELETE FROM SAE_BAIL WHERE IDContrat = ?";
     }
 
     @Override

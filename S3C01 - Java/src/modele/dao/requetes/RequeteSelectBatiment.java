@@ -5,6 +5,6 @@ import modele.Batiment;
 public class RequeteSelectBatiment extends Requete<Batiment> {
 
 	public String requete() {
-		return "SELECT * FROM Batiment";
+		return "SELECT * FROM SAE_Batiment";
 	}	
 }

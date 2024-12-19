@@ -1,0 +1,31 @@
+package modele.dao.requetes;
+
+import modele.Batiment;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class RequeteUpdateBatiment extends Requete<Batiment> {
+
+    @Override
+    public String requete() {
+        return "UPDATE SAE_Batiment SET Adresse = ? AND CP = ? AND Ville = ? AND DateConstruction = ? " +
+                "WHERE IDBatiment = ?)";
+    }
+
+    @Override
+    public void parametres(PreparedStatement prSt, Batiment batiment) {
+        if (batiment == null) {
+            throw new IllegalArgumentException("L'assurance ne peux être vide");
+        }
+        try {
+            prSt.setString(1, batiment.getAdresse());
+            prSt.setString(2, batiment.getCodePostal());
+            prSt.setString(3, batiment.getVille());
+            prSt.setString(4, batiment.getDateConstruction());
+            prSt.setString(5, batiment.getIDBatiment());
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

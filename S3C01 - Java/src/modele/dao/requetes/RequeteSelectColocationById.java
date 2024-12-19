@@ -9,7 +9,7 @@ public class RequeteSelectColocationById extends Requete<Colocation> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Colocation WHERE IDContrat = ?";
+        return "SELECT * FROM SAE_Colocation WHERE IDContrat = ?";
     }
 
     @Override

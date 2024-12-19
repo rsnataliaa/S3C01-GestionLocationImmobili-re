@@ -9,7 +9,7 @@ public class RequeteSelectAssuranceById extends Requete<Assurance> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Assurance WHERE numContrat = ?";
+        return "SELECT * FROM SAE_Assurance WHERE numContrat = ?";
     }
 
     @Override

@@ -16,7 +16,8 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     public void update(Assurance obj) throws SQLException {
-        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
+        // TODO Vérifier si c'est un new RequeteSelectAssuranceById() ou RequeteSelectAssurance()
+        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssuranceById(), obj.getNumContrat());
         if (assurance != null) {
             try {
                 miseAJour(new RequeteUpdateAssurance(), obj);
@@ -30,7 +31,7 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     public void create(Assurance obj) throws SQLException {
-        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
+        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssuranceById(), obj.getNumContrat());
         if (assurance == null) {
             try {
                 miseAJour(new RequeteCreateAssurance(), obj);
@@ -44,7 +45,7 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     public void delete(Assurance obj) throws SQLException {
-        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssurance(), obj.getNumContrat());
+        Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssuranceById(), obj.getNumContrat());
         if (assurance != null) {
             try {
                 miseAJour(new RequeteDeleteAssuranceById(), obj);
@@ -61,15 +62,15 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
         if (curseur.next()) {
             String nContrat = curseur.getString("numContrat");
             float prime = curseur.getFloat("Prime");
-            ProtectionJuridique PJ = new DaoProtectionJuridique().findById(new RequeteSelectProtectionJuridique(), curseur.getString("IDProtectionJuridique"));
+            ProtectionJuridique PJ = new DaoProtectionJuridique().findById(new RequeteSelectProtectionJuridiqueById(), curseur.getString("IDProtectionJuridique"));
             float quotiteJurisprudence = curseur.getFloat("quotiteJurisprudence");
 
             float total = curseur.getFloat("total");
             float augmentation = curseur.getFloat("augmentationTotal");
 
             String Date = String.valueOf(curseur.getDate("Date"));
-            Batiment BatimentAssocie = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
-            Assurance ContratPrec = new DaoAssurance().findById(new RequeteSelectAssurance(), curseur.getString("numContratPrec"));
+            Batiment BatimentAssocie = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
+            Assurance ContratPrec = new DaoAssurance().findById(new RequeteSelectAssuranceById(), curseur.getString("numContratPrec"));
 
             Assurance assurance = new Assurance(nContrat, prime, PJ, quotiteJurisprudence, Date, BatimentAssocie, ContratPrec);
             assurance.setAugmentationTotale(augmentation);

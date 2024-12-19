@@ -21,4 +21,19 @@ public class Batiment {
         return this.IDBatiement;
     }
 
+    public String getAdresse() {
+        return Adresse;
+    }
+
+    public String getCodePostal() {
+        return CP;
+    }
+
+    public String getVille() {
+        return Ville;
+    }
+
+    public String getDateConstruction() {
+        return DateConstruction;
+    }
 }

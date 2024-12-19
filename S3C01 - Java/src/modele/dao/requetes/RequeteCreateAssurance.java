@@ -9,7 +9,7 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
 
     @Override
     public String requete() {
-        return "INSERT INTO ASSURANCE (numContrat, Prime, quotiteJurisprudence, montantQuotite, total, " +
+        return "INSERT INTO SAE_ASSURANCE (numContrat, Prime, quotiteJurisprudence, montantQuotite, total, " +
                     "augmentationTotal, DateAssurance, IDProtectionJuridique, IDBatiment, numContratPrec)" +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }

@@ -9,7 +9,7 @@ public class RequeteUpdateBail extends Requete<Bail> {
 
     @Override
     public String requete() {
-        return "UPDATE Bail SET LoyerTTC = ? AND CautionTTC = ? AND IndiceInitial = ? AND DateSignatureBail = ? " +
+        return "UPDATE SAE_Bail SET LoyerTTC = ? AND CautionTTC = ? AND IndiceInitial = ? AND DateSignatureBail = ? " +
                 "AND ValeurProvisionInitiale = ? AND StatutDuBail = ? AND IDBien = ? WHERE IDContrat = ?)";
     }
 

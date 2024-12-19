@@ -1,6 +1,7 @@
 package modele.dao.requetes;
 
 import modele.Bail;
+import modele.Batiment;
 
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -9,7 +10,7 @@ public class RequeteCreateBail extends Requete<Bail> {
 
     @Override
     public String requete() {
-        return "INSERT INTO Bail (IDContrat, LoyerTTC, CautionTTC, IndiceInitial, DateSignatureBail, " +
+        return "INSERT INTO SAE_Bail (IDContrat, LoyerTTC, CautionTTC, IndiceInitial, DateSignatureBail, " +
                 "ValeurProvisionInitiale, StatutDuBail, IDBien) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     }

@@ -6,6 +6,6 @@ public class RequeteSelectFactureTravaux extends Requete<FactureTravaux> {
 
 	@Override
 	public String requete() {
-		return "SELECT * FROM FactureTravaux";
+		return "SELECT * FROM SAE_FactureTravaux";
 	}	
 }

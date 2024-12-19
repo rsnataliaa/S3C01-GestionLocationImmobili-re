@@ -6,6 +6,6 @@ public class RequeteSelectLocataire extends Requete<Locataire> {
 
 	@Override
 	public String requete() {
-		return "SELECT * FROM Locataire";
+		return "SELECT * FROM SAE_Locataire";
 	}	
 }

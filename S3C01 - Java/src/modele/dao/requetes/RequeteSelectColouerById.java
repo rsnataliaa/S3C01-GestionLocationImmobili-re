@@ -10,7 +10,7 @@ public class RequeteSelectColouerById extends Requete<Colouer> {
     @Override
     public String requete() {
         // TODO à revoir
-        return "SELECT * FROM Colouer WHERE IDContrat = ? AND IDLocataire = ?";
+        return "SELECT * FROM SAE_Colouer WHERE IDContrat = ? AND IDLocataire = ?";
     }
 
     @Override

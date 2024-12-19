@@ -9,7 +9,7 @@ public class RequeteSelectLogementById extends Requete<Logement> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Logement WHERE IDBien = ?";
+        return "SELECT * FROM SAE_Logement WHERE IDBien = ?";
     }
 
     @Override

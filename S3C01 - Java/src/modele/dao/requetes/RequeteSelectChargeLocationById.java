@@ -8,7 +8,7 @@ import modele.ChargeLocation;
 public class RequeteSelectChargeLocationById extends Requete<ChargeLocation> {
 
     public String requete() {
-        return "SELECT * FROM ChargeLocation WHERE IDChargeLocation = ?";
+        return "SELECT * FROM SAE_ChargeLocation WHERE IDChargeLocation = ?";
     }
 
     @Override

@@ -2,12 +2,10 @@ package modele.dao;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBatiment;
+import modele.dao.requetes.*;
 
 public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
 
@@ -18,15 +16,44 @@ public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
 
     @Override
     public void update(Batiment obj) throws SQLException {
-        miseAJour(new RequeteSelectBatiment(), obj);
+        Batiment batiment = new DaoBatiment().findById(new RequeteSelectBatimentById(), obj.getIDBatiment());
+        if (batiment != null) {
+            try {
+                miseAJour(new RequeteUpdateBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalStateException("Le bâtiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(Batiment obj) {
+    public void create(Batiment obj) throws SQLException {
+        Batiment batiment = new DaoBatiment().findById(new RequeteSelectBatimentById(), obj.getIDBatiment());
+        if (batiment == null) {
+            try {
+                miseAJour(new RequeteCreateBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bâtiment existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Batiment obj) throws SQLException {
+        Batiment batiment = new DaoBatiment().findById(new RequeteSelectBatimentById(), obj.getIDBatiment());
+        if (batiment != null) {
+            try {
+                miseAJour(new RequeteDeleteBatimentById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bâtiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override

@@ -9,7 +9,7 @@ public class RequeteSelectProvisionById extends Requete<Provision> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Provision WHERE IDProvision = ?";
+        return "SELECT * FROM SAE_Provision WHERE IDProvision = ?";
     }
 
     @Override

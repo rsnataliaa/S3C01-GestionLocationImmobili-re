@@ -9,7 +9,7 @@ public class RequeteSelectDevisById extends Requete<Devis> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Devis WHERE NumDevis = ?";
+        return "SELECT * FROM SAE_Devis WHERE NumDevis = ?";
     }
 
     @Override

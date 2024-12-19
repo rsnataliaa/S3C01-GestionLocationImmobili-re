@@ -9,7 +9,7 @@ public class RequeteUpdateAssurance extends Requete<Assurance> {
 
     @Override
     public String requete() {
-        return "UPDATE ASSURANCE SET Prime = ? AND quotiteJurisprudence = ? AND montantQuotite = ? " +
+        return "UPDATE SAE_ASSURANCE SET Prime = ? AND quotiteJurisprudence = ? AND montantQuotite = ? " +
                 "AND total = ? AND augmentationTotal = ? AND DateAssurance = ? AND IDProtectionJuridique = ? " +
                 "AND IDBatiment = ? AND numContratPrec = ? WHERE numContrat = ?";
     }

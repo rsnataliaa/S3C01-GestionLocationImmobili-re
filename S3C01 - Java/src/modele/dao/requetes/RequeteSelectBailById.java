@@ -8,7 +8,7 @@ import modele.Bail;
 public class RequeteSelectBailById extends Requete<Bail> {
 
     public String requete() {
-        return "SELECT * FROM Bail WHERE IDContrat = ?";
+        return "SELECT * FROM SAE_Bail WHERE IDContrat = ?";
     }
 
     @Override
