@@ -5,9 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBatiment;
-import modele.dao.requetes.RequeteSelectBien;
+import modele.dao.requetes.*;
 
 public class DaoBien extends DaoModele<Bien> implements Dao<Bien> {
 
@@ -18,15 +16,44 @@ public class DaoBien extends DaoModele<Bien> implements Dao<Bien> {
 
     @Override
     public void update(Bien obj) throws SQLException {
-        miseAJour(new RequeteSelectBien(), obj);
+        Bien bien = new DaoBien().findById(new RequeteSelectBienById(), obj.getIDBien());
+        if (bien != null) {
+            try {
+                miseAJour(new RequeteUpdateBien(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bien ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(Bien obj) {
+    public void create(Bien obj) throws SQLException {
+        Bien bien = new DaoBien().findById(new RequeteSelectBienById(), obj.getIDBien());
+        if (bien == null) {
+            try {
+                miseAJour(new RequeteCreateBien(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bien existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Bien obj) throws SQLException {
+        Bien bien = new DaoBien().findById(new RequeteSelectBienById(), obj.getIDBien());
+        if (bien != null) {
+            try {
+                miseAJour(new RequeteDeleteBienById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le bien ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override

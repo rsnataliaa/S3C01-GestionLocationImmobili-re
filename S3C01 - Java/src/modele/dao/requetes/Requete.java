@@ -1,7 +1,5 @@
 package modele.dao.requetes;
 
-import modele.Batiment;
-
 import java.sql.PreparedStatement;
 
 public abstract class Requete<T> {

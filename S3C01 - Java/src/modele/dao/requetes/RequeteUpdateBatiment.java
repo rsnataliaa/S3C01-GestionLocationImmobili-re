@@ -16,7 +16,7 @@ public class RequeteUpdateBatiment extends Requete<Batiment> {
     @Override
     public void parametres(PreparedStatement prSt, Batiment batiment) {
         if (batiment == null) {
-            throw new IllegalArgumentException("L'assurance ne peux être vide");
+            throw new IllegalArgumentException("Le bâtiment ne peux être vide");
         }
         try {
             prSt.setString(1, batiment.getAdresse());

@@ -25,4 +25,28 @@ public class Bien {
     public String getIDBien() {
         return this.IDBien;
     }
+
+    public String getNumeroFiscal() {
+        return this.NumeroFiscal;
+    }
+
+    public float getSurface() {
+        return Surface;
+    }
+
+    public String getStatutBien() {
+        return StatutBien;
+    }
+
+    public String getComplementAdresse() {
+        return ComplementAdresse;
+    }
+
+    public Batiment getBatiment() {
+        return Batiment;
+    }
+
+    public Bien getBienAssocie() {
+        return BienAssocie;
+    }
 }

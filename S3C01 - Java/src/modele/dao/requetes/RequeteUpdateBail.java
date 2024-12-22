@@ -16,7 +16,7 @@ public class RequeteUpdateBail extends Requete<Bail> {
     @Override
     public void parametres(PreparedStatement prSt, Bail bail) {
         if (bail == null) {
-            throw new IllegalArgumentException("L'assurance ne peux être vide");
+            throw new IllegalArgumentException("Le bail ne peux être vide");
         }
         try {
             prSt.setString(1, String.valueOf(bail.getLoyerTTC()));
