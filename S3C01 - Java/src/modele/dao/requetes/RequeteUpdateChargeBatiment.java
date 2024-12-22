@@ -25,14 +25,14 @@ public class RequeteUpdateChargeBatiment extends Requete<ChargeBatiment> {
         try {
             prSt.setString(1, chargeBatiment.getAnneeCharge());
             prSt.setString(2, chargeBatiment.getFrequenceChargeElec());
-            prSt.setString(3, String.valueOf(chargeBatiment.getMontantElectricite()));
-            prSt.setString(4, String.valueOf(chargeBatiment.getTotalCotisationTaxeFonciere()));
-            prSt.setString(5, String.valueOf(chargeBatiment.getMontantOrdureMenagere()));
-            prSt.setString(6, String.valueOf(chargeBatiment.getMontantADeclarer()));
-            prSt.setString(7, String.valueOf(chargeBatiment.getPourcentage()));
-            prSt.setString(8, String.valueOf(chargeBatiment.getEauTotalFacture()));
-            prSt.setString(9, String.valueOf(chargeBatiment.getEauMontantBaseCompteur()));
-            prSt.setString(10, String.valueOf(chargeBatiment.getEauPrixMoyenConsommation()));
+            prSt.setFloat(3, chargeBatiment.getMontantElectricite());
+            prSt.setFloat(4, chargeBatiment.getTotalCotisationTaxeFonciere());
+            prSt.setFloat(5, chargeBatiment.getMontantOrdureMenagere());
+            prSt.setFloat(6, chargeBatiment.getMontantADeclarer());
+            prSt.setFloat(7, chargeBatiment.getPourcentage());
+            prSt.setFloat(8, chargeBatiment.getEauTotalFacture());
+            prSt.setFloat(9, chargeBatiment.getEauMontantBaseCompteur());
+            prSt.setFloat(10, chargeBatiment.getEauPrixMoyenConsommation());
             prSt.setString(11, chargeBatiment.getStatutRegularisationBatiment());
             prSt.setString(12, chargeBatiment.getIDChargeBatiment());
         } catch (SQLException e) {

@@ -20,11 +20,11 @@ public class RequeteUpdateAssurance extends Requete<Assurance> {
             throw new IllegalArgumentException("L'assurance ne peux être vide");
         }
         try {
-            prSt.setString(1, String.valueOf(assurance.getPrime()));
-            prSt.setString(2, String.valueOf(assurance.getQuotiteJurisprudence()));
-            prSt.setString(3, String.valueOf(assurance.getMontantQuotite()));
-            prSt.setString(4, String.valueOf(assurance.getTotal()));
-            prSt.setString(5, String.valueOf(assurance.getAugmentationTotal()));
+            prSt.setFloat(1, assurance.getPrime());
+            prSt.setFloat(2, assurance.getQuotiteJurisprudence());
+            prSt.setFloat(3, assurance.getMontantQuotite());
+            prSt.setFloat(4, assurance.getTotal());
+            prSt.setFloat(5, assurance.getAugmentationTotal());
             prSt.setString(6, assurance.getDateContrat());
             prSt.setString(7, assurance.getProtectionJuridique().getIDProtectionJuridique());
             prSt.setString(8, assurance.getBatiment().getIDBatiment());

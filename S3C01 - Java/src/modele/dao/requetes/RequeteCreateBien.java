@@ -21,7 +21,7 @@ public class RequeteCreateBien extends Requete<Bien> {
         try {
             prSt.setString(1, bien.getIDBien());
             prSt.setString(2, bien.getNumeroFiscal());
-            prSt.setString(3, String.valueOf(bien.getSurface()));
+            prSt.setFloat(3, bien.getSurface());
             prSt.setString(4, bien.getStatutBien());
             prSt.setString(5, bien.getComplementAdresse());
             prSt.setString(6, bien.getBatiment().getIDBatiment());

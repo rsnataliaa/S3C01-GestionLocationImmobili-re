@@ -20,7 +20,7 @@ public class RequeteUpdateBien extends Requete<Bien> {
         }
         try {
             prSt.setString(1, bien.getNumeroFiscal());
-            prSt.setString(2, String.valueOf(bien.getSurface()));
+            prSt.setFloat(2, bien.getSurface());
             prSt.setString(3, bien.getComplementAdresse());
             prSt.setString(4, bien.getStatutBien());
             prSt.setString(5, bien.getBatiment().getIDBatiment());

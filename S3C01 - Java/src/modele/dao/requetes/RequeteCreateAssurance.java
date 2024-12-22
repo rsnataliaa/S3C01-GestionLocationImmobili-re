@@ -21,11 +21,11 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
         }
         try {
             prSt.setString(1, assurance.getNumContrat());
-            prSt.setString(2, String.valueOf(assurance.getPrime()));
-            prSt.setString(3, String.valueOf(assurance.getQuotiteJurisprudence()));
-            prSt.setString(4, String.valueOf(assurance.getMontantQuotite()));
-            prSt.setString(5, String.valueOf(assurance.getTotal()));
-            prSt.setString(6, String.valueOf(assurance.getAugmentationTotal()));
+            prSt.setFloat(2, assurance.getPrime());
+            prSt.setFloat(3, assurance.getQuotiteJurisprudence());
+            prSt.setFloat(4, assurance.getMontantQuotite());
+            prSt.setFloat(5, assurance.getTotal());
+            prSt.setFloat(6, assurance.getAugmentationTotal());
             prSt.setString(7, assurance.getDateContrat());
             prSt.setString(8, assurance.getProtectionJuridique().getIDProtectionJuridique());
             prSt.setString(9, assurance.getBatiment().getIDBatiment());

@@ -19,11 +19,11 @@ public class RequeteUpdateBail extends Requete<Bail> {
             throw new IllegalArgumentException("Le bail ne peux être vide");
         }
         try {
-            prSt.setString(1, String.valueOf(bail.getLoyerTTC()));
-            prSt.setString(2, String.valueOf(bail.getCaution()));
-            prSt.setString(3, String.valueOf(bail.getIndiceInitial()));
+            prSt.setFloat(1, bail.getLoyerTTC());
+            prSt.setFloat(2, bail.getCaution());
+            prSt.setFloat(3, bail.getIndiceInitial());
             prSt.setString(4, bail.getDateSignatureBail());
-            prSt.setString(5, String.valueOf(bail.getValeurProvisionInitiale()));
+            prSt.setFloat(5, bail.getValeurProvisionInitiale());
             prSt.setString(6, bail.getStatutBail());
             prSt.setString(7, bail.getBien().getIDBien());
             prSt.setString(8, bail.getIDContrat());

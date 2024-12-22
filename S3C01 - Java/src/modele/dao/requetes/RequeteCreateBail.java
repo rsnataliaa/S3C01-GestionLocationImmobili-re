@@ -22,11 +22,11 @@ public class RequeteCreateBail extends Requete<Bail> {
         }
         try {
             prSt.setString(1, bail.getIDContrat());
-            prSt.setString(2, String.valueOf(bail.getLoyerTTC()));
-            prSt.setString(3, String.valueOf(bail.getCaution()));
-            prSt.setString(4, String.valueOf(bail.getIndiceInitial()));
+            prSt.setFloat(2, bail.getLoyerTTC());
+            prSt.setFloat(3, bail.getCaution());
+            prSt.setFloat(4, bail.getIndiceInitial());
             prSt.setString(5, bail.getDateSignatureBail());
-            prSt.setString(6, String.valueOf(bail.getValeurProvisionInitiale()));
+            prSt.setFloat(6, bail.getValeurProvisionInitiale());
             prSt.setString(7, bail.getStatutBail());
             prSt.setString(8, bail.getBien().getIDBien());
         } catch (SQLException e) {
