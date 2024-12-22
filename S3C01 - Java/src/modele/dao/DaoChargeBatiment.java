@@ -5,10 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBatiment;
-import modele.dao.requetes.RequeteSelectBien;
-import modele.dao.requetes.RequeteSelectChargeBatiment;
+import modele.dao.requetes.*;
 
 public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<ChargeBatiment> {
 
@@ -19,11 +16,30 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
 
     @Override
     public void update(ChargeBatiment obj) throws SQLException {
-        miseAJour(new RequeteSelectChargeBatiment(), obj);
+        ChargeBatiment chargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), obj.getIDChargeBatiment());
+        if (chargeBatiment != null) {
+            try {
+                miseAJour(new RequeteUpdateChargeBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ChargeBatiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(ChargeBatiment obj) {
+    public void create(ChargeBatiment obj) throws SQLException {
+        ChargeBatiment chargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), obj.getIDChargeBatiment());
+        if (chargeBatiment == null) {
+            try {
+                miseAJour(new RequeteCreateChargeBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ChargeBatiment existe déjà dans la BD");
+        }
     }
 
     @Override
@@ -43,7 +59,7 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
             String StatutRegularisationBatiment = curseur.getString("StatutRegularisationBatiment");
 
             Batiment batiment = new DaoBatiment().findById(
-                    new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
+                    new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
 
             ChargeBatiment chargeBatiment = new ChargeBatiment(IDChargeBatiment, AnneeCharge, FrequenceChargeElec,
                     totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, StatutRegularisationBatiment, batiment);
@@ -58,7 +74,7 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
 
             return chargeBatiment;
         } else {
-            throw new SQLException("Aucune donnée trouvé pour cette charge de batiment");
+            throw new SQLException("Aucune donnée trouvé pour cette charge de bâtiment");
         }
     }
 }

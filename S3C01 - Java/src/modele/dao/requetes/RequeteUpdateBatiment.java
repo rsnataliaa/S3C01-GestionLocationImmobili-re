@@ -10,7 +10,7 @@ public class RequeteUpdateBatiment extends Requete<Batiment> {
     @Override
     public String requete() {
         return "UPDATE SAE_Batiment SET Adresse = ? AND CP = ? AND Ville = ? AND DateConstruction = ? " +
-                "WHERE IDBatiment = ?)";
+                "WHERE IDBatiment = ?";
     }
 
     @Override

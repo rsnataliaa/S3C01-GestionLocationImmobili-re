@@ -10,7 +10,7 @@ public class RequeteUpdateBien extends Requete<Bien> {
     @Override
     public String requete() {
         return "UPDATE SAE_Bien SET NumeroFiscal = ? AND Surface = ? AND ComplementAdresse = ? AND StatutDuBien = ? " +
-                "   AND IDBatiment = ? AND IDBienAssocier = ? WHERE IDBien = ?)";
+                "   AND IDBatiment = ? AND IDBienAssocier = ? WHERE IDBien = ?";
     }
 
     @Override
