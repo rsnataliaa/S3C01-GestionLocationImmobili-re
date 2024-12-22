@@ -16,7 +16,6 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     public void update(Assurance obj) throws SQLException {
-        // TODO Vérifier si c'est un new RequeteSelectAssuranceById() ou RequeteSelectAssurance()
         Assurance assurance = new DaoAssurance().findById(new RequeteSelectAssuranceById(), obj.getNumContrat());
         if (assurance != null) {
             try {

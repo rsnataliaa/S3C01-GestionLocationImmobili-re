@@ -1,9 +1,7 @@
 package modele.dao.requetes;
 
-import modele.Bail;
 import modele.Batiment;
 
-import javax.swing.plaf.basic.BasicMenuItemUI;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 

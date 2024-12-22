@@ -16,7 +16,7 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
     @Override
     public void update(Bail obj) throws SQLException {
-        Bail bail = new DaoBail().findById(new RequeteSelectBail(), obj.getIDContrat());
+        Bail bail = new DaoBail().findById(new RequeteSelectBailById(), obj.getIDContrat());
         if (bail != null) {
             try {
                 miseAJour(new RequeteUpdateBail(), obj);
@@ -30,7 +30,7 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
     @Override
     public void create(Bail obj) throws SQLException {
-        Bail bail = new DaoBail().findById(new RequeteSelectBail(), obj.getIDContrat());
+        Bail bail = new DaoBail().findById(new RequeteSelectBailById(), obj.getIDContrat());
         if (bail == null) {
             try {
                 miseAJour(new RequeteCreateBail(), obj);
@@ -44,7 +44,7 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
     @Override
     public void delete(Bail obj) throws SQLException {
-        Bail bail = new DaoBail().findById(new RequeteSelectBail(), obj.getIDContrat());
+        Bail bail = new DaoBail().findById(new RequeteSelectBailById(), obj.getIDContrat());
         if (bail != null) {
             try {
                 miseAJour(new RequeteDeleteBailById(), obj);
@@ -66,10 +66,9 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
             String DateSignatureBail = curseur.getDate("DateSignatureBail").toString();
             float ValeurProvisionInitiale = curseur.getFloat("ValeurProvisionInitiale");
             String StatutBail = curseur.getString("StatutDuBail");
-            Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
+            Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
+
             return new Bail(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien);
-
-
         } else {
             throw new SQLException("Aucune donnée trouvé pour ce bail");
         }
