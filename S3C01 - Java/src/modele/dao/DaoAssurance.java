@@ -72,6 +72,7 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
             Assurance ContratPrec = new DaoAssurance().findById(new RequeteSelectAssuranceById(), curseur.getString("numContratPrec"));
 
             Assurance assurance = new Assurance(nContrat, prime, PJ, quotiteJurisprudence, Date, BatimentAssocie, ContratPrec);
+            assurance.setMontantQuotite(quotiteJurisprudence);
             assurance.setAugmentationTotale(augmentation);
             assurance.setTotal(total);
 

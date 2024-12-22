@@ -5,9 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectChargeBatiment;
-import modele.dao.requetes.RequeteSelectChargeElecBatiment;
+import modele.dao.requetes.*;
 
 public class DaoChargeElecBatiment extends DaoModele<ChargeElecBatiment> implements Dao<ChargeElecBatiment> {
 
@@ -18,15 +16,44 @@ public class DaoChargeElecBatiment extends DaoModele<ChargeElecBatiment> impleme
 
     @Override
     public void update(ChargeElecBatiment obj) throws SQLException {
-        miseAJour(new RequeteSelectChargeElecBatiment(), obj);
+        ChargeElecBatiment chargeElecBatiment = new DaoChargeElecBatiment().findById(new RequeteSelectChargeElecBatimentById(), obj.getIDChargeElecBatiment());
+        if (chargeElecBatiment != null) {
+            try {
+                miseAJour(new RequeteUpdateChargeElecBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ChargeElecBatiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(ChargeElecBatiment obj) {
+    public void create(ChargeElecBatiment obj) throws SQLException {
+        ChargeElecBatiment chargeElecBatiment = new DaoChargeElecBatiment().findById(new RequeteSelectChargeElecBatimentById(), obj.getIDChargeElecBatiment());
+        if (chargeElecBatiment == null) {
+            try {
+                miseAJour(new RequeteCreateChargeElecBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ChargeElecBatiment existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(ChargeElecBatiment obj) throws SQLException {
+        ChargeElecBatiment chargeElecBatiment = new DaoChargeElecBatiment().findById(new RequeteSelectChargeElecBatimentById(), obj.getIDChargeElecBatiment());
+        if (chargeElecBatiment != null) {
+            try {
+                miseAJour(new RequeteDeleteChargeElecBatimentById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ChargeElecBatiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
@@ -35,7 +62,7 @@ public class DaoChargeElecBatiment extends DaoModele<ChargeElecBatiment> impleme
             String id = curseur.getString("IDChargeElec");
             String moisCharge = curseur.getString("MoisCharge");
             float valeurCharge = curseur.getFloat("ValeurCharge");
-            ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatiment(), curseur.getString("IDIDChargeBatiment"));
+            ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDIDChargeBatiment"));
 
             return new ChargeElecBatiment(id, moisCharge, valeurCharge, ChargeBatiment);
         } else {

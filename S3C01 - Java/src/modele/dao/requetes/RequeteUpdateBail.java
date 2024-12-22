@@ -21,7 +21,7 @@ public class RequeteUpdateBail extends Requete<Bail> {
         try {
             prSt.setFloat(1, bail.getLoyerTTC());
             prSt.setFloat(2, bail.getCaution());
-            prSt.setFloat(3, bail.getIndiceInitial());
+            prSt.setInt(3, bail.getIndiceInitial());
             prSt.setString(4, bail.getDateSignatureBail());
             prSt.setFloat(5, bail.getValeurProvisionInitiale());
             prSt.setString(6, bail.getStatutBail());

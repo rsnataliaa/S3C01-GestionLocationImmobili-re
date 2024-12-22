@@ -26,15 +26,18 @@ public class RequeteUpdateChargeBatiment extends Requete<ChargeBatiment> {
             prSt.setString(1, chargeBatiment.getAnneeCharge());
             prSt.setString(2, chargeBatiment.getFrequenceChargeElec());
             prSt.setFloat(3, chargeBatiment.getMontantElectricite());
-            prSt.setFloat(4, chargeBatiment.getTotalCotisationTaxeFonciere());
+            prSt.setInt(4, chargeBatiment.getTotalCotisationTaxeFonciere());
             prSt.setFloat(5, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(6, chargeBatiment.getMontantADeclarer());
             prSt.setFloat(7, chargeBatiment.getPourcentage());
-            prSt.setFloat(8, chargeBatiment.getEauTotalFacture());
-            prSt.setFloat(9, chargeBatiment.getEauMontantBaseCompteur());
-            prSt.setFloat(10, chargeBatiment.getEauPrixMoyenConsommation());
-            prSt.setString(11, chargeBatiment.getStatutRegularisationBatiment());
-            prSt.setString(12, chargeBatiment.getIDChargeBatiment());
+            prSt.setFloat(8, chargeBatiment.getMontantEntretien());
+            prSt.setString(9, chargeBatiment.getFrequenceChargeEau());
+            prSt.setInt(10, chargeBatiment.getEauConsommation());
+            prSt.setFloat(11, chargeBatiment.getEauTotalFacture());
+            prSt.setFloat(12, chargeBatiment.getEauMontantBaseCompteur());
+            prSt.setFloat(13, chargeBatiment.getEauPrixMoyenConsommation());
+            prSt.setString(14, chargeBatiment.getStatutRegularisationBatiment());
+            prSt.setString(15, chargeBatiment.getIDChargeBatiment());
         } catch (SQLException e) {
             e.printStackTrace();
         }

@@ -45,94 +45,94 @@ public class ChargeBatiment {
     }
 
     public String getIDChargeBatiment() {
-        return IDChargeBatiment;
+        return this.IDChargeBatiment;
     }
 
     public String getAnneeCharge() {
-        return AnneeCharge;
+        return this.AnneeCharge;
     }
 
     public String getFrequenceChargeElec() {
-        return FrequenceChargeElec;
+        return this.FrequenceChargeElec;
     }
 
-    public Float getMontantElectricite() {
-        return MontantElectricite;
+    public float getMontantElectricite() {
+        return this.MontantElectricite;
     }
 
     public int getTotalCotisationTaxeFonciere() {
-        return TotalCotisationTaxeFonciere;
+        return this.TotalCotisationTaxeFonciere;
     }
 
     public float getMontantOrdureMenagere() {
-        return MontantOrdureMenagere;
+        return this.MontantOrdureMenagere;
     }
 
-    public Float getMontantADeclarer() {
-        return MontantADeclarer;
+    public float getMontantADeclarer() {
+        return this.MontantADeclarer;
     }
 
     public float getPourcentage() {
-        return Pourcentage;
+        return this.Pourcentage;
     }
 
-    public Float getMontantEntretien() {
-        return MontantEntretien;
+    public float getMontantEntretien() {
+        return this.MontantEntretien;
     }
 
     public String getFrequenceChargeEau() {
-        return FrequenceChargeEau;
+        return this.FrequenceChargeEau;
     }
 
-    public Integer getEauConsommation() {
-        return eauConsommation;
+    public int getEauConsommation() {
+        return this.eauConsommation;
     }
 
-    public Float getEauTotalFacture() {
-        return eauTotalFacture;
+    public float getEauTotalFacture() {
+        return this.eauTotalFacture;
     }
 
-    public Float getEauMontantBaseCompteur() {
-        return eauMontantBaseCompteur;
+    public float getEauMontantBaseCompteur() {
+        return this.eauMontantBaseCompteur;
     }
 
-    public Float getEauPrixMoyenConsommation() {
-        return eauPrixMoyenConsommation;
+    public float getEauPrixMoyenConsommation() {
+        return this.eauPrixMoyenConsommation;
     }
 
     public String getStatutRegularisationBatiment() {
-        return StatutRegularisationBatiment;
+        return this.StatutRegularisationBatiment;
     }
 
     public Batiment getBatiment() {
-        return Batiment;
+        return this.Batiment;
     }
 
-    public void setEauConsommation(Integer eauConsommation) {
+    public void setEauConsommation(int eauConsommation) {
         this.eauConsommation = eauConsommation;
     }
 
-    public void setEauTotalFacture(Float eauTotalFacture) {
+    public void setEauTotalFacture(float eauTotalFacture) {
         this.eauTotalFacture = eauTotalFacture;
     }
 
-    public void setEauMontantBaseCompteur(Float eauMontantBaseCompteur) {
+    public void setEauMontantBaseCompteur(float eauMontantBaseCompteur) {
         this.eauMontantBaseCompteur = eauMontantBaseCompteur;
     }
 
-    public void setEauPrixMoyenConsommation(Float eauPrixMoyenConsommation) {
+    public void setEauPrixMoyenConsommation(float eauPrixMoyenConsommation) {
         this.eauPrixMoyenConsommation = eauPrixMoyenConsommation;
     }
 
-    public void setMontantADeclarer(Float montantADeclarer) {
-        MontantADeclarer = montantADeclarer;
+    public void setMontantADeclarer(float montantADeclarer) {
+        this.MontantADeclarer = montantADeclarer;
     }
 
-    public void setMontantElectricite(Float montantElectricite) {
-        MontantElectricite = montantElectricite;
+    public void setMontantElectricite(float montantElectricite) {
+        this.MontantElectricite = montantElectricite;
     }
 
-    public void setMontantEntretien(Float montantEntretien) {
-        MontantEntretien = montantEntretien;
+    public void setMontantEntretien(float montantEntretien) {
+        this.MontantEntretien = montantEntretien;
     }
 }

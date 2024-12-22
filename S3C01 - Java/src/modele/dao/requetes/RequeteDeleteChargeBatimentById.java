@@ -15,7 +15,7 @@ public class RequeteDeleteChargeBatimentById extends Requete<ChargeBatiment> {
     @Override
     public void parametres(PreparedStatement prSt, ChargeBatiment chargeBatiment) {
         if (chargeBatiment == null) {
-            throw new IllegalArgumentException("Le bien ne peux être vide");
+            throw new IllegalArgumentException("La ChargeBatiment ne peux être vide");
         }
         try {
             prSt.setString(1, chargeBatiment.getIDChargeBatiment());

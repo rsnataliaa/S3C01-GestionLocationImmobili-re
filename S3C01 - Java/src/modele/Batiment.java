@@ -22,18 +22,18 @@ public class Batiment {
     }
 
     public String getAdresse() {
-        return Adresse;
+        return this.Adresse;
     }
 
     public String getCodePostal() {
-        return CP;
+        return this.CP;
     }
 
     public String getVille() {
-        return Ville;
+        return this.Ville;
     }
 
     public String getDateConstruction() {
-        return DateConstruction;
+        return this.DateConstruction;
     }
 }

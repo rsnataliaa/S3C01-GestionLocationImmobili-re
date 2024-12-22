@@ -31,22 +31,22 @@ public class Bien {
     }
 
     public float getSurface() {
-        return Surface;
+        return this.Surface;
     }
 
     public String getStatutBien() {
-        return StatutBien;
+        return this.StatutBien;
     }
 
     public String getComplementAdresse() {
-        return ComplementAdresse;
+        return this.ComplementAdresse;
     }
 
     public Batiment getBatiment() {
-        return Batiment;
+        return this.Batiment;
     }
 
     public Bien getBienAssocie() {
-        return BienAssocie;
+        return this.BienAssocie;
     }
 }
