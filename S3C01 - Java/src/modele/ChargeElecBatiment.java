@@ -30,6 +30,8 @@ public class ChargeElecBatiment {
         return this.ChargeBatiment;
     }
 
+    /* // Mise en attente d'un cas d'utilisation
+
     public void setMoisCharge(String moisCharge) {
         char[] char_table = moisCharge.toLowerCase().toCharArray();
         char_table[0]=Character.toUpperCase(char_table[0]);
@@ -40,4 +42,5 @@ public class ChargeElecBatiment {
     public void setValeurCharge(float valeurCharge) {
         this.ValeurCharge = valeurCharge;
     }
+    */
 }

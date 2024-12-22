@@ -38,22 +38,22 @@ public class Bail {
     }
 
     public int getIndiceInitial() {
-        return IndiceInitial;
+        return this.IndiceInitial;
     }
 
     public String getDateSignatureBail() {
-        return DateSignatureBail;
+        return this.DateSignatureBail;
     }
 
     public float getValeurProvisionInitiale() {
-        return ValeurProvisionInitiale;
+        return this.ValeurProvisionInitiale;
     }
 
     public String getStatutBail() {
-        return StatutBail;
+        return this.StatutBail;
     }
 
     public Bien getBien() {
-        return Bien;
+        return this.Bien;
     }
 }

@@ -62,7 +62,7 @@ public class DaoChargeElecBatiment extends DaoModele<ChargeElecBatiment> impleme
             String id = curseur.getString("IDChargeElec");
             String moisCharge = curseur.getString("MoisCharge");
             float valeurCharge = curseur.getFloat("ValeurCharge");
-            ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDIDChargeBatiment"));
+            ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
 
             return new ChargeElecBatiment(id, moisCharge, valeurCharge, ChargeBatiment);
         } else {

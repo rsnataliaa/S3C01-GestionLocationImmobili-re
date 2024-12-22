@@ -23,7 +23,7 @@ public class RequeteCreateChargeBatiment extends Requete<ChargeBatiment> {
             prSt.setString(1, chargeBatiment.getIDChargeBatiment());
             prSt.setString(2, chargeBatiment.getAnneeCharge());
             prSt.setString(3, chargeBatiment.getFrequenceChargeElec());
-            prSt.setFloat(4, chargeBatiment.getTotalCotisationTaxeFonciere());
+            prSt.setInt(4, chargeBatiment.getTotalCotisationTaxeFonciere());
             prSt.setFloat(5, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(6, chargeBatiment.getPourcentage());
             prSt.setString(7, chargeBatiment.getFrequenceChargeEau());

@@ -24,10 +24,10 @@ public class RequeteCreateBail extends Requete<Bail> {
             prSt.setString(1, bail.getIDContrat());
             prSt.setFloat(2, bail.getLoyerTTC());
             prSt.setFloat(3, bail.getCaution());
-            prSt.setFloat(4, bail.getIndiceInitial());
+            prSt.setInt(4, bail.getIndiceInitial());
             prSt.setString(5, bail.getDateSignatureBail());
             prSt.setFloat(6, bail.getValeurProvisionInitiale());
-            prSt.setString(7, bail.getStatutBail());
+            prSt.setString(7, bail.getStatutBail());            // TODO peut être utiliser setDate() ?
             prSt.setString(8, bail.getBien().getIDBien());
         } catch (SQLException e) {
             e.printStackTrace();
