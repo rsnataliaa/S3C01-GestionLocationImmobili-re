@@ -44,6 +44,16 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
 
     @Override
     public void delete(ChargeBatiment obj) throws SQLException {
+        ChargeBatiment chargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), obj.getIDChargeBatiment());
+        if (chargeBatiment != null) {
+            try {
+                miseAJour(new RequeteDeleteChargeBatimentById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ChargeBatiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
