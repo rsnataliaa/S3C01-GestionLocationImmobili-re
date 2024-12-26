@@ -31,15 +31,16 @@ public class DaoDevis extends DaoModele<Devis> implements Dao<Devis> {
 
     @Override
     protected Devis creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String NumDevis = curseur.getString("NumDevis");
             String Entreprise = curseur.getString("Entreprise");
             float Montant = curseur.getFloat("Montant");
             String DateDevis = curseur.getDate("DateDevis").toString();
             String DescriptionTravaux = curseur.getString("DescriptionTravaux");
             return new Devis(NumDevis, Entreprise, Montant, DateDevis, DescriptionTravaux);
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

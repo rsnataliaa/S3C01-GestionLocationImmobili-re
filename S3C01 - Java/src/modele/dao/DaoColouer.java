@@ -31,7 +31,7 @@ public class DaoColouer extends DaoModele<Colouer> implements Dao<Colouer> {
 
     @Override
     protected Colouer creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
             String DateDebut = curseur.getDate("DateDebutOccupation").toString();
             String DateFin = curseur.getDate("DateFinOccupation").toString();
@@ -41,9 +41,9 @@ public class DaoColouer extends DaoModele<Colouer> implements Dao<Colouer> {
             float PaiementAEffectuer = curseur.getFloat("PaiementAEffectuer");
             boolean paiementsAJour = curseur.getBoolean("paiementsAJour");
             return new Colouer(bail, DateDebut, DateFin, QuotiteLoyer, QuotiteProvisions, DernierLoyerPaye, PaiementAEffectuer, paiementsAJour);
-
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

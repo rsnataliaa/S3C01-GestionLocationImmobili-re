@@ -32,4 +32,88 @@ public class Locataire {
     public String getIDLocataire() {
         return this.IDLocataire;
     }
+
+    public void setIDLocataire(final String IDLocataire) {
+        this.IDLocataire = IDLocataire;
+    }
+
+    public String getNom() {
+        return this.Nom;
+    }
+
+    public void setNom(final String nom) {
+        this.Nom = nom;
+    }
+
+    public String getPrenom() {
+        return this.Prenom;
+    }
+
+    public void setPrenom(final String prenom) {
+        this.Prenom = prenom;
+    }
+
+    public String getAdresse() {
+        return this.Adresse;
+    }
+
+    public void setAdresse(final String adresse) {
+        this.Adresse = adresse;
+    }
+
+    public String getCodePostal() {
+        return this.CodePostal;
+    }
+
+    public void setCodePostal(final String codePostal) {
+        this.CodePostal = codePostal;
+    }
+
+    public String getVille() {
+        return this.Ville;
+    }
+
+    public void setVille(final String ville) {
+        this.Ville = ville;
+    }
+
+    public String getDateNaissance() {
+        return this.DateNaissance;
+    }
+
+    public void setDateNaissance(final String dateNaissance) {
+        this.DateNaissance = dateNaissance;
+    }
+
+    public String getNumTelephone() {
+        return this.NumTelephone;
+    }
+
+    public void setNumTelephone(final String numTelephone) {
+        this.NumTelephone = numTelephone;
+    }
+
+    public String getEmail() {
+        return this.Email;
+    }
+
+    public void setEmail(final String email) {
+        this.Email = email;
+    }
+
+    public String getLieuNaissance() {
+        return this.LieuNaissance;
+    }
+
+    public void setLieuNaissance(final String lieuNaissance) {
+        this.LieuNaissance = lieuNaissance;
+    }
+
+    public String getCivilite() {
+        return this.Civilite;
+    }
+
+    public void setCivilite(final String civilite) {
+        this.Civilite = civilite;
+    }
 }

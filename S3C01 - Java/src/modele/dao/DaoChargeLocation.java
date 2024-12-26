@@ -58,7 +58,7 @@ public class DaoChargeLocation extends DaoModele<ChargeLocation> implements Dao<
 
     @Override
     protected ChargeLocation creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String iDChargeLocation = curseur.getString("IDChargeLocation");
             String dateCharge = String.valueOf(curseur.getDate("DateCharge"));
             int nbMois = curseur.getInt("NbMoisOccupation");
@@ -81,8 +81,9 @@ public class DaoChargeLocation extends DaoModele<ChargeLocation> implements Dao<
             chargeLoc.setResteACharge(curseur.getFloat("resteACharge"));
             chargeLoc.setNouvelleProvision(curseur.getFloat("nouvelleProvision"));
             return chargeLoc;
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour cette charge location");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

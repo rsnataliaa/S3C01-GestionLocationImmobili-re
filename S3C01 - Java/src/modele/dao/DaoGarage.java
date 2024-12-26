@@ -32,19 +32,20 @@ public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
 
     @Override
     protected Garage creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDBien");
             String NumFiscal = curseur.getString("NumeroFiscal");
             float Surface = curseur.getFloat("Surface");
             String Statut = curseur.getString("StatutDuBien");
             String compAddr = curseur.getString("ComplementAdresse");
             Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
-            Bien BienAssocie = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBienAssocier"));
+            String IDBienAssocie = curseur.getString("IDBienAssocier");
             String acces = curseur.getString("Acces");
 
-            return new Garage(ID, NumFiscal, Surface, Statut, compAddr, Bat, BienAssocie, acces);
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour le garage");
+            return new Garage(ID, NumFiscal, Surface, Statut, compAddr, Bat, IDBienAssocie, acces);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

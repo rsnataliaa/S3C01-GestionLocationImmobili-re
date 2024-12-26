@@ -58,7 +58,7 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
     @Override
     protected Bail creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDContrat");
             float Loyer = curseur.getFloat("LoyerTTC");
             float Caution = curseur.getFloat("CautionTTC");
@@ -69,8 +69,9 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
             Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
 
             return new Bail(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien);
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

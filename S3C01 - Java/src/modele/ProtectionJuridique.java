@@ -7,9 +7,9 @@ public class ProtectionJuridique {
     private int nbProtectionJuridique;
     private String DatePJ;
     private Float augmentationProtectionJuridique;
-    private ProtectionJuridique IDProtectionJuridiquePrecedente;
+    private String IDProtectionJuridiquePrecedente;
 
-    public ProtectionJuridique(String ID, float valeur, int nb, String Date, ProtectionJuridique IDPJPrec) {
+    public ProtectionJuridique(String ID, float valeur, int nb, String Date, String IDPJPrec) {
         this.IDProtectionJuridique = ID;
         this.ValeurProtectionJuridique = valeur;
         this.nbProtectionJuridique = nb;

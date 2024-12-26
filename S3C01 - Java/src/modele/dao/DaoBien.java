@@ -58,18 +58,18 @@ public class DaoBien extends DaoModele<Bien> implements Dao<Bien> {
 
     @Override
     protected Bien creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDBien");
             String NumFiscal = curseur.getString("NumeroFiscal");
             String compAddr = curseur.getString("ComplementAdresse");
             float Surface = curseur.getFloat("Surface");
             String Statut = curseur.getString("StatutDuBien");
             Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
-            Bien BienAssocie = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBienAssocier"));
-
-            return new Bien(ID, NumFiscal, Surface, Statut, compAddr, Bat, BienAssocie);
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bien");
+            String IDBienAssocie = curseur.getString("IDBienAssocier");
+            return new Bien(ID, NumFiscal, Surface, Statut, compAddr, Bat,IDBienAssocie );
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
+        return null;
     }
 }

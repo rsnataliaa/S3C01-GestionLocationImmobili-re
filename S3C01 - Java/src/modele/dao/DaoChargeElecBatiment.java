@@ -58,15 +58,16 @@ public class DaoChargeElecBatiment extends DaoModele<ChargeElecBatiment> impleme
 
     @Override
     protected ChargeElecBatiment creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try{
             String id = curseur.getString("IDChargeElec");
             String moisCharge = curseur.getString("MoisCharge");
             float valeurCharge = curseur.getFloat("ValeurCharge");
             ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
 
             return new ChargeElecBatiment(id, moisCharge, valeurCharge, ChargeBatiment);
-        } else {
-            throw new SQLException("Aucune donnée pour la Charge Electric Bâtiment");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

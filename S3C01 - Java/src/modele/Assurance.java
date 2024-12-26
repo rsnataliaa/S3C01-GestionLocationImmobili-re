@@ -1,5 +1,8 @@
 package modele;
 
+import modele.dao.DaoAssurance;
+import modele.dao.requetes.RequeteSelectAssuranceById;
+
 public class Assurance {
 
     private String numContrat;
@@ -9,14 +12,13 @@ public class Assurance {
     private Float total;
     private Float augmentationTotale;
     private String dateContrat;
-
     private ProtectionJuridique ProtectionJuridique;
     private Batiment Batiment;
-    private Assurance AssurancePrec;
+    private String numAssurancePrec;
 
 
     public Assurance(String nContrat, float prime, ProtectionJuridique PJ, float quotiteJurisprudence,
-                     String Date, Batiment BatimentAssocie, Assurance nContratPrec) {
+                     String Date, Batiment BatimentAssocie, String nContratPrec) {
         this.numContrat = nContrat;
         this.Prime = prime;
         this.quotiteJurisprudence = quotiteJurisprudence;
@@ -24,8 +26,7 @@ public class Assurance {
         this.total = null;
         this.augmentationTotale = null;
         this.dateContrat = Date;
-
-        this.AssurancePrec = nContratPrec;
+        this.numAssurancePrec = nContratPrec;
         this.Batiment = BatimentAssocie;
         this.ProtectionJuridique = PJ;
     }
@@ -66,8 +67,16 @@ public class Assurance {
         return Batiment;
     }
 
+    public String getNumAssurancePrec() {
+        return numAssurancePrec;
+    }
     public Assurance getAssurancePrec() {
-        return AssurancePrec;
+        try {
+            return new DaoAssurance().findById(new RequeteSelectAssuranceById(), this.numAssurancePrec);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     public void setMontantQuotite(Float montantQuotite) {

@@ -58,27 +58,26 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
 
     @Override
     protected Assurance creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String nContrat = curseur.getString("numContrat");
             float prime = curseur.getFloat("Prime");
             ProtectionJuridique PJ = new DaoProtectionJuridique().findById(new RequeteSelectProtectionJuridiqueById(), curseur.getString("IDProtectionJuridique"));
             float quotiteJurisprudence = curseur.getFloat("quotiteJurisprudence");
-
             float total = curseur.getFloat("total");
             float augmentation = curseur.getFloat("augmentationTotal");
-
-            String Date = String.valueOf(curseur.getDate("Date"));
+            String Date = String.valueOf(curseur.getDate("DateAssurance"));
             Batiment BatimentAssocie = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
-            Assurance ContratPrec = new DaoAssurance().findById(new RequeteSelectAssuranceById(), curseur.getString("numContratPrec"));
+            String IDContratPrec = curseur.getString("numContratPrec");
 
-            Assurance assurance = new Assurance(nContrat, prime, PJ, quotiteJurisprudence, Date, BatimentAssocie, ContratPrec);
+            Assurance assurance = new Assurance(nContrat, prime, PJ, quotiteJurisprudence, Date, BatimentAssocie, IDContratPrec);
             assurance.setMontantQuotite(quotiteJurisprudence);
             assurance.setAugmentationTotale(augmentation);
             assurance.setTotal(total);
 
             return assurance;
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour l'assurance");
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
+        return null;
     }
 }

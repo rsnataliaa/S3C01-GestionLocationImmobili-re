@@ -24,7 +24,7 @@ public class RequeteUpdateBien extends Requete<Bien> {
             prSt.setString(3, bien.getComplementAdresse());
             prSt.setString(4, bien.getStatutBien());
             prSt.setString(5, bien.getBatiment().getIDBatiment());
-            prSt.setString(6, bien.getBienAssocie().getIDBien());
+            prSt.setString(6, bien.getIDBienAssocie());
             prSt.setString(7, bien.getIDBien());
         } catch (SQLException e) {
             e.printStackTrace();

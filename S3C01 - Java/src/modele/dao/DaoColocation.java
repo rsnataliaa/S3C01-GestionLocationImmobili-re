@@ -29,7 +29,7 @@ public class DaoColocation extends DaoModele<Colocation> implements Dao<Colocati
 
     @Override
     protected Colocation creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try{
             String ID = curseur.getString("IDContrat");
             float Loyer = curseur.getFloat("LoyerTTC");
             float Caution = curseur.getFloat("CautionTTC");
@@ -44,8 +44,9 @@ public class DaoColocation extends DaoModele<Colocation> implements Dao<Colocati
             int nbMaxColoc = curseur.getInt("NbMaxColocataire");
 
             return new Colocation(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien, nbColocActuel, nbMaxColoc);
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

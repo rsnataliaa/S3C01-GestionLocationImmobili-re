@@ -9,7 +9,7 @@ public class RequeteDeleteBatimentById extends Requete<Batiment> {
 
     @Override
     public String requete() {
-        return "DELETE FROM SAE_Batiment WHERE IDBatiment = ?)";
+        return "DELETE FROM SAE_Batiment WHERE IDBatiment = ?";
     }
 
     @Override

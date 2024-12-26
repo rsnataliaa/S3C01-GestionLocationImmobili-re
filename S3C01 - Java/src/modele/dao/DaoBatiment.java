@@ -31,13 +31,17 @@ public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
     @Override
     public void create(Batiment obj) throws SQLException {
         Batiment batiment = new DaoBatiment().findById(new RequeteSelectBatimentById(), obj.getIDBatiment());
+        System.out.println("ici1");
         if (batiment == null) {
             try {
-                miseAJour(new RequeteCreateBatiment(), obj);
+                System.out.println("ici2");
+                System.out.println(miseAJour(new RequeteCreateBatiment(), obj));
+                System.out.println("ici3");
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
+            System.out.println("Insertion existante pour le bâtiment : " + obj.getIDBatiment());
             throw new IllegalArgumentException("Le bâtiment existe déjà dans la BD");
         }
     }
@@ -58,16 +62,16 @@ public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
 
     @Override
     protected Batiment creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDBatiment");
             String Adresse = curseur.getString("Adresse");
             String CodePostal = curseur.getString("CP");
             String Ville = curseur.getString("Ville");
-            String Date = String.valueOf(curseur.getDate("Date"));
-
+            String Date = String.valueOf(curseur.getDate("DateConstruction"));
             return new Batiment(ID, Adresse, CodePostal, Ville, Date);
-        } else {
-            throw new SQLException("Aucune données trouvé pour le bâtiment");
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
+        return null;
     }
 }

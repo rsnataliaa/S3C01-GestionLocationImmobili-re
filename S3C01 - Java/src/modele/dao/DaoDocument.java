@@ -31,7 +31,7 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
 
     @Override
     protected Document creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
             String IDDocument = curseur.getString("IDDocument");
             String NomDocument = curseur.getString("NomDocument");
@@ -39,8 +39,9 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
             String LienDocument = curseur.getString("LienDocument");
             return new Document(IDDocument, NomDocument, TypeDocument, LienDocument, bail);
 
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

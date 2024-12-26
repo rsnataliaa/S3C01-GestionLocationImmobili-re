@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static JDBC.CictOracleDataSource.getConnectionBD;
+import JDBC.CictOracleDataSource;
 
 public abstract class DaoModele<T> implements Dao<T> {
 
@@ -22,6 +22,7 @@ public abstract class DaoModele<T> implements Dao<T> {
             while (rs.next()) {
                 res.add(creerInstance(rs));
             }
+            rs.close();
         } finally {
             prSt.close();
         }
@@ -29,7 +30,7 @@ public abstract class DaoModele<T> implements Dao<T> {
     }
 
     public int miseAJour(Requete<T> req, T donnee) throws SQLException {
-        Connection con = getConnectionBD();
+        Connection con = CictOracleDataSource.getConnectionBD();
         PreparedStatement prSt = null;
         try {
             prSt = con.prepareStatement(req.requete());
@@ -41,7 +42,7 @@ public abstract class DaoModele<T> implements Dao<T> {
     }
 
     public List<T> find(Requete<T> req, String... id) throws SQLException {
-        Connection con = getConnectionBD();
+        Connection con = CictOracleDataSource.getConnectionBD();
         PreparedStatement prSt = null;
         try {
             prSt = con.prepareStatement(req.requete());

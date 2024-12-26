@@ -58,7 +58,7 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
 
     @Override
     protected ChargeBatiment creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String IDChargeBatiment = curseur.getString("IDChargeBatiment");
             String AnneeCharge = curseur.getString("AnneeCharge");
             String FrequenceChargeElec = curseur.getString("FrequenceChargeElec");
@@ -83,8 +83,9 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
             chargeBatiment.setEauPrixMoyenConsommation(curseur.getFloat("eauPrixMoyenConso"));
 
             return chargeBatiment;
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour cette charge de bâtiment");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

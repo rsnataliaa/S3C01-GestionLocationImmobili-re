@@ -25,7 +25,15 @@ public class CictOracleDataSource extends OracleDataSource {
         }
     }
 
+
     public static Connection getConnectionBD() {
+        if (connection == null) {
+            try {
+                CictOracleDataSource.creerAcces("LHD5202A", "mdp123");
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
         return connection;
     }
 
@@ -42,23 +50,23 @@ public class CictOracleDataSource extends OracleDataSource {
         }
     }
 
-    public static void main(String[] args) {
-        try {
-            // Créer un accès
-            CictOracleDataSource.creerAcces("MCS4885A", "$iutinfo");
-
-            // Utiliser la connexion
-            Connection conn = CictOracleDataSource.getConnectionBD();
-            if (conn != null && !conn.isClosed()) {
-                System.out.println("Connexion active.");
-            }
-
-            // Fermer la connexion
-            CictOracleDataSource.Deconnecter();
-            System.out.println("Déconnexion réussie !");
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
+//    public static void main(String[] args) {
+//        try {
+//            // Créer un accès
+//            CictOracleDataSource.creerAcces("LHD5202A", "mdp123");
+//
+//            // Utiliser la connexion
+//            Connection conn = CictOracleDataSource.getConnectionBD();
+//            if (conn != null && !conn.isClosed()) {
+//                System.out.println("Connexion active.");
+//            }
+//
+//            // Fermer la connexion
+//            CictOracleDataSource.Deconnecter();
+//            System.out.println("Déconnexion réussie !");
+//
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
+//    }
 }

@@ -2,6 +2,7 @@ package modele.dao.requetes;
 
 import modele.Batiment;
 
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -23,7 +24,7 @@ public class RequeteCreateBatiment extends Requete<Batiment> {
             prSt.setString(2, batiment.getAdresse());
             prSt.setString(3, batiment.getCodePostal());
             prSt.setString(4, batiment.getVille());
-            prSt.setString(5, batiment.getDateConstruction());
+            prSt.setDate(5, java.sql.Date.valueOf(batiment.getDateConstruction()));
         } catch (SQLException e) {
             e.printStackTrace();
         }

@@ -16,7 +16,7 @@ public class RequeteCreateBien extends Requete<Bien> {
     @Override
     public void parametres(PreparedStatement prSt, Bien bien) {
         if (bien == null) {
-            throw new IllegalArgumentException("Le bâtiment ne peux être vide");
+            throw new IllegalArgumentException("Le bien ne peux être vide");
         }
         try {
             prSt.setString(1, bien.getIDBien());
@@ -25,7 +25,7 @@ public class RequeteCreateBien extends Requete<Bien> {
             prSt.setString(4, bien.getStatutBien());
             prSt.setString(5, bien.getComplementAdresse());
             prSt.setString(6, bien.getBatiment().getIDBatiment());
-            prSt.setString(7, bien.getBienAssocie().getIDBien());
+            prSt.setString(7, bien.getIDBienAssocie());
         } catch (SQLException e) {
             e.printStackTrace();
         }

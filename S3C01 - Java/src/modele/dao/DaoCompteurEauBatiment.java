@@ -30,21 +30,19 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
 
     @Override
     protected CompteurEauBatiment creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String Num = curseur.getString("NumCompteur");
             int indice = curseur.getInt("IndiceCompteur");
             String Facture = curseur.getString("FactureEau");
             float fixe = curseur.getFloat("PartieFixe");
             String Date = String.valueOf(curseur.getDate("DateCompteur"));
-            CompteurEauBatiment numCompteurPrec = new DaoCompteurEauBatiment().findById(
-                    new RequeteSelectCompteurEauBatiment(), curseur.getString("numCompteurPrec"));
-
+            String numCompteurPrec = curseur.getString("numCompteurPrec");
             CompteurEauBatiment CptEauBat = new CompteurEauBatiment(Num, indice, Facture, fixe, Date, numCompteurPrec);
             CptEauBat.setPartieVariable(curseur.getFloat("partieVariable"));
-
             return CptEauBat;
-        } else {
-            throw new SQLException("Aucune donnée pour le compteur eau bâtiment");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

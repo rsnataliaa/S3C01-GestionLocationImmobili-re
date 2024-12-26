@@ -30,20 +30,18 @@ public class DaoProtectionJuridique extends DaoModele<ProtectionJuridique> imple
 
     @Override
     protected ProtectionJuridique creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDProtectionJuridique");
             float valeur = curseur.getFloat("ValeurPJ");
             int nb = curseur.getInt("nbLogements");
             String date = String.valueOf(curseur.getDate("DatePJ"));
-            ProtectionJuridique IDPJPrec = new DaoProtectionJuridique().findById(
-                    new RequeteSelectProtectionJuridique(), curseur.getString("IDPJPrec"));
+            String IDPJPrec = curseur.getString("IDPJPrec");
             ProtectionJuridique PJ = new ProtectionJuridique(ID, valeur, nb, date, IDPJPrec);
-
             PJ.setAugmentationProtectionJuridique(curseur.getFloat("augmentationPJ"));
-
             return PJ;
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour la Protection Juridique");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

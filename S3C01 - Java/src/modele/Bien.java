@@ -1,4 +1,8 @@
 package modele;
+import modele.dao.DaoBien;
+import modele.dao.requetes.RequeteSelectBienById;
+
+import java.sql.SQLException;
 
 public class Bien {
 
@@ -9,17 +13,17 @@ public class Bien {
     private String ComplementAdresse;
 
     private Batiment Batiment;
-    private Bien BienAssocie;
+    private String IDBienAssocie;
 
 
-    public Bien(String ID, String NumFiscal, float Surface, String Statut, String compAddr, Batiment Bat, Bien IDBienAssocie) {
+    public Bien(String ID, String NumFiscal, float Surface, String Statut, String compAddr, Batiment Bat, String IDBienAssocie) {
         this.IDBien = ID;
         this.NumeroFiscal = NumFiscal;
         this.Surface = Surface;
         this.StatutBien = Statut;
         this.ComplementAdresse = compAddr;
         this.Batiment = Bat;
-        this.BienAssocie = IDBienAssocie;
+        this.IDBienAssocie = IDBienAssocie;
     }
 
     public String getIDBien() {
@@ -46,7 +50,16 @@ public class Bien {
         return this.Batiment;
     }
 
-    public Bien getBienAssocie() {
-        return this.BienAssocie;
+    public String getIDBienAssocie() {
+        return this.IDBienAssocie;
+    }
+
+    public Bien getBienAssoscie() {
+        try {
+            return new DaoBien().findById(new RequeteSelectBienById(), this.IDBienAssocie);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }
