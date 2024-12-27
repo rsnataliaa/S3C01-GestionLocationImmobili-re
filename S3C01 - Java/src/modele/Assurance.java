@@ -5,16 +5,18 @@ import modele.dao.requetes.RequeteSelectAssuranceById;
 
 public class Assurance {
 
-    private String numContrat;
-    private float Prime;
-    private float quotiteJurisprudence;
+    private final String numContrat;
+    private final float Prime;
+    private final float quotiteJurisprudence;
     private Float montantQuotite;
     private Float total;
     private Float augmentationTotale;
-    private String dateContrat;
-    private ProtectionJuridique ProtectionJuridique;
-    private Batiment Batiment;
-    private String numAssurancePrec;
+    private final String dateContrat;
+    private final ProtectionJuridique ProtectionJuridique;
+    private final Batiment Batiment;
+    private final String numAssurancePrec;
+
+    private static final DaoAssurance daoAssurance = new DaoAssurance();
 
 
     public Assurance(String nContrat, float prime, ProtectionJuridique PJ, float quotiteJurisprudence,
@@ -32,54 +34,57 @@ public class Assurance {
     }
 
     public String getNumContrat() {
-        return numContrat;
+        return this.numContrat;
     }
 
     public float getPrime() {
-        return Prime;
+        return this.Prime;
     }
 
     public float getQuotiteJurisprudence() {
-        return quotiteJurisprudence;
+        return this.quotiteJurisprudence;
     }
 
     public float getMontantQuotite() {
-        return montantQuotite;
+        return this.montantQuotite;
     }
 
     public float getTotal() {
-        return total;
+        return this.total;
     }
 
     public float getAugmentationTotal() {
-        return augmentationTotale;
+        return this.augmentationTotale;
     }
 
     public String getDateContrat() {
-        return dateContrat;
+        return this.dateContrat;
     }
 
     public ProtectionJuridique getProtectionJuridique() {
-        return ProtectionJuridique;
+        return this.ProtectionJuridique;
     }
 
     public Batiment getBatiment() {
-        return Batiment;
+        return this.Batiment;
     }
 
     public String getNumAssurancePrec() {
-        return numAssurancePrec;
-    }
-    public Assurance getAssurancePrec() {
-        try {
-            return new DaoAssurance().findById(new RequeteSelectAssuranceById(), this.numAssurancePrec);
-        }catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
+        return this.numAssurancePrec;
     }
 
-    public void setMontantQuotite(Float montantQuotite) {
+    public Assurance getAssurancePrec() {
+        Assurance assurancePrec = null;
+        try {
+            assurancePrec = daoAssurance.findById(new RequeteSelectAssuranceById(), this.getNumAssurancePrec());
+            return assurancePrec;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return assurancePrec;
+    }
+
+    public void setMontantQuotite(float montantQuotite) {
         this.montantQuotite = montantQuotite;
     }
 
