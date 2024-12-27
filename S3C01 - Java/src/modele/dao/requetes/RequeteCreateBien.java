@@ -28,7 +28,7 @@ public class RequeteCreateBien extends Requete<Bien> {
             if (bien.getIDBienAssocie() == null) {
                 prSt.setNull(7, java.sql.Types.VARCHAR);
             } else {
-                prSt.setString(7, bien.getIDBienAssocie());
+                prSt.setString(7, bien.getBienAssoscie().getIDBien());
             }
 
         } catch (SQLException e) {

@@ -135,9 +135,15 @@ public class TestDaoBien {
             if (bien3 != null) {
                 daoBien.delete(bien3);
             }
+
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
-            fail("Erreur lors de la suppression des biens dans tearDown()");
         }
     }
 

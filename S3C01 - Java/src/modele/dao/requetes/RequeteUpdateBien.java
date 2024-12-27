@@ -27,7 +27,7 @@ public class RequeteUpdateBien extends Requete<Bien> {
             if (bien.getIDBienAssocie() == null) {
                 prSt.setNull(6, java.sql.Types.VARCHAR);
             } else {
-                prSt.setString(6, bien.getIDBienAssocie());
+                prSt.setString(6, bien.getBienAssoscie().getIDBien());
             }
             prSt.setString(7, bien.getIDBien());
         } catch (SQLException e) {
