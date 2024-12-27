@@ -9,8 +9,8 @@ public class RequeteUpdateBien extends Requete<Bien> {
 
     @Override
     public String requete() {
-        return "UPDATE SAE_Bien SET NumeroFiscal = ? AND Surface = ? AND ComplementAdresse = ? AND StatutDuBien = ? " +
-                "   AND IDBatiment = ? AND IDBienAssocier = ? WHERE IDBien = ?";
+        return "UPDATE SAE_Bien SET NumeroFiscal = ?, Surface = ?, ComplementAdresse = ?, StatutDuBien = ?, " +
+                "   IDBatiment = ?, IDBienAssocier = ? WHERE IDBien = ?";
     }
 
     @Override
@@ -24,7 +24,11 @@ public class RequeteUpdateBien extends Requete<Bien> {
             prSt.setString(3, bien.getComplementAdresse());
             prSt.setString(4, bien.getStatutBien());
             prSt.setString(5, bien.getBatiment().getIDBatiment());
-            prSt.setString(6, bien.getIDBienAssocie());
+            if (bien.getIDBienAssocie() == null) {
+                prSt.setNull(6, java.sql.Types.VARCHAR);
+            } else {
+                prSt.setString(6, bien.getIDBienAssocie());
+            }
             prSt.setString(7, bien.getIDBien());
         } catch (SQLException e) {
             e.printStackTrace();
