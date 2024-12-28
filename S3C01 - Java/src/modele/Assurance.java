@@ -15,7 +15,7 @@ public class Assurance {
     private ProtectionJuridique ProtectionJuridique;
     private Batiment Batiment;
     private String numAssurancePrec;
-
+    private static final DaoAssurance daoAssurance = new DaoAssurance();
 
     public Assurance(String nContrat, Float prime, ProtectionJuridique PJ, Float quotiteJurisprudence,
                      String Date, Batiment BatimentAssocie, String nContratPrec) {
@@ -71,12 +71,13 @@ public class Assurance {
         return numAssurancePrec;
     }
     public Assurance getAssurancePrec() {
+        Assurance assurancePrec = null;
         try {
-            return new DaoAssurance().findById(new RequeteSelectAssuranceById(), this.numAssurancePrec);
+            assurancePrec = daoAssurance.findById(new RequeteSelectAssuranceById(), this.numAssurancePrec);
         }catch (Exception e) {
             e.printStackTrace();
         }
-        return null;
+        return assurancePrec;
     }
 
     public void setMontantQuotite(Float montantQuotite) {

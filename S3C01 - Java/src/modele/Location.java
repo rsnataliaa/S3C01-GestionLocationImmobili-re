@@ -4,7 +4,6 @@ package modele;
 public class Location extends Bail {
 
     private String DateFinBail;
-    private String StatutBail;
     private String DateDernierLoyer;
     private float PaiementAEffectuer;
     private Boolean paiementAJour;
@@ -15,7 +14,6 @@ public class Location extends Bail {
                     float paiementAEffectuer, Locataire loc) {
         super(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit, Statut, bien);
         this.DateFinBail = dateFinBail;
-        this.StatutBail = statutActuelBail;
         this.DateDernierLoyer = DateDernierLoyer;
         this.PaiementAEffectuer = paiementAEffectuer;
         this.paiementAJour = null;
@@ -25,7 +23,6 @@ public class Location extends Bail {
                     float paiementAEffectuer, Locataire loc) {
         super(bail.getIDContrat(), bail.getLoyerTTC(), bail.getCaution(), bail.getIndiceInitial(), bail.getDateSignatureBail(), bail.getValeurProvisionInitiale(), bail.getStatutBail(), bail.getBien());
         this.DateFinBail = dateFinBail;
-        this.StatutBail = statutActuelBail;
         this.DateDernierLoyer = DateDernierLoyer;
         this.PaiementAEffectuer = paiementAEffectuer;
         this.paiementAJour = null;
@@ -38,15 +35,6 @@ public class Location extends Bail {
 
     public void setDateFinBail(final String dateFinBail) {
         this.DateFinBail = dateFinBail;
-    }
-
-    @Override
-    public String getStatutBail() {
-        return this.StatutBail;
-    }
-
-    public void setStatutBail(final String statutBail) {
-        this.StatutBail = statutBail;
     }
 
     public String getDateDernierLoyer() {
