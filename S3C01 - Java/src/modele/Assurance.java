@@ -53,7 +53,7 @@ public class Assurance {
         return this.total;
     }
 
-    public float getAugmentationTotal() {
+    public Float getAugmentationTotal() {
         return this.augmentationTotale;
     }
 
