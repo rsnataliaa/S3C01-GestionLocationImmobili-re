@@ -2,6 +2,7 @@ package modele.dao.requetes;
 
 import modele.Assurance;
 
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -10,7 +11,7 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_ASSURANCE (numContrat, Prime, quotiteJurisprudence, montantQuotite, total, " +
-                    "augmentationTotal, DateAssurance, IDProtectionJuridique, IDBatiment, numContratPrec)" +
+                "augmentationTotal, DateAssurance, IDProtectionJuridique, IDBatiment, numContratPrec) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
@@ -25,11 +26,19 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
             prSt.setFloat(3, assurance.getQuotiteJurisprudence());
             prSt.setFloat(4, assurance.getMontantQuotite());
             prSt.setFloat(5, assurance.getTotal());
-            prSt.setFloat(6, assurance.getAugmentationTotal());
-            prSt.setString(7, assurance.getDateContrat());
+            if (assurance.getAugmentationTotal() == null) {
+                prSt.setNull(6, java.sql.Types.FLOAT);
+            } else {
+                prSt.setFloat(6, assurance.getAugmentationTotal());
+            }
+            prSt.setDate(7, Date.valueOf(assurance.getDateContrat()));
             prSt.setString(8, assurance.getProtectionJuridique().getIDProtectionJuridique());
             prSt.setString(9, assurance.getBatiment().getIDBatiment());
-            prSt.setString(10, assurance.getAssurancePrec().getNumContrat());
+            if (assurance.getAssurancePrec() == null) {
+                prSt.setNull(10, java.sql.Types.VARCHAR);
+            } else {
+                prSt.setString(10, assurance.getAssurancePrec().getNumContrat());
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

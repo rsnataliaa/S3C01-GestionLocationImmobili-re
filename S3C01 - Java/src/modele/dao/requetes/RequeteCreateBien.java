@@ -10,7 +10,7 @@ public class RequeteCreateBien extends Requete<Bien> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_Bien (IDBien, NumeroFiscal, Surface, StatutDuBien, ComplementAdresse, " +
-                "IDBatiment, IDBienAssocier) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                "IDBatiment, IDBienAssocier) VALUES (?, ?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -25,7 +25,12 @@ public class RequeteCreateBien extends Requete<Bien> {
             prSt.setString(4, bien.getStatutBien());
             prSt.setString(5, bien.getComplementAdresse());
             prSt.setString(6, bien.getBatiment().getIDBatiment());
-            prSt.setString(7, bien.getIDBienAssocie());
+            if (bien.getIDBienAssocie() == null) {
+                prSt.setNull(7, java.sql.Types.VARCHAR);
+            } else {
+                prSt.setString(7, bien.getBienAssoscie().getIDBien());
+            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }

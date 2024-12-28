@@ -83,9 +83,25 @@ public class TestDaoBatiment {
 
     @AfterAll
     public static void tearDown() {
-        // Nettoyage des données
-        assertDoesNotThrow(() -> daoBatiment.delete(new Batiment("B1", "", "", "", "")));
-        assertDoesNotThrow(() -> daoBatiment.delete(new Batiment("B2", "", "", "", "")));
-        assertDoesNotThrow(() -> daoBatiment.delete(new Batiment("B3", "", "", "", "")));
+        // Nettoyage des données créées dans les tests
+        try {
+            // Suppression des bâtiments créés
+            Batiment batiment1 = daoBatiment.findById(new RequeteSelectBatimentById(), "B1");
+            Batiment batiment2 = daoBatiment.findById(new RequeteSelectBatimentById(), "B2");
+            Batiment batiment3 = daoBatiment.findById(new RequeteSelectBatimentById(), "B3");
+
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
+            }
+            if (batiment3 != null) {
+                daoBatiment.delete(batiment3);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
+
 }
