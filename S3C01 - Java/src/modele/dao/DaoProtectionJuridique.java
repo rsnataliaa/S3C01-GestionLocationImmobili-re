@@ -16,7 +16,16 @@ public class DaoProtectionJuridique extends DaoModele<ProtectionJuridique> imple
 
     @Override
     public void update(ProtectionJuridique obj) throws SQLException {
-        miseAJour(new RequeteSelectProtectionJuridique(), obj);
+        ProtectionJuridique pj = new DaoProtectionJuridique().findById(new RequeteSelectProtectionJuridiqueById(), obj.getIDProtectionJuridique());
+        if (pj != null) {
+            try {
+                miseAJour(new RequeteUpdateProtectionJuridique(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La ProtectionJuridique ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
