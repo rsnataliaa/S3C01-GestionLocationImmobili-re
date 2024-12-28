@@ -6,8 +6,8 @@ import modele.dao.requetes.RequeteSelectAssuranceById;
 public class Assurance {
 
     private String numContrat;
-    private float Prime;
-    private float quotiteJurisprudence;
+    private Float Prime;
+    private Float quotiteJurisprudence;
     private Float montantQuotite;
     private Float total;
     private Float augmentationTotale;
@@ -17,7 +17,7 @@ public class Assurance {
     private String numAssurancePrec;
 
 
-    public Assurance(String nContrat, float prime, ProtectionJuridique PJ, float quotiteJurisprudence,
+    public Assurance(String nContrat, Float prime, ProtectionJuridique PJ, Float quotiteJurisprudence,
                      String Date, Batiment BatimentAssocie, String nContratPrec) {
         this.numContrat = nContrat;
         this.Prime = prime;
@@ -35,23 +35,23 @@ public class Assurance {
         return numContrat;
     }
 
-    public float getPrime() {
+    public Float getPrime() {
         return Prime;
     }
 
-    public float getQuotiteJurisprudence() {
+    public Float getQuotiteJurisprudence() {
         return quotiteJurisprudence;
     }
 
-    public float getMontantQuotite() {
+    public Float getMontantQuotite() {
         return montantQuotite;
     }
 
-    public float getTotal() {
+    public Float getTotal() {
         return total;
     }
 
-    public float getAugmentationTotal() {
+    public Float getAugmentationTotal() {
         return augmentationTotale;
     }
 
