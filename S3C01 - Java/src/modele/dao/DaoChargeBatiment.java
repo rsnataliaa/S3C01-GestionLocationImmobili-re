@@ -74,14 +74,33 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
             ChargeBatiment chargeBatiment = new ChargeBatiment(IDChargeBatiment, AnneeCharge, FrequenceChargeElec,
                     totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, StatutRegularisationBatiment, batiment);
 
-            chargeBatiment.setMontantElectricite(curseur.getFloat("electricite"));
-            chargeBatiment.setMontantADeclarer(curseur.getFloat("aDeclarer"));
-            chargeBatiment.setMontantEntretien(curseur.getFloat("entretien"));
-            chargeBatiment.setEauConsommation(curseur.getInt("eauConsommation"));
-            chargeBatiment.setEauTotalFacture(curseur.getFloat("eauTotalFacture"));
-            chargeBatiment.setEauMontantBaseCompteur(curseur.getFloat("eauCompteur"));
-            chargeBatiment.setEauPrixMoyenConsommation(curseur.getFloat("eauPrixMoyenConso"));
+            if (curseur.getFloat("electricite") > 0.0) {
+                chargeBatiment.setMontantElectricite(curseur.getFloat("electricite"));
+            }
 
+            if (curseur.getFloat("aDeclarer") > 0.0) {
+                chargeBatiment.setMontantADeclarer(curseur.getFloat("aDeclarer"));
+            }
+
+            if (curseur.getFloat("entretien") > 0.0) {
+                chargeBatiment.setMontantEntretien(curseur.getFloat("entretien"));
+            }
+
+            if (curseur.getInt("eauConsommation") > 0.0) {
+                chargeBatiment.setEauConsommation(curseur.getInt("eauConsommation"));
+            }
+
+            if (curseur.getFloat("eauTotalFacture") > 0.0) {
+                chargeBatiment.setEauTotalFacture(curseur.getFloat("eauTotalFacture"));
+            }
+
+            if (curseur.getFloat("eauCompteur") > 0.0) {
+                chargeBatiment.setEauMontantBaseCompteur(curseur.getFloat("eauCompteur"));
+            }
+
+            if (curseur.getFloat("eauPrixMoyenConso") > 0.0) {
+                chargeBatiment.setEauPrixMoyenConsommation(curseur.getFloat("eauPrixMoyenConso"));
+            }
             return chargeBatiment;
         } catch (SQLException e) {
             e.printStackTrace();

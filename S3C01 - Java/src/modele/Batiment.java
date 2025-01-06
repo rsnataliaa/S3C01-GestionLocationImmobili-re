@@ -1,5 +1,7 @@
 package modele;
 
+import java.util.Objects;
+
 public class Batiment {
 
     private String IDBatiement;
@@ -35,5 +37,16 @@ public class Batiment {
 
     public String getDateConstruction() {
         return this.DateConstruction;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (!(o instanceof Batiment batiment)) return false;
+        return Objects.equals(this.IDBatiement, batiment.IDBatiement) && Objects.equals(this.Adresse, batiment.Adresse) && Objects.equals(this.CP, batiment.CP) && Objects.equals(this.Ville, batiment.Ville) && Objects.equals(this.DateConstruction, batiment.DateConstruction);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.IDBatiement, this.Adresse, this.CP, this.Ville, this.DateConstruction);
     }
 }

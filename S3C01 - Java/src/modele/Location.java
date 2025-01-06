@@ -10,7 +10,7 @@ public class Location extends Bail {
     private Locataire Locataire;
 
     public Location(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit,
-                    String Statut, Bien bien, String dateFinBail, String statutActuelBail, String DateDernierLoyer,
+                    String Statut, Bien bien, String dateFinBail, String DateDernierLoyer,
                     float paiementAEffectuer, Locataire loc) {
         super(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit, Statut, bien);
         this.DateFinBail = dateFinBail;
@@ -19,7 +19,7 @@ public class Location extends Bail {
         this.paiementAJour = null;
         this.Locataire = loc;
     }
-    public Location(Bail bail, String dateFinBail, String statutActuelBail, String DateDernierLoyer,
+    public Location(Bail bail, String dateFinBail, String DateDernierLoyer,
                     float paiementAEffectuer, Locataire loc) {
         super(bail.getIDContrat(), bail.getLoyerTTC(), bail.getCaution(), bail.getIndiceInitial(), bail.getDateSignatureBail(), bail.getValeurProvisionInitiale(), bail.getStatutBail(), bail.getBien());
         this.DateFinBail = dateFinBail;

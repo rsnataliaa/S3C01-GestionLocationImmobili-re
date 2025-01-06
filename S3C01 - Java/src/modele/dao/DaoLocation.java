@@ -42,15 +42,14 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
             String Statut = curseur.getString("StatutDuBail");
             Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
             String dateFinBail = String.valueOf(curseur.getString("DateFinBail"));
-            String statutActuelBail = curseur.getString("StatutActuelLocation");
             String DateDernierLoyer = String.valueOf(curseur.getString("DernierLoyerPayer"));
 
             float paiementAEffectuer = curseur.getFloat("PaiementsAEffectuer");
 
-            Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataire(), curseur.getString("paiementsAJour"));
+            Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataire(), curseur.getString("IDLocataire"));
 
             return new Location(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit,
-                    Statut, bien, dateFinBail, statutActuelBail, DateDernierLoyer, paiementAEffectuer, loc);
+                    Statut, bien, dateFinBail, DateDernierLoyer, paiementAEffectuer, loc);
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
