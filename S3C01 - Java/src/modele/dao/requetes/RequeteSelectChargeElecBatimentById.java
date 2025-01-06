@@ -8,7 +8,7 @@ import modele.ChargeElecBatiment;
 public class RequeteSelectChargeElecBatimentById extends Requete<ChargeElecBatiment> {
 
     public String requete() {
-        return "SELECT * FROM SAE_ChargeElecBatiment WHERE MoisCharge = ?";
+        return "SELECT * FROM SAE_ChargeElecBatiment WHERE IDChargeElec = ?";
     }
 
     @Override

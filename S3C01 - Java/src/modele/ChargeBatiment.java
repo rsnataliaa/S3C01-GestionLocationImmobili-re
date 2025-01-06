@@ -1,7 +1,5 @@
 package modele;
 
-import javax.swing.plaf.basic.BasicMenuItemUI;
-
 public class ChargeBatiment {
 
     private String IDChargeBatiment;
