@@ -32,18 +32,19 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
 
     @Override
     protected Logement creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDBien");
             String NumFiscal = curseur.getString("NumeroFiscal");
             String compAddr = curseur.getString("ComplementAdresse");
             float Surface = curseur.getFloat("Surface");
             String Statut = curseur.getString("StatutDuBien");
             Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
-            Bien BienAssocie = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBienAssocier"));
+            String IDBienAssocie = curseur.getString("IDBienAssocier");
             int nbPiece = curseur.getInt("NbDePiece");
-            return new Logement(ID, NumFiscal, Surface, Statut, compAddr, Bat, BienAssocie, nbPiece);
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour le Logement");
+            return new Logement(ID, NumFiscal, Surface, Statut, compAddr, Bat, IDBienAssocie, nbPiece);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

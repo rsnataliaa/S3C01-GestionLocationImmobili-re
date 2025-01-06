@@ -6,6 +6,6 @@ public class RequeteSelectProvision extends Requete<Provision> {
 
 	@Override
 	public String requete() {
-		return "SELECT * FROM Provision";
+		return "SELECT * FROM SAE_Provision";
 	}	
 }

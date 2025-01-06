@@ -31,15 +31,16 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
 
     @Override
     protected Provision creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String IDProvision = curseur.getString("IDProvision");
             float ValeurProvision = curseur.getFloat("ValeurProvision");
             String DateProvision = String.valueOf((curseur.getString("DebutProvision")));
             String FinProvision = String.valueOf((curseur.getString("FinProvision")));
             Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
             return new Provision(IDProvision, ValeurProvision, DateProvision, FinProvision, bail);
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour les Provisions");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

@@ -9,7 +9,7 @@ public class RequeteSelectDocumentById extends Requete<Document> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM Document WHERE IDDocument = ?";
+        return "SELECT * FROM SAE_Document WHERE IDDocument = ?";
     }
 
     @Override

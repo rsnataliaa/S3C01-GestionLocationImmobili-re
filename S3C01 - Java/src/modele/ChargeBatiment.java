@@ -48,214 +48,91 @@ public class ChargeBatiment {
         return this.IDChargeBatiment;
     }
 
-    /**
-     * @param IDChargeBatiment the IDChargeBatiment to set
-     */
-    public void setIDChargeBatiment(String IDChargeBatiment) {
-        this.IDChargeBatiment = IDChargeBatiment;
-    }
-
-    /**
-     * @return String return the AnneeCharge
-     */
     public String getAnneeCharge() {
-        return AnneeCharge;
+        return this.AnneeCharge;
     }
 
-    /**
-     * @param AnneeCharge the AnneeCharge to set
-     */
-    public void setAnneeCharge(String AnneeCharge) {
-        this.AnneeCharge = AnneeCharge;
-    }
-
-    /**
-     * @return String return the FrequenceChargeElec
-     */
     public String getFrequenceChargeElec() {
-        return FrequenceChargeElec;
+        return this.FrequenceChargeElec;
     }
 
-    /**
-     * @param FrequenceChargeElec the FrequenceChargeElec to set
-     */
-    public void setFrequenceChargeElec(String FrequenceChargeElec) {
-        this.FrequenceChargeElec = FrequenceChargeElec;
+    public float getMontantElectricite() {
+        return this.MontantElectricite;
     }
 
-    /**
-     * @return Float return the MontantElectricite
-     */
-    public Float getMontantElectricite() {
-        return MontantElectricite;
-    }
-
-    /**
-     * @param MontantElectricite the MontantElectricite to set
-     */
-    public void setMontantElectricite(Float MontantElectricite) {
-        this.MontantElectricite = MontantElectricite;
-    }
-
-    /**
-     * @return int return the TotalCotisationTaxeFonciere
-     */
     public int getTotalCotisationTaxeFonciere() {
-        return TotalCotisationTaxeFonciere;
+        return this.TotalCotisationTaxeFonciere;
     }
 
-    /**
-     * @param TotalCotisationTaxeFonciere the TotalCotisationTaxeFonciere to set
-     */
-    public void setTotalCotisationTaxeFonciere(int TotalCotisationTaxeFonciere) {
-        this.TotalCotisationTaxeFonciere = TotalCotisationTaxeFonciere;
-    }
-
-    /**
-     * @return float return the MontantOrdureMenagere
-     */
     public float getMontantOrdureMenagere() {
-        return MontantOrdureMenagere;
+        return this.MontantOrdureMenagere;
     }
 
-    /**
-     * @param MontantOrdureMenagere the MontantOrdureMenagere to set
-     */
-    public void setMontantOrdureMenagere(float MontantOrdureMenagere) {
-        this.MontantOrdureMenagere = MontantOrdureMenagere;
+    public float getMontantADeclarer() {
+        return this.MontantADeclarer;
     }
 
-    /**
-     * @return Float return the MontantADeclarer
-     */
-    public Float getMontantADeclarer() {
-        return MontantADeclarer;
-    }
-
-    /**
-     * @param MontantADeclarer the MontantADeclarer to set
-     */
-    public void setMontantADeclarer(Float MontantADeclarer) {
-        this.MontantADeclarer = MontantADeclarer;
-    }
-
-    /**
-     * @return float return the Pourcentage
-     */
     public float getPourcentage() {
-        return Pourcentage;
+        return this.Pourcentage;
     }
 
-    /**
-     * @param Pourcentage the Pourcentage to set
-     */
-    public void setPourcentage(float Pourcentage) {
-        this.Pourcentage = Pourcentage;
+    public float getMontantEntretien() {
+        return this.MontantEntretien;
     }
 
-    /**
-     * @return Float return the MontantEntretien
-     */
-    public Float getMontantEntretien() {
-        return MontantEntretien;
-    }
-
-    /**
-     * @param MontantEntretien the MontantEntretien to set
-     */
-    public void setMontantEntretien(Float MontantEntretien) {
-        this.MontantEntretien = MontantEntretien;
-    }
-
-    /**
-     * @return String return the FrequenceChargeEau
-     */
     public String getFrequenceChargeEau() {
-        return FrequenceChargeEau;
+        return this.FrequenceChargeEau;
     }
 
-    /**
-     * @param FrequenceChargeEau the FrequenceChargeEau to set
-     */
-    public void setFrequenceChargeEau(String FrequenceChargeEau) {
-        this.FrequenceChargeEau = FrequenceChargeEau;
+    public int getEauConsommation() {
+        return this.eauConsommation;
     }
 
-    /**
-     * @return Integer return the eauConsommation
-     */
-    public Integer getEauConsommation() {
-        return eauConsommation;
+    public float getEauTotalFacture() {
+        return this.eauTotalFacture;
     }
 
-    /**
-     * @param eauConsommation the eauConsommation to set
-     */
-    public void setEauConsommation(Integer eauConsommation) {
+    public float getEauMontantBaseCompteur() {
+        return this.eauMontantBaseCompteur;
+    }
+
+    public float getEauPrixMoyenConsommation() {
+        return this.eauPrixMoyenConsommation;
+    }
+
+    public String getStatutRegularisationBatiment() {
+        return this.StatutRegularisationBatiment;
+    }
+
+    public Batiment getBatiment() {
+        return this.Batiment;
+    }
+
+    public void setEauConsommation(int eauConsommation) {
         this.eauConsommation = eauConsommation;
     }
 
-    /**
-     * @return Float return the eauTotalFacture
-     */
-    public Float getEauTotalFacture() {
-        return eauTotalFacture;
-    }
-
-    /**
-     * @param eauTotalFacture the eauTotalFacture to set
-     */
-    public void setEauTotalFacture(Float eauTotalFacture) {
+    public void setEauTotalFacture(float eauTotalFacture) {
         this.eauTotalFacture = eauTotalFacture;
     }
 
-    /**
-     * @return Float return the eauMontantBaseCompteur
-     */
-    public Float getEauMontantBaseCompteur() {
-        return eauMontantBaseCompteur;
-    }
-
-    /**
-     * @param eauMontantBaseCompteur the eauMontantBaseCompteur to set
-     */
-    public void setEauMontantBaseCompteur(Float eauMontantBaseCompteur) {
+    public void setEauMontantBaseCompteur(float eauMontantBaseCompteur) {
         this.eauMontantBaseCompteur = eauMontantBaseCompteur;
     }
 
-    /**
-     * @return Float return the eauPrixMoyenConsommation
-     */
-    public Float getEauPrixMoyenConsommation() {
-        return eauPrixMoyenConsommation;
-    }
-
-    /**
-     * @param eauPrixMoyenConsommation the eauPrixMoyenConsommation to set
-     */
-    public void setEauPrixMoyenConsommation(Float eauPrixMoyenConsommation) {
+    public void setEauPrixMoyenConsommation(float eauPrixMoyenConsommation) {
         this.eauPrixMoyenConsommation = eauPrixMoyenConsommation;
     }
 
-    /**
-     * @return String return the StatutRegularisationBatiment
-     */
-    public String getStatutRegularisationBatiment() {
-        return StatutRegularisationBatiment;
+    public void setMontantADeclarer(float montantADeclarer) {
+        this.MontantADeclarer = montantADeclarer;
     }
 
-    /**
-     * @param StatutRegularisationBatiment the StatutRegularisationBatiment to set
-     */
-    public void setStatutRegularisationBatiment(String StatutRegularisationBatiment) {
-        this.StatutRegularisationBatiment = StatutRegularisationBatiment;
+    public void setMontantElectricite(float montantElectricite) {
+        this.MontantElectricite = montantElectricite;
     }
 
-    /**
-     * @param IDBatiment the IDBatiment to set
-     */
-    public void setIDBatiment(String IDBatiment) {
-        this.IDBatiment = IDBatiment;
+    public void setMontantEntretien(float montantEntretien) {
+        this.MontantEntretien = montantEntretien;
     }
-
 }

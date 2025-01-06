@@ -13,15 +13,15 @@ public class DaoColouer extends DaoModele<Colouer> implements Dao<Colouer> {
 
     @Override
     public List<Colouer> findAll() throws SQLException {
-return find(new RequeteSelectColouer());
+        return find(new RequeteSelectColouer());
     }
 
-@Override
-public void update(Colouer obj) throws SQLException {
-miseAJour(new RequeteSelectColouer(), obj);
-}
+    @Override
+    public void update(Colouer obj) throws SQLException {
+        miseAJour(new RequeteSelectColouer(), obj);
+    }
 
-@Override
+    @Override
     public void create(Colouer obj) {
     }
 
@@ -31,7 +31,7 @@ miseAJour(new RequeteSelectColouer(), obj);
 
     @Override
     protected Colouer creerInstance(ResultSet curseur) throws SQLException {
-		if (curseur.next()) {
+        try {
             Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
             String DateDebut = curseur.getDate("DateDebutOccupation").toString();
             String DateFin = curseur.getDate("DateFinOccupation").toString();
@@ -41,9 +41,9 @@ miseAJour(new RequeteSelectColouer(), obj);
             float PaiementAEffectuer = curseur.getFloat("PaiementAEffectuer");
             boolean paiementsAJour = curseur.getBoolean("paiementsAJour");
             return new Colouer(bail, DateDebut, DateFin, QuotiteLoyer, QuotiteProvisions, DernierLoyerPaye, PaiementAEffectuer, paiementsAJour);
-            
-        } else {
-            throw new SQLException("Aucune donnée trouvé pour ce bail");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

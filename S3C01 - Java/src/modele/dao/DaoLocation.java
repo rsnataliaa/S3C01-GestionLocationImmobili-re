@@ -32,7 +32,7 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
 
     @Override
     protected Location creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String ID = curseur.getString("IDContrat");
             float Loyer = curseur.getFloat("LoyerTTC");
             float Caution = curseur.getFloat("CautionTTC");
@@ -40,7 +40,9 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
             String DateSignBail = String.valueOf(curseur.getString("DateSignatureBail"));
             float ValeurProvInit = curseur.getFloat("ValeurProvisionInitiale");
             String Statut = curseur.getString("StatutDuBail");
+
             Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
+
             String dateFinBail = String.valueOf(curseur.getString("DateFinBail"));
             String statutActuelBail = curseur.getString("StatutActuelLocation");
             String DateDernierLoyer = String.valueOf(curseur.getString("DernierLoyerPayer"));
@@ -51,8 +53,9 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
 
             return new Location(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit,
                     Statut, bien, dateFinBail, statutActuelBail, DateDernierLoyer, paiementAEffectuer, loc);
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour la Protection Juridique");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

@@ -28,4 +28,32 @@ public class Bail {
     public String getIDContrat() {
         return this.IDContrat;
     }
+
+    public float getLoyerTTC() {
+        return this.LoyerTTC;
+    }
+
+    public float getCaution() {
+        return Caution;
+    }
+
+    public int getIndiceInitial() {
+        return this.IndiceInitial;
+    }
+
+    public String getDateSignatureBail() {
+        return this.DateSignatureBail;
+    }
+
+    public float getValeurProvisionInitiale() {
+        return this.ValeurProvisionInitiale;
+    }
+
+    public String getStatutBail() {
+        return this.StatutBail;
+    }
+
+    public Bien getBien() {
+        return this.Bien;
+    }
 }

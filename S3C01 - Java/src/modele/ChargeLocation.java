@@ -45,6 +45,78 @@ public class ChargeLocation {
         this.ChargeBatiment = ChargeBatiment;
     }
 
+    public String getIDChargeLocation() {
+        return this.IDChargeLocation;
+    }
+
+    public String getDateCharge() {
+        return this.DateCharge;
+    }
+
+    public int getNBMoisOccupation() {
+        return this.NBMoisOccupation;
+    }
+
+    public int getNouvelIndice() {
+        return this.NouvelIndice;
+    }
+
+    public int getAncienIndice() {
+        return this.AncienIndice;
+    }
+
+    public float getConsommation() {
+        return this.Consommation;
+    }
+
+    public float getPrixConso() {
+        return this.PrixConso;
+    }
+
+    public float getLocationEau() {
+        return this.LocationEau;
+    }
+
+    public float getTotalChargeEau() {
+        return this.TotalChargeEau;
+    }
+
+    public float getMontantOrdureMenagere() {
+        return this.MontantOrdureMenagere;
+    }
+
+    public float getMontantElectricite() {
+        return this.MontantElectricite;
+    }
+
+    public float getMontantEntretien() {
+        return this.MontantEntretien;
+    }
+
+    public float getTotalCharges() {
+        return this.TotalCharges;
+    }
+
+    public float getResteACharge() {
+        return this.ResteACharge;
+    }
+
+    public float getNouvelleProvision() {
+        return this.NouvelleProvision;
+    }
+
+    public String getStatutRegularisation() {
+        return this.StatutRegularisation;
+    }
+
+    public Bail getBail() {
+        return this.Bail;
+    }
+
+    public ChargeBatiment getChargeBatiment() {
+        return this.ChargeBatiment;
+    }
+
     public void setConsommation(Float consommation) {
         this.Consommation = consommation;
     }

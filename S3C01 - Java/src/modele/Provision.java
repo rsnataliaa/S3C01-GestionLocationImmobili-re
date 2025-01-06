@@ -15,4 +15,44 @@ public class Provision {
         this.FinProvision = FinProvision;
         this.Bail = bail;
     }
+
+    public String getIDProvision() {
+        return this.IDProvision;
+    }
+
+    public void setIDProvision(final String IDProvision) {
+        this.IDProvision = IDProvision;
+    }
+
+    public float getValeurProvision() {
+        return this.ValeurProvision;
+    }
+
+    public void setValeurProvision(final float valeurProvision) {
+        this.ValeurProvision = valeurProvision;
+    }
+
+    public String getDateProvision() {
+        return this.DateProvision;
+    }
+
+    public void setDateProvision(final String dateProvision) {
+        this.DateProvision = dateProvision;
+    }
+
+    public String getFinProvision() {
+        return this.FinProvision;
+    }
+
+    public void setFinProvision(final String finProvision) {
+        this.FinProvision = finProvision;
+    }
+
+    public Bail getBail() {
+        return this.Bail;
+    }
+
+    public void setBail(final Bail bail) {
+        this.Bail = bail;
+    }
 }

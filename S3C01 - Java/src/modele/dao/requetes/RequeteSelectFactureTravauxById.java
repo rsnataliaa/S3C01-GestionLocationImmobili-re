@@ -9,7 +9,7 @@ public class RequeteSelectFactureTravauxById extends Requete<FactureTravaux> {
 
     @Override
     public String requete() {
-        return "SELECT * FROM FactureTravaux WHERE NumFacture = ?";
+        return "SELECT * FROM SAE_FactureTravaux WHERE NumFacture = ?";
     }
 
     @Override

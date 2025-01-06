@@ -9,7 +9,7 @@ public class RequeteSelectProtectionJuridiqueById extends Requete<ProtectionJuri
 
     @Override
     public String requete() {
-        return "SELECT * FROM ProtectionJuridique WHERE IDProtectionJuridique = ?";
+        return "SELECT * FROM SAE_ProtectionJuridique WHERE IDProtectionJuridique = ?";
     }
 
     @Override

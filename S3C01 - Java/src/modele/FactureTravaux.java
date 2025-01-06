@@ -26,7 +26,83 @@ public class FactureTravaux {
         this.Bien = bien;
     }
 
-    public void setMontantADeclarer (float MontantADeclarer) {
-        this.MontantADeclarer = MontantADeclarer;
+    public String getNumFacture() {
+        return this.NumFacture;
+    }
+
+    public void setNumFacture(final String numFacture) {
+        this.NumFacture = numFacture;
+    }
+
+    public float getMontantFacture() {
+        return this.MontantFacture;
+    }
+
+    public void setMontantFacture(final float montantFacture) {
+        this.MontantFacture = montantFacture;
+    }
+
+    public String getEntreprise() {
+        return this.Entreprise;
+    }
+
+    public void setEntreprise(final String entreprise) {
+        this.Entreprise = entreprise;
+    }
+
+    public String getNatureTravaux() {
+        return this.NatureTravaux;
+    }
+
+    public void setNatureTravaux(final String natureTravaux) {
+        this.NatureTravaux = natureTravaux;
+    }
+
+    public float getMontantNonDeductible() {
+        return this.MontantNonDeductible;
+    }
+
+    public void setMontantNonDeductible(final float montantNonDeductible) {
+        this.MontantNonDeductible = montantNonDeductible;
+    }
+
+    public float getReduction() {
+        return this.Reduction;
+    }
+
+    public void setReduction(final float reduction) {
+        this.Reduction = reduction;
+    }
+
+    public Float getMontantADeclarer() {
+        return this.MontantADeclarer;
+    }
+
+    public void setMontantADeclarer(final Float montantADeclarer) {
+        this.MontantADeclarer = montantADeclarer;
+    }
+
+    public String getDatePaiement() {
+        return this.DatePaiement;
+    }
+
+    public void setDatePaiement(final String datePaiement) {
+        this.DatePaiement = datePaiement;
+    }
+
+    public Devis getDevis() {
+        return this.Devis;
+    }
+
+    public void setDevis(final Devis devis) {
+        this.Devis = devis;
+    }
+
+    public Bien getBien() {
+        return this.Bien;
+    }
+
+    public void setBien(final Bien bien) {
+        this.Bien = bien;
     }
 }

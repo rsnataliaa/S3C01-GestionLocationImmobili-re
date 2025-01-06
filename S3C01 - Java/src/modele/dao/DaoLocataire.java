@@ -30,7 +30,7 @@ public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire>
 
     @Override
     protected Locataire creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String IDLocataire = curseur.getString("IDLocataire");
             String nom = curseur.getString("Nom");
             String prenom = curseur.getString("Prenom");
@@ -43,8 +43,9 @@ public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire>
             String lieuNaissance = curseur.getString("Lieu_De_Naissance");
             String civilite = curseur.getString("Civilite");
             return new Locataire(IDLocataire, nom, prenom, adresse, codePostal, ville, dateNaissance, numTelephone, email, lieuNaissance, civilite);
-        } else {
-            throw new SQLException("Aucune donnée trouvée pour le locataire");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

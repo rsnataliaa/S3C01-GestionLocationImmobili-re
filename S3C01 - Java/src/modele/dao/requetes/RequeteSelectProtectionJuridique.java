@@ -6,6 +6,6 @@ public class RequeteSelectProtectionJuridique extends Requete<ProtectionJuridiqu
 
 	@Override
 	public String requete() {
-		return "SELECT * FROM ProtectionJuridique";
+		return "SELECT * FROM SAE_ProtectionJuridique";
 	}	
 }

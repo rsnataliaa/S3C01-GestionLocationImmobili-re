@@ -6,6 +6,6 @@ public class RequeteSelectDocument extends Requete<Document> {
 
 	@Override
 	public String requete() {
-		return "SELECT * FROM Document";
+		return "SELECT * FROM SAE_Document";
 	}	
 }

@@ -32,7 +32,7 @@ public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<
 
     @Override
     protected FactureTravaux creerInstance(ResultSet curseur) throws SQLException {
-        if (curseur.next()) {
+        try {
             String Num = curseur.getString("NumFacture");
             float Montant = curseur.getFloat("MontantTTC");
             String Entreprise = curseur.getString("Entreprise");
@@ -47,8 +47,9 @@ public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<
             FT.setMontantADeclarer(curseur.getFloat("montantADeclarer"));
 
             return FT;
-        } else {
-            throw new SQLException("Aucune donné trouvée pour la facture travaux");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }
