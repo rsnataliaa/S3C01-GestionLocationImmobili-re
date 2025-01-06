@@ -3,6 +3,7 @@ package modele.dao.requetes;
 import modele.Bail;
 import modele.Batiment;
 
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -25,10 +26,14 @@ public class RequeteCreateBail extends Requete<Bail> {
             prSt.setFloat(2, bail.getLoyerTTC());
             prSt.setFloat(3, bail.getCaution());
             prSt.setInt(4, bail.getIndiceInitial());
-            prSt.setString(5, bail.getDateSignatureBail());
+            prSt.setDate(5, Date.valueOf(bail.getDateSignatureBail()));
             prSt.setFloat(6, bail.getValeurProvisionInitiale());
-            prSt.setString(7, bail.getStatutBail());            // TODO peut être utiliser setDate() ?
-            prSt.setString(8, bail.getBien().getIDBien());
+            prSt.setString(7, bail.getStatutBail());
+            if (bail.getBien().getIDBien() == null) {
+                prSt.setNull(8, java.sql.Types.VARCHAR);
+            } else {
+                prSt.setString(8, bail.getBien().getIDBien());
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

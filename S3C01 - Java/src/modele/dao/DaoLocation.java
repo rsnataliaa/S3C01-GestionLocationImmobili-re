@@ -40,7 +40,9 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
             String DateSignBail = String.valueOf(curseur.getString("DateSignatureBail"));
             float ValeurProvInit = curseur.getFloat("ValeurProvisionInitiale");
             String Statut = curseur.getString("StatutDuBail");
+
             Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
+
             String dateFinBail = String.valueOf(curseur.getString("DateFinBail"));
             String statutActuelBail = curseur.getString("StatutActuelLocation");
             String DateDernierLoyer = String.valueOf(curseur.getString("DernierLoyerPayer"));
