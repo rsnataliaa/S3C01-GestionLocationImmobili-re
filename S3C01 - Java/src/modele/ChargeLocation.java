@@ -1,45 +1,47 @@
 package modele;
 
+import java.util.Objects;
+
 public class ChargeLocation {
 
     private String IDChargeLocation;
     private String DateCharge;
     private int NBMoisOccupation;
     private int NouvelIndice;
-    private int AncienIndice;
-    private Float Consommation;
-    private Float PrixConso;
-    private Float LocationEau;
-    private Float TotalChargeEau;
-    private Float MontantOrdureMenagere;
-    private Float MontantElectricite;
-    private Float MontantEntretien;
-    private Float TotalCharges;
-    private Float ResteACharge;
-    private Float NouvelleProvision;
+    private Integer AncienIndice;
+    private Float consommation;
+    private Float prixConso;
+    private Float locationEau;
+    private Float totalChargeEau;
+    private Float montantOrdureMenagere;
+    private Float montantElectricite;
+    private Float montantEntretien;
+    private Float totalCharges;
+    private Float resteACharge;
+    private Float nouvelleProvision;
     private String StatutRegularisation;
 
     private Bail Bail;
     private ChargeBatiment ChargeBatiment;
 
 
-    public ChargeLocation(String iDChargeLocation, String dateCharge, int nbMois, int nouvelIndice, int ancienIndice,
+    public ChargeLocation(String iDChargeLocation, String dateCharge, int nbMois, int nouvelIndice, Integer ancienIndice,
                           String statutRegularisation, Bail bail, ChargeBatiment ChargeBatiment) {
         this.IDChargeLocation = iDChargeLocation;
         this.DateCharge = dateCharge;
         this.NBMoisOccupation = nbMois;
         this.NouvelIndice = nouvelIndice;
         this.AncienIndice = ancienIndice;
-        this.Consommation = null;
-        this.PrixConso = null;
-        this.LocationEau = null;
-        this.TotalChargeEau = null;
-        this.MontantOrdureMenagere = null;
-        this.MontantElectricite = null;
-        this.MontantEntretien = null;
-        this.TotalCharges = null;
-        this.ResteACharge = null;
-        this.NouvelleProvision = null;
+        this.consommation = null;
+        this.prixConso = null;
+        this.locationEau = null;
+        this.totalChargeEau = null;
+        this.montantOrdureMenagere = null;
+        this.montantElectricite = null;
+        this.montantEntretien = null;
+        this.totalCharges = null;
+        this.resteACharge = null;
+        this.nouvelleProvision = null;
         this.StatutRegularisation = statutRegularisation;
         this.Bail = bail;
         this.ChargeBatiment = ChargeBatiment;
@@ -61,48 +63,48 @@ public class ChargeLocation {
         return this.NouvelIndice;
     }
 
-    public int getAncienIndice() {
+    public Integer getAncienIndice() {
         return this.AncienIndice;
     }
 
-    public float getConsommation() {
-        return this.Consommation;
+    public Float getConsommation() {
+        return consommation;
     }
 
-    public float getPrixConso() {
-        return this.PrixConso;
+    public Float getPrixConso() {
+        return prixConso;
     }
 
-    public float getLocationEau() {
-        return this.LocationEau;
+    public Float getLocationEau() {
+        return locationEau;
     }
 
-    public float getTotalChargeEau() {
-        return this.TotalChargeEau;
+    public Float getTotalChargeEau() {
+        return totalChargeEau;
     }
 
-    public float getMontantOrdureMenagere() {
-        return this.MontantOrdureMenagere;
+    public Float getMontantOrdureMenagere() {
+        return montantOrdureMenagere;
     }
 
-    public float getMontantElectricite() {
-        return this.MontantElectricite;
+    public Float getMontantElectricite() {
+        return montantElectricite;
     }
 
-    public float getMontantEntretien() {
-        return this.MontantEntretien;
+    public Float getMontantEntretien() {
+        return montantEntretien;
     }
 
-    public float getTotalCharges() {
-        return this.TotalCharges;
+    public Float getTotalCharges() {
+        return totalCharges;
     }
 
-    public float getResteACharge() {
-        return this.ResteACharge;
+    public Float getResteACharge() {
+        return resteACharge;
     }
 
-    public float getNouvelleProvision() {
-        return this.NouvelleProvision;
+    public Float getNouvelleProvision() {
+        return nouvelleProvision;
     }
 
     public String getStatutRegularisation() {
@@ -118,42 +120,42 @@ public class ChargeLocation {
     }
 
     public void setConsommation(Float consommation) {
-        this.Consommation = consommation;
+        this.consommation = consommation;
     }
 
     public void setPrixConso(Float prixConso) {
-        this.PrixConso = prixConso;
+        this.prixConso = prixConso;
     }
 
     public void setLocationEau(Float location) {
-        this.LocationEau = location;
+        this.locationEau = location;
     }
 
     public void setTotalChargeEau(Float totalChargeEau) {
-        this.TotalChargeEau = totalChargeEau;
+        this.totalChargeEau = totalChargeEau;
     }
 
     public void setMontantOrdureMenagere(Float montantOrdureMenagere) {
-        this.MontantOrdureMenagere = montantOrdureMenagere;
+        this.montantOrdureMenagere = montantOrdureMenagere;
     }
 
     public void setMontantElectricite(Float montantElectricite) {
-        this.MontantElectricite = montantElectricite;
+        this.montantElectricite = montantElectricite;
     }
 
     public void setMontantEntretien(Float montantEntretien) {
-        this.MontantEntretien = montantEntretien;
+        this.montantEntretien = montantEntretien;
     }
 
     public void setTotalCharges(Float totalCharges) {
-        this.TotalCharges = totalCharges;
+        this.totalCharges = totalCharges;
     }
 
     public void setResteACharge(Float resteACharge) {
-        this.ResteACharge = resteACharge;
+        this.resteACharge = resteACharge;
     }
 
     public void setNouvelleProvision(Float nouvelleProvision) {
-        this.NouvelleProvision = nouvelleProvision;
+        this.nouvelleProvision = nouvelleProvision;
     }
 }

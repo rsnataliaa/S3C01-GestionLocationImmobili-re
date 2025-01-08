@@ -168,14 +168,22 @@ public class TestDaoChargeElecBatiment {
             if (chargeElecBatiment3 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment3);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
+        try {
             if (chargeBatiment1 != null) {
                 daoChargeBatiment.delete(chargeBatiment1);
             }
             if (chargeBatiment2 != null) {
                 daoChargeBatiment.delete(chargeBatiment2);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
+        try {
             if (batiment1 != null) {
                 daoBatiment.delete(batiment1);
             }

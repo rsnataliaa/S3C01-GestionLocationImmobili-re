@@ -87,6 +87,11 @@ public class TestDaoAssurance {
         assertEquals(600.0f, retrieved1.getMontantQuotite());
         assertEquals(900.0f, retrieved2.getMontantQuotite());
         assertEquals(400.0f, retrieved3.getMontantQuotite());
+
+        // Test des ID's identiques
+        assertEquals(retrieved1.getNumContrat(), assurance1.getNumContrat());
+        assertEquals(retrieved2.getNumContrat(), assurance2.getNumContrat());
+        assertEquals(retrieved3.getNumContrat(), assurance3.getNumContrat());
     }
 
     @Test
