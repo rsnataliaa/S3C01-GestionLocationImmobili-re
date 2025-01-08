@@ -16,15 +16,44 @@ public class DaoColocation extends DaoModele<Colocation> implements Dao<Colocati
 
     @Override
     public void update(Colocation obj) throws SQLException {
-        miseAJour(new RequeteSelectColocation(), obj);
+        Colocation colocation = new DaoColocation().findById(new RequeteSelectColocationById(), obj.getIDContrat());
+        if (colocation != null) {
+            try {
+                miseAJour(new RequeteUpdateColocation(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La colocation ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(Colocation obj) {
+    public void create(Colocation obj) throws SQLException {
+        Colocation colocation = new DaoColocation().findById(new RequeteSelectColocationById(), obj.getIDContrat());
+        if (colocation == null) {
+            try {
+                miseAJour(new RequeteCreateColocation(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La colocation existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Colocation obj) throws SQLException {
+        Colocation colocation = new DaoColocation().findById(new RequeteSelectColocationById(), obj.getIDContrat());
+        if (colocation != null) {
+            try {
+                miseAJour(new RequeteDeleteColocationById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La colocation ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
