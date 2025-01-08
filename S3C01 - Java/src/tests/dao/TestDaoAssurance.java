@@ -54,16 +54,8 @@ public class TestDaoAssurance {
     public void testCreateMultipleAssurances() {
 
         Assurance assurance1 = new Assurance("A1", 1200.0f, pj1, 0.5f, "2024-01-01", batiment1, null);
-        assurance1.setMontantQuotite(assurance1.getPrime() * assurance1.getQuotiteJurisprudence());
-        assurance1.setTotal(assurance1.getPrime() + assurance1.getMontantQuotite());
-
         Assurance assurance2 = new Assurance("A2", 1500.0f, pj2, 0.6f, "2024-02-01", batiment2, "A1");
-        assurance2.setMontantQuotite(assurance2.getPrime() * assurance2.getQuotiteJurisprudence());
-        assurance2.setTotal(assurance2.getPrime() + assurance2.getMontantQuotite());
-
         Assurance assurance3 = new Assurance("A3", 1000.0f, pj1, 0.4f, "2024-03-01", batiment1, "A2");
-        assurance3.setMontantQuotite(assurance3.getPrime() * assurance3.getQuotiteJurisprudence());
-        assurance3.setTotal(assurance3.getPrime() + assurance3.getMontantQuotite());
 
         // Test de l'insertion des assurances dans la BD avec la méthode create
         assertDoesNotThrow(() -> daoAssurance.create(assurance1));
@@ -90,15 +82,11 @@ public class TestDaoAssurance {
         assertEquals(assurance3.getQuotiteJurisprudence(), retrieved3.getQuotiteJurisprudence());
 
         // Test des montantsQuotité equals
-        // TODO Enlever la petite magouille !
-        retrieved1.setMontantQuotite(assurance1.getMontantQuotite());
-        retrieved2.setMontantQuotite(assurance2.getMontantQuotite());
-        retrieved3.setMontantQuotite(assurance3.getMontantQuotite());
-        // ---------------------------------
-
-        assertEquals(assurance1.getMontantQuotite(), retrieved1.getMontantQuotite());
-        assertEquals(assurance2.getMontantQuotite(), retrieved2.getMontantQuotite());
-        assertEquals(assurance3.getMontantQuotite(), retrieved3.getMontantQuotite());
+        System.out.println(assurance1.toString());
+        System.out.println(retrieved1.toString());
+        assertEquals(600.0f, retrieved1.getMontantQuotite());
+        assertEquals(900.0f, retrieved2.getMontantQuotite());
+        assertEquals(400.0f, retrieved3.getMontantQuotite());
     }
 
     @Test

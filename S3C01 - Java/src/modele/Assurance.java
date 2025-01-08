@@ -45,11 +45,11 @@ public class Assurance {
         return this.quotiteJurisprudence;
     }
 
-    public float getMontantQuotite() {
+    public Float getMontantQuotite() {
         return this.montantQuotite;
     }
 
-    public float getTotal() {
+    public Float getTotal() {
         return this.total;
     }
 
@@ -94,5 +94,21 @@ public class Assurance {
 
     public void setAugmentationTotale(Float augmentationTotale) {
         this.augmentationTotale = augmentationTotale;
+    }
+
+    @Override
+    public String toString() {
+        return "Assurance{" +
+                "numContrat='" + numContrat + '\'' +
+                ", Prime=" + Prime +
+                ", quotiteJurisprudence=" + quotiteJurisprudence +
+                ", montantQuotite=" + montantQuotite +
+                ", total=" + total +
+                ", augmentationTotale=" + augmentationTotale +
+                ", dateContrat='" + dateContrat + '\'' +
+                ", ProtectionJuridique=" + ProtectionJuridique +
+                ", Batiment=" + Batiment +
+                ", numAssurancePrec='" + numAssurancePrec + '\'' +
+                '}';
     }
 }
