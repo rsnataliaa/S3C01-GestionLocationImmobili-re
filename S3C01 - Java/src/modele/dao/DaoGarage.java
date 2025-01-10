@@ -31,7 +31,7 @@ public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
     @Override
     public void create(Garage obj) throws SQLException {
         Garage garage = new DaoGarage().findById(new RequeteSelectGarageById(), obj.getIDBien());
-        if (garage != null) {
+        if (garage == null) {
             try {
                 miseAJour(new RequeteUpdateGarage(), obj);
             } catch (SQLException e) {
@@ -64,7 +64,7 @@ public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
             float Surface = curseur.getFloat("Surface");
             String Statut = curseur.getString("StatutDuBien");
             String compAddr = curseur.getString("ComplementAdresse");
-            Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
+            Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
             String IDBienAssocie = curseur.getString("IDBienAssocier");
             String acces = curseur.getString("Acces");
 

@@ -17,14 +17,14 @@ public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire>
     @Override
     public void update(Locataire obj) throws SQLException {
         Locataire locataire = new DaoLocataire().findById(new RequeteSelectLocataireById(), obj.getIDLocataire());
-        if (locataire == null) {
+        if (locataire != null) {
             try {
                 miseAJour(new RequeteUpdateLocataire(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le Locataire existe déjà dans la BD");
         }
     }
 
@@ -38,21 +38,21 @@ public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le Locataire existe déjà dans la BD");
         }
     }
 
     @Override
     public void delete(Locataire obj) throws SQLException {
         Locataire locataire = new DaoLocataire().findById(new RequeteSelectLocataireById(), obj.getIDLocataire());
-        if (locataire == null) {
+        if (locataire != null) {
             try {
                 miseAJour(new RequeteDeleteLocataireByID(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le Locataire existe déjà dans la BD");
         }
     }
 
