@@ -23,8 +23,16 @@ public class RequeteUpdateAssurance extends Requete<Assurance> {
         try {
             prSt.setFloat(1, assurance.getPrime());
             prSt.setFloat(2, assurance.getQuotiteJurisprudence());
-            prSt.setFloat(3, assurance.getMontantQuotite());
-            prSt.setFloat(4, assurance.getTotal());
+            if (assurance.getMontantQuotite() == null) {
+                prSt.setNull(3, java.sql.Types.FLOAT);
+            } else {
+                prSt.setFloat(3, assurance.getMontantQuotite());
+            }
+            if (assurance.getTotal() == null) {
+                prSt.setNull(5, java.sql.Types.FLOAT);
+            } else {
+                prSt.setFloat(5, assurance.getTotal());
+            }
             if (assurance.getAugmentationTotal() == null) {
                 prSt.setNull(5, java.sql.Types.FLOAT);
             } else {

@@ -1,6 +1,7 @@
 package modele;
 
 import javax.swing.plaf.basic.BasicMenuItemUI;
+import java.util.Objects;
 
 public class ChargeBatiment {
 
@@ -8,10 +9,10 @@ public class ChargeBatiment {
     private String AnneeCharge;
     private String FrequenceChargeElec;
     private Float MontantElectricite;
-    private int TotalCotisationTaxeFonciere;
-    private float MontantOrdureMenagere;
+    private Integer TotalCotisationTaxeFonciere;
+    private Float MontantOrdureMenagere;
     private Float MontantADeclarer;
-    private float Pourcentage;
+    private Float Pourcentage;
     private Float MontantEntretien;
     private String FrequenceChargeEau;
     private Integer eauConsommation;
@@ -24,7 +25,7 @@ public class ChargeBatiment {
 
 
     public ChargeBatiment(String iDChargeBatiment, String anneeCharge, String frequenceChargeElec,
-                          int totalCotisationTaxeFonciere, float montantOrdureMenagere, float pourcentage,
+                          Integer totalCotisationTaxeFonciere, Float montantOrdureMenagere, Float pourcentage,
                           String frequenceChargeEau, String statutRegularisationBatiment, Batiment Batiment) {
         this.IDChargeBatiment = iDChargeBatiment;
         this.AnneeCharge = anneeCharge;
@@ -56,27 +57,27 @@ public class ChargeBatiment {
         return this.FrequenceChargeElec;
     }
 
-    public float getMontantElectricite() {
+    public Float getMontantElectricite() {
         return this.MontantElectricite;
     }
 
-    public int getTotalCotisationTaxeFonciere() {
+    public Integer getTotalCotisationTaxeFonciere() {
         return this.TotalCotisationTaxeFonciere;
     }
 
-    public float getMontantOrdureMenagere() {
+    public Float getMontantOrdureMenagere() {
         return this.MontantOrdureMenagere;
     }
 
-    public float getMontantADeclarer() {
+    public Float getMontantADeclarer() {
         return this.MontantADeclarer;
     }
 
-    public float getPourcentage() {
+    public Float getPourcentage() {
         return this.Pourcentage;
     }
 
-    public float getMontantEntretien() {
+    public Float getMontantEntretien() {
         return this.MontantEntretien;
     }
 
@@ -84,19 +85,19 @@ public class ChargeBatiment {
         return this.FrequenceChargeEau;
     }
 
-    public int getEauConsommation() {
+    public Integer getEauConsommation() {
         return this.eauConsommation;
     }
 
-    public float getEauTotalFacture() {
+    public Float getEauTotalFacture() {
         return this.eauTotalFacture;
     }
 
-    public float getEauMontantBaseCompteur() {
+    public Float getEauMontantBaseCompteur() {
         return this.eauMontantBaseCompteur;
     }
 
-    public float getEauPrixMoyenConsommation() {
+    public Float getEauPrixMoyenConsommation() {
         return this.eauPrixMoyenConsommation;
     }
 
@@ -108,31 +109,72 @@ public class ChargeBatiment {
         return this.Batiment;
     }
 
-    public void setEauConsommation(int eauConsommation) {
+    public void setEauConsommation(Integer eauConsommation) {
         this.eauConsommation = eauConsommation;
     }
 
-    public void setEauTotalFacture(float eauTotalFacture) {
+    public void setEauTotalFacture(Float eauTotalFacture) {
         this.eauTotalFacture = eauTotalFacture;
     }
 
-    public void setEauMontantBaseCompteur(float eauMontantBaseCompteur) {
+    public void setEauMontantBaseCompteur(Float eauMontantBaseCompteur) {
         this.eauMontantBaseCompteur = eauMontantBaseCompteur;
     }
 
-    public void setEauPrixMoyenConsommation(float eauPrixMoyenConsommation) {
+    public void setEauPrixMoyenConsommation(Float eauPrixMoyenConsommation) {
         this.eauPrixMoyenConsommation = eauPrixMoyenConsommation;
     }
 
-    public void setMontantADeclarer(float montantADeclarer) {
+    public void setMontantADeclarer(Float montantADeclarer) {
         this.MontantADeclarer = montantADeclarer;
     }
 
-    public void setMontantElectricite(float montantElectricite) {
+    public void setMontantElectricite(Float montantElectricite) {
         this.MontantElectricite = montantElectricite;
     }
 
-    public void setMontantEntretien(float montantEntretien) {
+    public void setMontantEntretien(Float montantEntretien) {
         this.MontantEntretien = montantEntretien;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (!(o instanceof ChargeBatiment that)) return false;
+        return Objects.equals(this.IDChargeBatiment, that.IDChargeBatiment) &&
+                Objects.equals(this.AnneeCharge, that.AnneeCharge) &&
+                Objects.equals(this.FrequenceChargeElec, that.FrequenceChargeElec) &&
+                Objects.equals(this.TotalCotisationTaxeFonciere, that.TotalCotisationTaxeFonciere) &&
+                Objects.equals(this.MontantOrdureMenagere, that.MontantOrdureMenagere) &&
+                Objects.equals(this.Pourcentage, that.Pourcentage) &&
+                Objects.equals(this.FrequenceChargeEau, that.FrequenceChargeEau) &&
+                Objects.equals(this.StatutRegularisationBatiment, that.StatutRegularisationBatiment) &&
+                Objects.equals(this.Batiment, that.Batiment);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.IDChargeBatiment, this.AnneeCharge, this.FrequenceChargeElec, this.MontantElectricite, this.TotalCotisationTaxeFonciere, this.MontantOrdureMenagere, this.MontantADeclarer, this.Pourcentage, this.MontantEntretien, this.FrequenceChargeEau, this.eauConsommation, this.eauTotalFacture, this.eauMontantBaseCompteur, this.eauPrixMoyenConsommation, this.StatutRegularisationBatiment, this.Batiment);
+    }
+
+    @Override
+    public String toString() {
+        return "ChargeBatiment{" +
+                "IDChargeBatiment='" + IDChargeBatiment + '\'' +
+                ", AnneeCharge='" + AnneeCharge + '\'' +
+                ", FrequenceChargeElec='" + FrequenceChargeElec + '\'' +
+                ", MontantElectricite=" + MontantElectricite +
+                ", TotalCotisationTaxeFonciere=" + TotalCotisationTaxeFonciere +
+                ", MontantOrdureMenagere=" + MontantOrdureMenagere +
+                ", MontantADeclarer=" + MontantADeclarer +
+                ", Pourcentage=" + Pourcentage +
+                ", MontantEntretien=" + MontantEntretien +
+                ", FrequenceChargeEau='" + FrequenceChargeEau + '\'' +
+                ", eauConsommation=" + eauConsommation +
+                ", eauTotalFacture=" + eauTotalFacture +
+                ", eauMontantBaseCompteur=" + eauMontantBaseCompteur +
+                ", eauPrixMoyenConsommation=" + eauPrixMoyenConsommation +
+                ", StatutRegularisationBatiment='" + StatutRegularisationBatiment + '\'' +
+                ", Batiment=" + Batiment +
+                '}';
     }
 }

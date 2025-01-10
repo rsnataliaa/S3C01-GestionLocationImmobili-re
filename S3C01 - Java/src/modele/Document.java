@@ -1,62 +1,71 @@
 package modele;
 
+import java.io.File;
+
 public class Document {
 
-    private String IDDocument;
-    private String NomDocument;
-    private String TypeDocument;
-    private String LienDocument;
-    private Bail Bail;
+    private String iDDocument;
+    private String nomDocument;
+    private String typeDocument;
+    private String dateAjout;
+    private File fichier;
+    private Bail bail;
 
-    public Document(String IDDocument, String NomDocument, String TypeDocument, String LienDocument, Bail contrat) {
-        this.IDDocument = IDDocument;
-        this.NomDocument = NomDocument;
-        this.TypeDocument = TypeDocument;
-        this.LienDocument = LienDocument;
-        this.Bail = contrat;
+    public Document(String IDDocument, String NomDocument, String TypeDocument, String LienDocument, String  dateAjout, Bail contrat) {
+        this.iDDocument = IDDocument;
+        this.nomDocument = NomDocument;
+        this.typeDocument = TypeDocument;
+        this.fichier = new File(LienDocument);;
+        this.dateAjout = dateAjout;
+        this.bail = contrat;
+    }
+
+
+    public String getDateAjout() {
+        return this.dateAjout;
+    }
+
+    public void setDateAjout(final String dateAjout) {
+        this.dateAjout = dateAjout;
     }
 
     public String getIDDocument() {
-        return this.IDDocument;
+        return this.iDDocument;
     }
 
-    public void setIDDocument(final String IDDocument) {
-        this.IDDocument = IDDocument;
+    public void setIDDocument(String IDDocument) {
+        this.iDDocument = IDDocument;
     }
 
     public String getNomDocument() {
-        return this.NomDocument;
+        return this.nomDocument;
     }
 
-    public void setNomDocument(final String nomDocument) {
-        this.NomDocument = nomDocument;
+    public void setNomDocument(String nomDocument) {
+        this.nomDocument = nomDocument;
     }
 
     public String getTypeDocument() {
-        return this.TypeDocument;
+        return this.typeDocument;
     }
 
-    public void setTypeDocument(final String typeDocument) {
-        this.TypeDocument = typeDocument;
+    public void setTypeDocument( String typeDocument) {
+        this.typeDocument = typeDocument;
     }
 
-    public String getLienDocument() {
-        return this.LienDocument;
+    public File getFichier() {
+        return this.fichier;
     }
 
-    public void setLienDocument(final String lienDocument) {
-        this.LienDocument = lienDocument;
+    public void setFichier(File fichier) {
+        this.fichier = fichier;
     }
 
     public Bail getBail() {
-        return this.Bail;
+        return this.bail;
     }
 
-    public String getIDBail() {
-        return this.Bail.getIDContrat();
-    }
-
-    public void setBail(final Bail bail) {
-        this.Bail = bail;
+    public void setBail(Bail bail) {
+        this.bail = bail;
     }
 }

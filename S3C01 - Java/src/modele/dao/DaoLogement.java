@@ -5,10 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBatiment;
-import modele.dao.requetes.RequeteSelectBien;
-import modele.dao.requetes.RequeteSelectLogement;
+import modele.dao.requetes.*;
 
 public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
 
@@ -19,15 +16,44 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
 
     @Override
     public void update(Logement obj) throws SQLException {
-        miseAJour(new RequeteSelectLogement(), obj);
+        Logement logement = new DaoLogement().findById(new RequeteSelectLogementById(), obj.getIDBien());
+        if (logement == null) {
+            try {
+                miseAJour(new RequeteUpdateLogement(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
-    public void create(Logement obj) {
+    public void create(Logement obj) throws SQLException {
+        Logement logement = new DaoLogement().findById(new RequeteSelectLogementById(), obj.getIDBien());
+        if (logement == null) {
+            try {
+                miseAJour(new RequeteCreateLogement(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Logement obj) throws SQLException {
+        Logement logement = new DaoLogement().findById(new RequeteSelectLogementById(), obj.getIDBien());
+        if (logement == null) {
+            try {
+                miseAJour(new RequeteDeleteLogementByID(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override

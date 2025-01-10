@@ -10,8 +10,8 @@ public class RequeteCreateProtectionJuridique extends Requete<ProtectionJuridiqu
 
     @Override
     public String requete() {
-        return "INSERT INTO SAE_ProtectionJuridique (IDProtectionJuridique, valeurPJ, nbLogements, DatePJ, augmentationPJ, IDPJPrec) " +
-                "   VALUES (?, ?, ?, ?, ?, ?)";
+        return "INSERT INTO SAE_ProtectionJuridique (IDProtectionJuridique, valeurPJ, nbLogements, DatePJ, IDPJPrec) " +
+                "   VALUES (?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -24,15 +24,10 @@ public class RequeteCreateProtectionJuridique extends Requete<ProtectionJuridiqu
             prSt.setFloat(2, protectionJuridique.getValeurPJ());
             prSt.setInt(3, protectionJuridique.getNbProtectionJuridique());
             prSt.setDate(4, Date.valueOf(protectionJuridique.getDatePJ()));
-            if (protectionJuridique.getAugmentationProtectionJuridique() == null) {
-                prSt.setNull(5, java.sql.Types.FLOAT);
-            } else {
-                prSt.setFloat(5, protectionJuridique.getAugmentationProtectionJuridique());
-            }
             if (protectionJuridique.getIDProtectionJuridiquePrecedente() == null) {
-                prSt.setNull(6, java.sql.Types.VARCHAR);
+                prSt.setNull(5, java.sql.Types.VARCHAR);
             } else {
-                prSt.setString(6, protectionJuridique.getProtectionJuridiquePrec().getIDProtectionJuridique());
+                prSt.setString(5, protectionJuridique.getProtectionJuridiquePrec().getIDProtectionJuridique());
             }
         } catch (SQLException e) {
             e.printStackTrace();

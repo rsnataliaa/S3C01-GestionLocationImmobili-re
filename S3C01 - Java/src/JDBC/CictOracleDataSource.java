@@ -29,7 +29,7 @@ public class CictOracleDataSource extends OracleDataSource {
     public static Connection getConnectionBD() {
         if (connection == null) {
             try {
-                CictOracleDataSource.creerAcces("MCS4885A", "$iutinfo");
+                CictOracleDataSource.creerAcces("LHD5202A", "mdp123");
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

@@ -45,4 +45,31 @@ public class Logement extends Bien {
             }
         }
     }
+
+    public String getStringEquipements() {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, List<String>> entry : this.Equipements.entrySet()) {
+            sb.append(entry.getKey()).append("=");
+            sb.append(String.join(",", entry.getValue()));
+            sb.append(";");
+        }
+        return sb.toString();
+    }
+
+    public void setStringEquipements(String str) {
+        Map<String, List<String>> map = new HashMap<>();
+        String[] entries = str.split(";");
+        for (String entry : entries) {
+            if (!entry.isEmpty()) {
+                String[] keyValue = entry.split("=", 2);
+                String key = keyValue[0];
+                List<String> values = new ArrayList<>();
+                if (keyValue.length > 1 && !keyValue[1].isEmpty()) {
+                    values = Arrays.asList(keyValue[1].split(","));
+                }
+                map.put(key, values);
+            }
+        }
+        this.Equipements = map;
+    }
 }

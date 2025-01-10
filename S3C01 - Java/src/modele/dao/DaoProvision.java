@@ -5,9 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBail;
-import modele.dao.requetes.RequeteSelectProvision;
+import modele.dao.requetes.*;
 
 public class DaoProvision extends DaoModele<Provision> implements Dao<Provision> {
 
@@ -18,15 +16,44 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
 
     @Override
     public void update(Provision obj) throws SQLException {
-        miseAJour(new RequeteSelectProvision(), obj);
+        Provision provision = new DaoProvision().findById(new RequeteSelectProvisionById(), obj.getIDProvision());
+        if (provision == null) {
+            try {
+                miseAJour(new RequeteUpdateProvision(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
-    public void create(Provision obj) {
+    public void create(Provision obj) throws SQLException {
+        Provision provision = new DaoProvision().findById(new RequeteSelectProvisionById(), obj.getIDProvision());
+        if (provision == null) {
+            try {
+                miseAJour(new RequeteCreateProvision(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Provision obj) throws SQLException {
+        Provision provision = new DaoProvision().findById(new RequeteSelectProvisionById(), obj.getIDProvision());
+        if (provision == null) {
+            try {
+                miseAJour(new RequeteDeleteProvisionByID(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
@@ -34,10 +61,10 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
         try {
             String IDProvision = curseur.getString("IDProvision");
             float ValeurProvision = curseur.getFloat("ValeurProvision");
-            String DateProvision = String.valueOf((curseur.getString("DebutProvision")));
+            String DebutProvision = String.valueOf((curseur.getString("DebutProvision")));
             String FinProvision = String.valueOf((curseur.getString("FinProvision")));
             Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
-            return new Provision(IDProvision, ValeurProvision, DateProvision, FinProvision, bail);
+            return new Provision(IDProvision, ValeurProvision, DebutProvision, FinProvision, bail);
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

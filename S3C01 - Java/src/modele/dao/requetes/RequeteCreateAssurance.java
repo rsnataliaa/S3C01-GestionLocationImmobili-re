@@ -24,8 +24,16 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
             prSt.setString(1, assurance.getNumContrat());
             prSt.setFloat(2, assurance.getPrime());
             prSt.setFloat(3, assurance.getQuotiteJurisprudence());
-            prSt.setFloat(4, assurance.getMontantQuotite());
-            prSt.setFloat(5, assurance.getTotal());
+            if (assurance.getMontantQuotite() == null) {
+                prSt.setNull(4, java.sql.Types.FLOAT);
+            } else {
+                prSt.setFloat(4, assurance.getMontantQuotite());
+            }
+            if (assurance.getTotal() == null) {
+                prSt.setNull(5, java.sql.Types.FLOAT);
+            } else {
+                prSt.setFloat(5, assurance.getTotal());
+            }
             if (assurance.getAugmentationTotal() == null) {
                 prSt.setNull(6, java.sql.Types.FLOAT);
             } else {
