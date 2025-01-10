@@ -5,10 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBien;
-import modele.dao.requetes.RequeteSelectDevis;
-import modele.dao.requetes.RequeteSelectFactureTravaux;
+import modele.dao.requetes.*;
 
 public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<FactureTravaux> {
 
@@ -19,15 +16,44 @@ public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<
 
     @Override
     public void update(FactureTravaux obj) throws SQLException {
-        miseAJour(new RequeteSelectFactureTravaux(), obj);
+        FactureTravaux factureTravaux = new DaoFactureTravaux().findById(new RequeteSelectFactureTravauxById(), obj.getNumFacture());
+        if (factureTravaux != null) {
+            try {
+                miseAJour(new RequeteUpdateFactureTravaux(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La factureTravaux ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(FactureTravaux obj) {
+    public void create(FactureTravaux obj) throws SQLException {
+        FactureTravaux factureTravaux = new DaoFactureTravaux().findById(new RequeteSelectFactureTravauxById(), obj.getNumFacture());
+        if (factureTravaux == null) {
+            try {
+                miseAJour(new RequeteCreateFactureTravaux(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La FactureTravaux existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(FactureTravaux obj) throws SQLException {
+        FactureTravaux factureTravaux = new DaoFactureTravaux().findById(new RequeteSelectFactureTravauxById(), obj.getNumFacture());
+        if (factureTravaux != null) {
+            try {
+                miseAJour(new RequeteDeleteFactureTravauxById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La factureTravaux ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override

@@ -164,33 +164,41 @@ public class TestDaoBail {
         // Nettoyage des données créées dans les tests
         try {
             // Suppression des bails créés
-             Bail bail1 = daoBail.findById(new RequeteSelectBailById(), "BA1");
-             Bail bail2 = daoBail.findById(new RequeteSelectBailById(), "BA2");
-             Bail bail3 = daoBail.findById(new RequeteSelectBailById(), "BA3");
+            Bail bail1 = daoBail.findById(new RequeteSelectBailById(), "BA1");
+            Bail bail2 = daoBail.findById(new RequeteSelectBailById(), "BA2");
+            Bail bail3 = daoBail.findById(new RequeteSelectBailById(), "BA3");
 
-             if (bail1 != null) {
-                 daoBail.delete(bail1);
-             }
-             if (bail2 != null) {
-                 daoBail.delete(bail2);
-             }
-             if (bail3 != null) {
-                 daoBail.delete(bail3);
-             }
+            if (bail1 != null) {
+                daoBail.delete(bail1);
+            }
+            if (bail2 != null) {
+                daoBail.delete(bail2);
+            }
+            if (bail3 != null) {
+                daoBail.delete(bail3);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
-             if (batiment1 != null) {
-                 daoBatiment.delete(batiment1);
-             }
-             if (batiment2 != null) {
-                 daoBatiment.delete(batiment2);
-             }
+        try {
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
-             if (bien1 != null) {
-                 daoBien.delete(bien1);
-             }
-             if (bien2 != null) {
-                 daoBien.delete(bien2);
-             }
+        try {
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
+            if (bien2 != null) {
+                daoBien.delete(bien2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

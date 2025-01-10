@@ -5,9 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBail;
-import modele.dao.requetes.RequeteSelectDevis;
+import modele.dao.requetes.*;
 
 public class DaoDevis extends DaoModele<Devis> implements Dao<Devis> {
 
@@ -18,15 +16,44 @@ public class DaoDevis extends DaoModele<Devis> implements Dao<Devis> {
 
     @Override
     public void update(Devis obj) throws SQLException {
-        miseAJour(new RequeteSelectDevis(), obj);
+        Devis devis = new DaoDevis().findById(new RequeteSelectDevisById(), obj.getNumDevis());
+        if (devis != null) {
+            try {
+                miseAJour(new RequeteUpdateDevis(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le devis ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(Devis obj) {
+    public void create(Devis obj) throws SQLException {
+        Devis devis = new DaoDevis().findById(new RequeteSelectDevisById(), obj.getNumDevis());
+        if (devis == null) {
+            try {
+                miseAJour(new RequeteCreateDevis(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le devis existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Devis obj) throws SQLException {
+        Devis devis = new DaoDevis().findById(new RequeteSelectDevisById(), obj.getNumDevis());
+        if (devis != null) {
+            try {
+                miseAJour(new RequeteDeleteDevisById(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le devis ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
@@ -37,6 +64,7 @@ public class DaoDevis extends DaoModele<Devis> implements Dao<Devis> {
             float Montant = curseur.getFloat("Montant");
             String DateDevis = curseur.getDate("DateDevis").toString();
             String DescriptionTravaux = curseur.getString("DescriptionTravaux");
+
             return new Devis(NumDevis, Entreprise, Montant, DateDevis, DescriptionTravaux);
         } catch (SQLException e) {
             e.printStackTrace();

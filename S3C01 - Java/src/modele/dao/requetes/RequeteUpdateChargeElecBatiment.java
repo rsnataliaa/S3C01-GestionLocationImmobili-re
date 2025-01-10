@@ -9,8 +9,8 @@ public class RequeteUpdateChargeElecBatiment extends Requete<ChargeElecBatiment>
 
     @Override
     public String requete() {
-        return "UPDATE SAE_ChargeElecBatiment SET MoisCharge = ? AND ValeurCharge = ? AND IDChargeBatiment = ?" +
-                "   WHERE IDChargeBatiment = ?";
+        return "UPDATE SAE_ChargeElecBatiment SET MoisCharge = ? , ValeurCharge = ? , IDChargeBatiment = ?" +
+                "   WHERE IDChargeElec = ?";
     }
 
     @Override

@@ -10,7 +10,9 @@ import java.sql.SQLException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import modele.dao.requetes.RequeteSelectBienById;
+
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 
 public class TestDaoBien {
@@ -135,7 +137,11 @@ public class TestDaoBien {
             if (bien3 != null) {
                 daoBien.delete(bien3);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
+        try {
             if (batiment1 != null) {
                 daoBatiment.delete(batiment1);
             }

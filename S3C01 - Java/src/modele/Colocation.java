@@ -12,9 +12,18 @@ public class Colocation extends Bail {
         this.nbMaxColocataires = nbMaxColoc;
         this.nbColocatairesActuel = nbColocActuel;
     }
+
     public Colocation(Bail bail, int nbColocActuel, int nbMaxColoc) {
         super(bail.getIDContrat(), bail.getLoyerTTC(), bail.getCaution(), bail.getIndiceInitial(), bail.getDateSignatureBail(), bail.getValeurProvisionInitiale(), bail.getStatutBail(), bail.getBien());
         this.nbMaxColocataires = nbMaxColoc;
         this.nbColocatairesActuel = nbColocActuel;
+    }
+
+    public int getNbMaxColocataires() {
+        return this.nbMaxColocataires;
+    }
+
+    public int getNbColocatairesActuel() {
+        return this.nbColocatairesActuel;
     }
 }
