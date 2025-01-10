@@ -11,7 +11,7 @@ public class RequeteCreateFactureTravaux extends Requete<FactureTravaux> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_FactureTravaux (NumFacture, MontantTTC, Entreprise, NatureTravaux, " +
-                "   Reduction, MontantNonDeductible, montantADeclarer, DatePayement, NumDevis, IDBien " +
+                "   Reduction, MontantNonDeductible, montantADeclarer, DatePayement, NumDevis, IDBien) " +
                 "   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 

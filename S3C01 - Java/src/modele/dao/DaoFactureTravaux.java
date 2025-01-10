@@ -65,9 +65,9 @@ public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<
             String NatureTravaux = curseur.getString("NatureTravaux");
             float MontantNonDeductible = curseur.getFloat("MontantNonDeductible");
             float Reduction = curseur.getFloat("Reduction");
-            String DatePaiement = String.valueOf(curseur.getString("DatePayement"));
-            Devis devis = new DaoDevis().findById(new RequeteSelectDevis(), curseur.getString("NumDevis"));
-            Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
+            String DatePaiement = String.valueOf(curseur.getDate("DatePayement"));
+            Devis devis = new DaoDevis().findById(new RequeteSelectDevisById(), curseur.getString("NumDevis"));
+            Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
 
             FactureTravaux FT = new FactureTravaux(Num, Montant, Entreprise, NatureTravaux, MontantNonDeductible, Reduction, DatePaiement, devis, bien);
             FT.setMontantADeclarer(curseur.getFloat("montantADeclarer"));
