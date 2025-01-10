@@ -1,4 +1,5 @@
 package modele;
+
 public class FactureTravaux {
 
     private String NumFacture;
@@ -13,6 +14,20 @@ public class FactureTravaux {
     private Bien Bien;
 
     public FactureTravaux(String Num, float Montant, String Entreprise, String NatureTravaux, float MontantNonDeductible,
+                          float Reduction, String DatePaiement, Devis devis, Bien bien) {
+        this.NumFacture = Num;
+        this.MontantFacture = Montant;
+        this.Entreprise = Entreprise;
+        this.NatureTravaux = NatureTravaux;
+        this.MontantNonDeductible = MontantNonDeductible;
+        this.Reduction = Reduction;
+        this.MontantADeclarer = null;
+        this.DatePaiement = DatePaiement;
+        this.Devis = devis;
+        this.Bien = bien;
+    }
+
+    public FactureTravaux(String Num, float Montant, String NatureTravaux, float MontantNonDeductible,
                           float Reduction, String DatePaiement, Devis devis, Bien bien) {
         this.NumFacture = Num;
         this.MontantFacture = Montant;
