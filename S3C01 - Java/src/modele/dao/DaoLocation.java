@@ -5,10 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBien;
-import modele.dao.requetes.RequeteSelectLocataire;
-import modele.dao.requetes.RequeteSelectLocation;
+import modele.dao.requetes.*;
 
 public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
 
@@ -19,15 +16,44 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
 
     @Override
     public void update(Location obj) throws SQLException {
-        miseAJour(new RequeteSelectLocation(), obj);
+        Location location = new DaoLocation().findById(new RequeteSelectLocationById(), obj.getIDContrat());
+        if (location == null) {
+            try {
+                miseAJour(new RequeteUpdateLocation(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
-    public void create(Location obj) {
+    public void create(Location obj) throws SQLException {
+        Location location = new DaoLocation().findById(new RequeteSelectLocationById(), obj.getIDContrat());
+        if (location == null) {
+            try {
+                miseAJour(new RequeteCreateLocation(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Location obj) throws SQLException {
+        Location location = new DaoLocation().findById(new RequeteSelectLocationById(), obj.getIDContrat());
+        if (location == null) {
+            try {
+                miseAJour(new RequeteDeleteLocationByID(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
@@ -43,13 +69,14 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
             Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
             String dateFinBail = String.valueOf(curseur.getString("DateFinBail"));
             String DateDernierLoyer = String.valueOf(curseur.getString("DernierLoyerPayer"));
-
+            String paiementsAJour = String.valueOf(curseur.getString("PaiementsAJour"));
             float paiementAEffectuer = curseur.getFloat("PaiementsAEffectuer");
-
             Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataire(), curseur.getString("IDLocataire"));
-
-            return new Location(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit,
+            Location location = new Location(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit,
                     Statut, bien, dateFinBail, DateDernierLoyer, paiementAEffectuer, loc);
+            if (paiementsAJour.equals("O")) location.setPaiementAJour(true);
+            if (paiementsAJour.equals("N")) location.setPaiementAJour(false);
+            return location;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

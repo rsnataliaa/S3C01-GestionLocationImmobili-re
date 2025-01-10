@@ -5,8 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectLocataire;
+import modele.dao.requetes.*;
 
 public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire> {
 
@@ -17,15 +16,44 @@ public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire>
 
     @Override
     public void update(Locataire obj) throws SQLException {
-        miseAJour(new RequeteSelectLocataire(), obj);
+        Locataire locataire = new DaoLocataire().findById(new RequeteSelectLocataireById(), obj.getIDLocataire());
+        if (locataire == null) {
+            try {
+                miseAJour(new RequeteUpdateLocataire(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
-    public void create(Locataire obj) {
+    public void create(Locataire obj) throws SQLException {
+        Locataire locataire = new DaoLocataire().findById(new RequeteSelectLocataireById(), obj.getIDLocataire());
+        if (locataire == null) {
+            try {
+                miseAJour(new RequeteCreateLocataire(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Locataire obj) throws SQLException {
+        Locataire locataire = new DaoLocataire().findById(new RequeteSelectLocataireById(), obj.getIDLocataire());
+        if (locataire == null) {
+            try {
+                miseAJour(new RequeteDeleteLocataireByID(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override

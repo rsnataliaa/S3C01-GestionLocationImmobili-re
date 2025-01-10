@@ -10,28 +10,31 @@ import java.sql.SQLException;
 public class RequeteCreateLocation extends Requete<Location> {
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Location (IDContrat, DateFinBail, DernierLoyerPayer, " +
-                "   PaiementsAEffectuer, paiementsAJour, IDLocataire) " +
-                "   VALUES (?, ?, ?, ?, ?, ?, ?)";
+        return "UPDATE SAE_Location SET DateFinBail = ?,DernierLoyerPayer  = ?,PaiementsAEffectuer  = ?," +
+                "paiementsAJour  = ?,IDLocataire = ? WHERE IDContrat = ?";
     }
 
     @Override
     public void parametres(PreparedStatement prSt, Location location) {
         if (location == null) {
-            throw new IllegalArgumentException("La Location ne peux être vide");
+            throw new IllegalArgumentException("Le locataire ne peux être vide");
         }
         try {
-            prSt.setString(1, location.getIDContrat());
-            prSt.setDate(2, Date.valueOf(location.getDateFinBail()));
-            prSt.setDate(3, Date.valueOf(location.getDateDernierLoyer()));
-            prSt.setFloat(4, location.getPaiementAEffectuer());
-            if (location.getPaiementAJour() == true) {
-                prSt.setString(5, "O");
+            prSt.setDate(1, Date.valueOf(location.getDateFinBail()));
+            prSt.setDate(2, Date.valueOf(location.getDateDernierLoyer()));
+            prSt.setFloat(3, location.getPaiementAEffectuer());
+            if (location.getPaiementAJour() != null) {
+                prSt.setNull(4, java.sql.Types.CHAR);
             } else {
-                prSt.setString(5, "N");
+                if (location.getPaiementAJour()) {
+                    prSt.setString(4, "O");
+                } else {
+                    prSt.setString(4, "N");
+                }
             }
+            prSt.setString(5, location.getLocataire().getIDLocataire());
             prSt.setString(6, location.getIDContrat());
-        }  catch (SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
     }

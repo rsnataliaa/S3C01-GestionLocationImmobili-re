@@ -5,10 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBatiment;
-import modele.dao.requetes.RequeteSelectBien;
-import modele.dao.requetes.RequeteSelectGarage;
+import modele.dao.requetes.*;
 
 public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
 
@@ -19,15 +16,44 @@ public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
 
     @Override
     public void update(Garage obj) throws SQLException {
-        miseAJour(new RequeteSelectGarage(), obj);
+        Garage garage = new DaoGarage().findById(new RequeteSelectGarageById(), obj.getIDBien());
+        if (garage != null) {
+            try {
+                miseAJour(new RequeteUpdateGarage(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le garage ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(Garage obj) {
+    public void create(Garage obj) throws SQLException {
+        Garage garage = new DaoGarage().findById(new RequeteSelectGarageById(), obj.getIDBien());
+        if (garage != null) {
+            try {
+                miseAJour(new RequeteUpdateGarage(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le garage ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
     public void delete(Garage obj) throws SQLException {
+        Garage garage = new DaoGarage().findById(new RequeteSelectGarageById(), obj.getIDBien());
+        if (garage != null) {
+            try {
+                miseAJour(new RequeteDeleteGarageByID(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("Le garage ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override

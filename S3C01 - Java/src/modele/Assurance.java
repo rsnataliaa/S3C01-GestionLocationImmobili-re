@@ -3,6 +3,8 @@ package modele;
 import modele.dao.DaoAssurance;
 import modele.dao.requetes.RequeteSelectAssuranceById;
 
+import java.util.Objects;
+
 public class Assurance {
 
     private String numContrat;
@@ -90,5 +92,32 @@ public class Assurance {
 
     public void setAugmentationTotale(Float augmentationTotale) {
         this.augmentationTotale = augmentationTotale;
+    }
+
+    @Override
+    public String toString() {
+        return "Assurance{" +
+                "numContrat='" + numContrat + '\'' +
+                ", Prime=" + Prime +
+                ", quotiteJurisprudence=" + quotiteJurisprudence +
+                ", montantQuotite=" + montantQuotite +
+                ", total=" + total +
+                ", augmentationTotale=" + augmentationTotale +
+                ", dateContrat='" + dateContrat + '\'' +
+                ", ProtectionJuridique=" + ProtectionJuridique +
+                ", Batiment=" + Batiment +
+                ", numAssurancePrec='" + numAssurancePrec + '\'' +
+                '}';
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (!(o instanceof Assurance assurance)) return false;
+        return Objects.equals(this.numContrat, assurance.numContrat) && Objects.equals(this.Prime, assurance.Prime) && Objects.equals(this.quotiteJurisprudence, assurance.quotiteJurisprudence) && Objects.equals(this.montantQuotite, assurance.montantQuotite) && Objects.equals(this.total, assurance.total) && Objects.equals(this.augmentationTotale, assurance.augmentationTotale) && Objects.equals(this.dateContrat, assurance.dateContrat) && Objects.equals(this.ProtectionJuridique, assurance.ProtectionJuridique) && Objects.equals(this.Batiment, assurance.Batiment) && Objects.equals(this.numAssurancePrec, assurance.numAssurancePrec);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.numContrat, this.Prime, this.quotiteJurisprudence, this.montantQuotite, this.total, this.augmentationTotale, this.dateContrat, this.ProtectionJuridique, this.Batiment, this.numAssurancePrec);
     }
 }

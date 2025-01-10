@@ -5,8 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectCompteurEauBatiment;
+import modele.dao.requetes.*;
 
 public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> implements Dao<CompteurEauBatiment> {
 
@@ -17,11 +16,31 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
 
     @Override
     public void update(CompteurEauBatiment obj) throws SQLException {
-        miseAJour(new RequeteSelectCompteurEauBatiment(), obj);
+        CompteurEauBatiment compteurEauBatiment = new DaoCompteurEauBatiment().findById(new RequeteSelectCompteurEauBatimentById(), obj.getNumCompteur());
+        if (compteurEauBatiment != null) {
+            try {
+                miseAJour(new RequeteCreateCompteurEauBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La CompteurEauBatiment ne doit pas être vide et doit exister dans la BD");
+        }
     }
 
     @Override
-    public void create(CompteurEauBatiment obj) {
+    public void create(CompteurEauBatiment obj) throws SQLException {
+        CompteurEauBatiment compteurEauBatiment = new DaoCompteurEauBatiment().findById(new RequeteSelectCompteurEauBatimentById(), obj.getNumCompteur());
+        if (compteurEauBatiment != null) {
+            try {
+                miseAJour(new RequeteUpdateCompteurEauBatiment(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La CompteurEauBatiment ne doit pas être vide et doit exister dans la BD");
+        }
+
     }
 
     @Override
@@ -37,7 +56,8 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
             float fixe = curseur.getFloat("PartieFixe");
             String Date = String.valueOf(curseur.getDate("DateCompteur"));
             String numCompteurPrec = curseur.getString("numCompteurPrec");
-            CompteurEauBatiment CptEauBat = new CompteurEauBatiment(Num, indice, Facture, fixe, Date, numCompteurPrec);
+            ChargeBatiment chargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
+            CompteurEauBatiment CptEauBat = new CompteurEauBatiment(Num, indice, Facture, fixe, Date, numCompteurPrec, chargeBatiment);
             CptEauBat.setPartieVariable(curseur.getFloat("partieVariable"));
             return CptEauBat;
         } catch (SQLException e) {
@@ -45,4 +65,5 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
             return null;
         }
     }
+
 }
