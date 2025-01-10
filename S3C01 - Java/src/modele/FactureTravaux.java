@@ -16,7 +16,7 @@ public class FactureTravaux {
                           float Reduction, String DatePaiement, Devis devis, Bien bien) {
         this.NumFacture = Num;
         this.MontantFacture = Montant;
-        this.Entreprise = Entreprise;
+        this.Entreprise = devis.getEntreprise();
         this.NatureTravaux = NatureTravaux;
         this.MontantNonDeductible = MontantNonDeductible;
         this.Reduction = Reduction;
@@ -30,7 +30,7 @@ public class FactureTravaux {
         return this.NumFacture;
     }
 
-    public void setNumFacture(final String numFacture) {
+    public void setNumFacture(String numFacture) {
         this.NumFacture = numFacture;
     }
 
@@ -38,7 +38,7 @@ public class FactureTravaux {
         return this.MontantFacture;
     }
 
-    public void setMontantFacture(final float montantFacture) {
+    public void setMontantFacture(float montantFacture) {
         this.MontantFacture = montantFacture;
     }
 
@@ -46,7 +46,7 @@ public class FactureTravaux {
         return this.Entreprise;
     }
 
-    public void setEntreprise(final String entreprise) {
+    public void setEntreprise(String entreprise) {
         this.Entreprise = entreprise;
     }
 
@@ -54,7 +54,7 @@ public class FactureTravaux {
         return this.NatureTravaux;
     }
 
-    public void setNatureTravaux(final String natureTravaux) {
+    public void setNatureTravaux(String natureTravaux) {
         this.NatureTravaux = natureTravaux;
     }
 
@@ -62,7 +62,7 @@ public class FactureTravaux {
         return this.MontantNonDeductible;
     }
 
-    public void setMontantNonDeductible(final float montantNonDeductible) {
+    public void setMontantNonDeductible(float montantNonDeductible) {
         this.MontantNonDeductible = montantNonDeductible;
     }
 
@@ -70,7 +70,7 @@ public class FactureTravaux {
         return this.Reduction;
     }
 
-    public void setReduction(final float reduction) {
+    public void setReduction(float reduction) {
         this.Reduction = reduction;
     }
 
@@ -78,7 +78,7 @@ public class FactureTravaux {
         return this.MontantADeclarer;
     }
 
-    public void setMontantADeclarer(final Float montantADeclarer) {
+    public void setMontantADeclarer(Float montantADeclarer) {
         this.MontantADeclarer = montantADeclarer;
     }
 
@@ -86,7 +86,7 @@ public class FactureTravaux {
         return this.DatePaiement;
     }
 
-    public void setDatePaiement(final String datePaiement) {
+    public void setDatePaiement(String datePaiement) {
         this.DatePaiement = datePaiement;
     }
 
@@ -94,7 +94,7 @@ public class FactureTravaux {
         return this.Devis;
     }
 
-    public void setDevis(final Devis devis) {
+    public void setDevis(Devis devis) {
         this.Devis = devis;
     }
 
@@ -102,7 +102,7 @@ public class FactureTravaux {
         return this.Bien;
     }
 
-    public void setBien(final Bien bien) {
+    public void setBien(Bien bien) {
         this.Bien = bien;
     }
 }
