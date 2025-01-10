@@ -18,9 +18,9 @@ public class RequeteSelectGarageById extends Requete<Garage> {
             throw new IllegalArgumentException("Un identifiant est nécessaire pour exécuter la requête.");
         }
         try {
-			prSt.setString(1, id[0]);
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+            prSt.setString(1, id[0]);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

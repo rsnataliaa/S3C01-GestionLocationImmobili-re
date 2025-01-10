@@ -4,14 +4,14 @@ public class Provision {
 
     private String IDProvision;
     private float ValeurProvision;
-    private String DateProvision;
+    private String DebutProvision;
     private String FinProvision;
     private Bail Bail;
 
-    public Provision(String IDProvision, float ValeurProvision, String DateProvision, String FinProvision, Bail bail) {
+    public Provision(String IDProvision, float ValeurProvision, String debutProvision, String FinProvision, Bail bail) {
         this.IDProvision = IDProvision;
         this.ValeurProvision = ValeurProvision;
-        this.DateProvision = DateProvision;
+        this.DebutProvision = DebutProvision;
         this.FinProvision = FinProvision;
         this.Bail = bail;
     }
@@ -32,12 +32,12 @@ public class Provision {
         this.ValeurProvision = valeurProvision;
     }
 
-    public String getDateProvision() {
-        return this.DateProvision;
+    public String getDebutProvision() {
+        return this.DebutProvision;
     }
 
-    public void setDateProvision(final String dateProvision) {
-        this.DateProvision = dateProvision;
+    public void setDebutProvision(final String debutProvision) {
+        this.DebutProvision = debutProvision;
     }
 
     public String getFinProvision() {

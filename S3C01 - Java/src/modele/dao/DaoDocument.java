@@ -5,9 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import modele.*;
-import modele.dao.requetes.Requete;
-import modele.dao.requetes.RequeteSelectBail;
-import modele.dao.requetes.RequeteSelectDocument;
+import modele.dao.requetes.*;
 
 public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
 
@@ -18,15 +16,44 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
 
     @Override
     public void update(Document obj) throws SQLException {
-        miseAJour(new RequeteSelectDocument(), obj);
+        Document doc = new DaoDocument().findById(new RequeteSelectDocumentById(), obj.getIDDocument());
+        if (doc == null) {
+            try {
+                miseAJour(new RequeteUpdateDocument(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La document existe déjà dans la BD");
+        }
     }
 
     @Override
-    public void create(Document obj) {
+    public void create(Document obj) throws SQLException {
+        Document doc = new DaoDocument().findById(new RequeteSelectDocumentById(), obj.getIDDocument());
+        if (doc == null) {
+            try {
+                miseAJour(new RequeteCreateDocument(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La document existe déjà dans la BD");
+        }
     }
 
     @Override
     public void delete(Document obj) throws SQLException {
+        Document pj = new DaoDocument().findById(new RequeteSelectDocumentById(), obj.getIDDocument());
+        if (pj == null) {
+            try {
+                miseAJour(new RequeteDeleteDocumentByID(), obj);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+        }
     }
 
     @Override
@@ -37,7 +64,8 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
             String NomDocument = curseur.getString("NomDocument");
             String TypeDocument = curseur.getString("TypeDocument");
             String LienDocument = curseur.getString("LienDocument");
-            return new Document(IDDocument, NomDocument, TypeDocument, LienDocument, bail);
+            String dateAjout = curseur.getString("dateAjout");
+            return new Document(IDDocument, NomDocument, TypeDocument, LienDocument, dateAjout, bail);
 
         } catch (SQLException e) {
             e.printStackTrace();

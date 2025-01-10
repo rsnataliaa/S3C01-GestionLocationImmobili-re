@@ -3,23 +3,23 @@ package modele;
 import modele.dao.DaoAssurance;
 import modele.dao.requetes.RequeteSelectAssuranceById;
 
+import java.util.Objects;
+
 public class Assurance {
 
-    private final String numContrat;
-    private final float Prime;
-    private final float quotiteJurisprudence;
+    private String numContrat;
+    private Float Prime;
+    private Float quotiteJurisprudence;
     private Float montantQuotite;
     private Float total;
     private Float augmentationTotale;
-    private final String dateContrat;
-    private final ProtectionJuridique ProtectionJuridique;
-    private final Batiment Batiment;
-    private final String numAssurancePrec;
-
+    private String dateContrat;
+    private ProtectionJuridique ProtectionJuridique;
+    private Batiment Batiment;
+    private String numAssurancePrec;
     private static final DaoAssurance daoAssurance = new DaoAssurance();
 
-
-    public Assurance(String nContrat, float prime, ProtectionJuridique PJ, float quotiteJurisprudence,
+    public Assurance(String nContrat, Float prime, ProtectionJuridique PJ, Float quotiteJurisprudence,
                      String Date, Batiment BatimentAssocie, String nContratPrec) {
         this.numContrat = nContrat;
         this.Prime = prime;
@@ -34,57 +34,55 @@ public class Assurance {
     }
 
     public String getNumContrat() {
-        return this.numContrat;
+        return numContrat;
     }
 
-    public float getPrime() {
-        return this.Prime;
+    public Float getPrime() {
+        return Prime;
     }
 
-    public float getQuotiteJurisprudence() {
-        return this.quotiteJurisprudence;
+    public Float getQuotiteJurisprudence() {
+        return quotiteJurisprudence;
     }
 
     public Float getMontantQuotite() {
-        return this.montantQuotite;
+        return montantQuotite;
     }
 
     public Float getTotal() {
-        return this.total;
+        return total;
     }
 
     public Float getAugmentationTotal() {
-        return this.augmentationTotale;
+        return augmentationTotale;
     }
 
     public String getDateContrat() {
-        return this.dateContrat;
+        return dateContrat;
     }
 
     public ProtectionJuridique getProtectionJuridique() {
-        return this.ProtectionJuridique;
+        return ProtectionJuridique;
     }
 
     public Batiment getBatiment() {
-        return this.Batiment;
+        return Batiment;
     }
 
     public String getNumAssurancePrec() {
-        return this.numAssurancePrec;
+        return numAssurancePrec;
     }
-
     public Assurance getAssurancePrec() {
         Assurance assurancePrec = null;
         try {
-            assurancePrec = daoAssurance.findById(new RequeteSelectAssuranceById(), this.getNumAssurancePrec());
-            return assurancePrec;
-        } catch (Exception e) {
+            assurancePrec = daoAssurance.findById(new RequeteSelectAssuranceById(), this.numAssurancePrec);
+        }catch (Exception e) {
             e.printStackTrace();
         }
         return assurancePrec;
     }
 
-    public void setMontantQuotite(float montantQuotite) {
+    public void setMontantQuotite(Float montantQuotite) {
         this.montantQuotite = montantQuotite;
     }
 
@@ -110,5 +108,16 @@ public class Assurance {
                 ", Batiment=" + Batiment +
                 ", numAssurancePrec='" + numAssurancePrec + '\'' +
                 '}';
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (!(o instanceof Assurance assurance)) return false;
+        return Objects.equals(this.numContrat, assurance.numContrat) && Objects.equals(this.Prime, assurance.Prime) && Objects.equals(this.quotiteJurisprudence, assurance.quotiteJurisprudence) && Objects.equals(this.montantQuotite, assurance.montantQuotite) && Objects.equals(this.total, assurance.total) && Objects.equals(this.augmentationTotale, assurance.augmentationTotale) && Objects.equals(this.dateContrat, assurance.dateContrat) && Objects.equals(this.ProtectionJuridique, assurance.ProtectionJuridique) && Objects.equals(this.Batiment, assurance.Batiment) && Objects.equals(this.numAssurancePrec, assurance.numAssurancePrec);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.numContrat, this.Prime, this.quotiteJurisprudence, this.montantQuotite, this.total, this.augmentationTotale, this.dateContrat, this.ProtectionJuridique, this.Batiment, this.numAssurancePrec);
     }
 }
