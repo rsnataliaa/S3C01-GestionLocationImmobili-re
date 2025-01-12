@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class RequeteCreateGarage extends Requete<modele.Garage> {
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Garage (Acces, IDBien ) VALUES (?,?)";
+        return "INSERT INTO SAE_Garage (IDBien, Acces) VALUES (?,?)";
     }
 
     @Override
@@ -17,8 +17,8 @@ public class RequeteCreateGarage extends Requete<modele.Garage> {
             throw new IllegalArgumentException("Le garage ne peux être vide");
         }
         try {
-            prSt.setString(1, garage.getAcces());
-            prSt.setString(2, garage.getIDBien());
+            prSt.setString(1, garage.getIDBien());
+            prSt.setString(2, garage.getAcces());
         } catch (SQLException e) {
             e.printStackTrace();
         }

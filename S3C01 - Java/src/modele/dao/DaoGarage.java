@@ -33,12 +33,12 @@ public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
         Garage garage = new DaoGarage().findById(new RequeteSelectGarageById(), obj.getIDBien());
         if (garage == null) {
             try {
-                miseAJour(new RequeteUpdateGarage(), obj);
+                miseAJour(new RequeteCreateGarage(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("Le garage ne doit pas être vide et doit exister dans la BD");
+            throw new IllegalArgumentException("Le garage existe déjà dans la BD");
         }
     }
 
@@ -59,16 +59,10 @@ public class DaoGarage extends DaoModele<Garage> implements Dao<Garage> {
     @Override
     protected Garage creerInstance(ResultSet curseur) throws SQLException {
         try {
-            String ID = curseur.getString("IDBien");
-            String NumFiscal = curseur.getString("NumeroFiscal");
-            float Surface = curseur.getFloat("Surface");
-            String Statut = curseur.getString("StatutDuBien");
-            String compAddr = curseur.getString("ComplementAdresse");
-            Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
-            String IDBienAssocie = curseur.getString("IDBienAssocier");
+            Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
             String acces = curseur.getString("Acces");
 
-            return new Garage(ID, NumFiscal, Surface, Statut, compAddr, Bat, IDBienAssocie, acces);
+            return new Garage(bien, acces);
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
