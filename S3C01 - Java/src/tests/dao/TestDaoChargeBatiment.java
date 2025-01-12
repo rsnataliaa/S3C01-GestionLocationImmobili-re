@@ -9,10 +9,12 @@ import org.junit.jupiter.api.*;
 
 import java.sql.SQLException;
 import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class TestChargeBatiment {
+public class TestDaoChargeBatiment {
+
     private static DaoChargeBatiment daoChargeBatiment;
     private static DaoBatiment daoBatiment;
 
@@ -88,8 +90,6 @@ public class TestChargeBatiment {
         assertNotNull(retrieved1);
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
-        System.out.println(retrieved1);
-        System.out.println(charge1);
 
         assertEquals(charge1,retrieved1);
         assertEquals(charge2,retrieved2);

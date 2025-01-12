@@ -24,7 +24,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La Provision existe déjà dans la BD");
+            throw new IllegalArgumentException("La Provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -52,7 +52,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La Provision existe déjà dans la BD");
+            throw new IllegalArgumentException("La Provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 

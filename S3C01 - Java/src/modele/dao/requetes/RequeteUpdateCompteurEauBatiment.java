@@ -7,9 +7,10 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class RequeteUpdateCompteurEauBatiment extends Requete<CompteurEauBatiment> {
+
     @Override
     public String requete() {
-        return "UPDATE SAE_CompteurEauBatiment SET IndiceCompteur = ? , FacteurEau = ? , " +
+        return "UPDATE SAE_CompteurEauBatiment SET IndiceCompteur = ? , FactureEau = ? , " +
                 "   PartieFixe = ? , partieVariable = ? , DateChargeEau = ? , numCompteurPrec = ? , IDChargeBatiment = ? " +
                 "WHERE NumCompteur = ?";
     }
@@ -23,13 +24,13 @@ public class RequeteUpdateCompteurEauBatiment extends Requete<CompteurEauBatimen
             ps.setInt(1, compteur.getIndiceCompteur());
             ps.setString(2, compteur.getFactureEau());
             ps.setFloat(3, compteur.getPartieFixe());
-            if (compteur.getPartieVariable() != null) {
+            if (compteur.getPartieVariable() == null) {
                 ps.setNull(4, java.sql.Types.FLOAT);
             } else {
                 ps.setFloat(4, compteur.getPartieVariable());
             }
             ps.setDate(5, Date.valueOf(compteur.getDateChargeEau()));
-            if (compteur.getCompteurEauPrec() != null) {
+            if (compteur.getIDCompteurEauPrec() == null) {
                 ps.setNull(6, java.sql.Types.FLOAT);
             } else {
                 ps.setString(6, compteur.getIDCompteurEauPrec());
