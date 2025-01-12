@@ -1,5 +1,7 @@
 package modele;
 
+import java.util.Objects;
+
 public class Locataire {
 
     private String IDLocataire;
@@ -115,5 +117,16 @@ public class Locataire {
 
     public void setCivilite(final String civilite) {
         this.Civilite = civilite;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Locataire locataire)) return false;
+        return Objects.equals(IDLocataire, locataire.IDLocataire) && Objects.equals(Nom, locataire.Nom) && Objects.equals(Prenom, locataire.Prenom) && Objects.equals(Adresse, locataire.Adresse) && Objects.equals(CodePostal, locataire.CodePostal) && Objects.equals(Ville, locataire.Ville) && Objects.equals(DateNaissance, locataire.DateNaissance) && Objects.equals(NumTelephone, locataire.NumTelephone) && Objects.equals(Email, locataire.Email) && Objects.equals(LieuNaissance, locataire.LieuNaissance) && Objects.equals(Civilite, locataire.Civilite);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(IDLocataire, Nom, Prenom, Adresse, CodePostal, Ville, DateNaissance, NumTelephone, Email, LieuNaissance, Civilite);
     }
 }

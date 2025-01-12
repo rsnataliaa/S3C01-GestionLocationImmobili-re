@@ -63,9 +63,9 @@ public class TestDaoCompteurEauBatiment {
     @Order(1)
     public void createMultipleCompteurEauBatiment() {
 
-        CompteurEauBatiment compteurEauBatiment1 = new CompteurEauBatiment("CEB1", 1, "???", 88.08f, "2022-04-12", null, chargeBatiment1);
-        CompteurEauBatiment compteurEauBatiment2 = new CompteurEauBatiment("CEB2", 2, "???", 97.42f, "2022-09-15", "CEB1", chargeBatiment1);
-        CompteurEauBatiment compteurEauBatiment3 = new CompteurEauBatiment("CEB3", 4824, "???", 142.01f, "2024-05-01", null, chargeBatiment2);
+        CompteurEauBatiment compteurEauBatiment1 = new CompteurEauBatiment("CEB1", 1, 150.0f, 88.08f, "2022-04-12", null, chargeBatiment1);
+        CompteurEauBatiment compteurEauBatiment2 = new CompteurEauBatiment("CEB2", 2, 217.45f, 97.42f, "2022-09-15", "CEB1", chargeBatiment1);
+        CompteurEauBatiment compteurEauBatiment3 = new CompteurEauBatiment("CEB3", 4824, 497.09f, 142.01f, "2024-05-01", null, chargeBatiment2);
 
         // Insertion des compteursEauBatiment dans la BD
         assertDoesNotThrow(() -> daoCompteurEauBatiment.create(compteurEauBatiment1));
@@ -114,7 +114,7 @@ public class TestDaoCompteurEauBatiment {
     @Test
     @Order(3)
     public void testUpdateCompteurEauBatiment() {
-        CompteurEauBatiment updatedCompteurEauBatiment = new CompteurEauBatiment("CEB1", 1, "FactureEau", 98.58f, "2022-04-12", null, chargeBatiment1);
+        CompteurEauBatiment updatedCompteurEauBatiment = new CompteurEauBatiment("CEB1", 1, 142.81f, 98.58f, "2022-04-12", null, chargeBatiment1);
 
         // Mise à jour dans la BD du CompteurEauBatiment "CEB1"
         assertDoesNotThrow(() -> daoCompteurEauBatiment.update(updatedCompteurEauBatiment));
@@ -132,7 +132,7 @@ public class TestDaoCompteurEauBatiment {
     @Order(4)
     public void testDeleteCompteurEauBatiment() {
         // Création du CompteurEauBatiment à supprimer
-        CompteurEauBatiment compteurEauBatimentToDelete = new CompteurEauBatiment("CEB4", 3, "???", 97.42f, "2023-05-09", "CEB2", chargeBatiment1);
+        CompteurEauBatiment compteurEauBatimentToDelete = new CompteurEauBatiment("CEB4", 3, 100.0f, 97.42f, "2023-05-09", "CEB2", chargeBatiment1);
 
         // Ajout dans la BD
         try {

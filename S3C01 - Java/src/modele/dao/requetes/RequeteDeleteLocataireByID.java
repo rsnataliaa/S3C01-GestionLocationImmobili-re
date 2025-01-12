@@ -12,12 +12,12 @@ public class RequeteDeleteLocataireByID extends Requete<Locataire>{
     }
 
     @Override
-    public void parametres(PreparedStatement prSt, String... id) {
-        if (id.length < 1) {
-            throw new IllegalArgumentException("Un identifiant est nécessaire pour exécuter la requête.");
+    public void parametres(PreparedStatement prSt, Locataire loc) {
+        if (loc == null) {
+            throw new IllegalArgumentException("Le locataire ne peux être vide");
         }
         try {
-            prSt.setString(1, id[0]);
+            prSt.setString(1, loc.getIDLocataire());
         } catch (SQLException e) {
             e.printStackTrace();
         }

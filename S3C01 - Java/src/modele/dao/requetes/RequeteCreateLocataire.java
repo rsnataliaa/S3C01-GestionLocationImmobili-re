@@ -9,9 +9,8 @@ import java.sql.SQLException;
 public class RequeteCreateLocataire extends Requete<modele.Locataire> {
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Locataire SET (Nom,Prenom ,Adresse ," +
-                "CP ,Ville ,Telephone ,DateDeNaissance ," +
-                "Lieu_de_naissance ,Mail ,Civilite, IDLocataire) VALUES (?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT INTO SAE_Locataire (IDLocataire, Nom, Prenom, Adresse, CP, Ville, Telephone, DateDeNaissance, " +
+                "   Lieu_de_naissance, Mail, Civilite) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -20,18 +19,17 @@ public class RequeteCreateLocataire extends Requete<modele.Locataire> {
             throw new IllegalArgumentException("Le locataire ne peux être vide");
         }
         try {
-            prSt.setString(1, locataire.getNom());
-            prSt.setString(2, locataire.getPrenom());
-            prSt.setString(3, locataire.getAdresse());
-            prSt.setString(4, locataire.getCodePostal());
-            prSt.setString(5, locataire.getVille());
-            prSt.setString(6, locataire.getNumTelephone());
-            prSt.setDate(7, Date.valueOf(locataire.getDateNaissance()));
-            prSt.setString(8, locataire.getLieuNaissance());
-            prSt.setString(9, locataire.getEmail());
-            prSt.setString(10, locataire.getCivilite());
-            prSt.setString(11, locataire.getIDLocataire());
-
+            prSt.setString(1, locataire.getIDLocataire());
+            prSt.setString(2, locataire.getNom());
+            prSt.setString(3, locataire.getPrenom());
+            prSt.setString(4, locataire.getAdresse());
+            prSt.setString(5, locataire.getCodePostal());
+            prSt.setString(6, locataire.getVille());
+            prSt.setString(7, locataire.getNumTelephone());
+            prSt.setDate(8, Date.valueOf(locataire.getDateNaissance()));
+            prSt.setString(9, locataire.getLieuNaissance());
+            prSt.setString(10, locataire.getEmail());
+            prSt.setString(11, locataire.getCivilite());
         } catch (SQLException e) {
             e.printStackTrace();
         }

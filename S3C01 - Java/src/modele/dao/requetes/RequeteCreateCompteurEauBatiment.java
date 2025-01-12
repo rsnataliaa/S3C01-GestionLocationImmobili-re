@@ -10,7 +10,7 @@ public class RequeteCreateCompteurEauBatiment extends Requete<CompteurEauBatimen
 
     @Override
     public String requete() {
-        return "INSERT INTO SAE_CompteurEauBatiment (NumCompteur, IndiceCompteur, FactureEau, " +
+        return "INSERT INTO SAE_CompteurEauBatiment (NumCompteur, IndiceCompteur, MontantFacture, " +
                 "   PartieFixe, partieVariable, DateChargeEau, numCompteurPrec, IDChargeBatiment)" +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     }
@@ -23,7 +23,7 @@ public class RequeteCreateCompteurEauBatiment extends Requete<CompteurEauBatimen
         try {
             ps.setString(1, compteur.getNumCompteur());
             ps.setInt(2, compteur.getIndiceCompteur());
-            ps.setString(3, compteur.getFactureEau());
+            ps.setFloat(3, compteur.getFactureEau());
             ps.setFloat(4, compteur.getPartieFixe());
             if (compteur.getPartieVariable() == null) {
                 ps.setNull(5, java.sql.Types.FLOAT);

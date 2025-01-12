@@ -9,9 +9,10 @@ import java.sql.SQLException;
 public class RequeteUpdateLocataire extends Requete<Locataire> {
     @Override
     public String requete() {
-        return "UPDATE SAE_Locataire SET Nom = ?, Prenom = ?,Adresse = ?," +
-                "CP = ?,Ville = ?,Telephone = ?,DateDeNaissance = ?," +
-                "Lieu_de_naissance = ?,Mail = ?,Civilite = ?, WHERE IDLocataire = ?";
+        return "UPDATE SAE_Locataire SET Nom = ?, Prenom = ?, Adresse = ?, " +
+                "CP = ?, Ville = ?, Telephone = ?, DateDeNaissance = ?, " +
+                "Lieu_de_naissance = ?, Mail = ?, Civilite = ? " +
+                "WHERE IDLocataire = ?";
     }
 
     @Override
@@ -31,7 +32,6 @@ public class RequeteUpdateLocataire extends Requete<Locataire> {
             prSt.setString(9, locataire.getEmail());
             prSt.setString(10, locataire.getCivilite());
             prSt.setString(11, locataire.getIDLocataire());
-
         } catch (SQLException e) {
             e.printStackTrace();
         }

@@ -170,7 +170,6 @@ public class TestDaoGarage {
             Garage garage1 = daoGarage.findById(new RequeteSelectGarageById(), "BI1");
             Garage garage2 = daoGarage.findById(new RequeteSelectGarageById(), "BI2");
             Garage garage3 = daoGarage.findById(new RequeteSelectGarageById(), "BI3");
-            Garage garage4 = daoGarage.findById(new RequeteSelectGarageById(), "BI6");
 
             if (garage1 != null) {
                 daoGarage.delete(garage1);

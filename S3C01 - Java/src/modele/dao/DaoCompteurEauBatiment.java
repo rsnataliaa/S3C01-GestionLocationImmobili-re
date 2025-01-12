@@ -62,7 +62,7 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
         try {
             String Num = curseur.getString("NumCompteur");
             int indice = curseur.getInt("IndiceCompteur");
-            String Facture = curseur.getString("FactureEau");
+            float Facture = curseur.getFloat("MontantFacture");
             float fixe = curseur.getFloat("PartieFixe");
             String Date = String.valueOf(curseur.getDate("DateChargeEau"));
             String numCompteurPrec = curseur.getString("numCompteurPrec");
