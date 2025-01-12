@@ -17,14 +17,14 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
     @Override
     public void update(Logement obj) throws SQLException {
         Logement logement = new DaoLogement().findById(new RequeteSelectLogementById(), obj.getIDBien());
-        if (logement == null) {
+        if (logement != null) {
             try {
                 miseAJour(new RequeteUpdateLogement(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le Logement existe déjà dans la BD");
         }
     }
 
@@ -38,21 +38,21 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le Logement existe déjà dans la BD");
         }
     }
 
     @Override
     public void delete(Logement obj) throws SQLException {
         Logement logement = new DaoLogement().findById(new RequeteSelectLogementById(), obj.getIDBien());
-        if (logement == null) {
+        if (logement != null) {
             try {
                 miseAJour(new RequeteDeleteLogementByID(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le Logement existe déjà dans la BD");
         }
     }
 
@@ -64,7 +64,7 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
             String compAddr = curseur.getString("ComplementAdresse");
             float Surface = curseur.getFloat("Surface");
             String Statut = curseur.getString("StatutDuBien");
-            Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
+            Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
             String IDBienAssocie = curseur.getString("IDBienAssocier");
             int nbPiece = curseur.getInt("NbDePiece");
             return new Logement(ID, NumFiscal, Surface, Statut, compAddr, Bat, IDBienAssocie, nbPiece);

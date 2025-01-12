@@ -9,17 +9,17 @@ public class CompteurEauBatiment {
 
     private String NumCompteur;
     private int IndiceCompteur;
-    private String FactureEau;
+    private float MontantFactureEau;
     private float PartieFixe;
     private Float PartieVariable;
     private String DateChargeEau;
     private String IDCompteurEauPrec;
     private ChargeBatiment chargeBatiment;
 
-    public CompteurEauBatiment(String Num, int indice, String Facture, float fixe, String Date, String IDcompteurEauPrec, ChargeBatiment chargeBatiment) {
+    public CompteurEauBatiment(String Num, int indice, float Facture, float fixe, String Date, String IDcompteurEauPrec, ChargeBatiment chargeBatiment) {
         this.NumCompteur = Num;
         this.IndiceCompteur = indice;
-        this.FactureEau = Facture;
+        this.MontantFactureEau = Facture;
         this.PartieFixe = fixe;
         this.PartieVariable = null;
         this.DateChargeEau = Date;
@@ -60,12 +60,12 @@ public class CompteurEauBatiment {
         IndiceCompteur = indiceCompteur;
     }
 
-    public String getFactureEau() {
-        return FactureEau;
+    public float getFactureEau() {
+        return this.MontantFactureEau;
     }
 
-    public void setFactureEau(String factureEau) {
-        FactureEau = factureEau;
+    public void setFactureEau(float factureEau) {
+        this.MontantFactureEau = factureEau;
     }
 
     public float getPartieFixe() {

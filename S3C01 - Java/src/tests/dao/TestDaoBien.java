@@ -14,7 +14,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import modele.dao.requetes.RequeteSelectBienById;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-
 public class TestDaoBien {
 
     private static DaoBien daoBien;

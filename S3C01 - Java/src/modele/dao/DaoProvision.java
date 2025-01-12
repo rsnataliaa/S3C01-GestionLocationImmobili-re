@@ -17,14 +17,14 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
     @Override
     public void update(Provision obj) throws SQLException {
         Provision provision = new DaoProvision().findById(new RequeteSelectProvisionById(), obj.getIDProvision());
-        if (provision == null) {
+        if (provision != null) {
             try {
                 miseAJour(new RequeteUpdateProvision(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La Provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -38,21 +38,21 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La Provision existe déjà dans la BD");
         }
     }
 
     @Override
     public void delete(Provision obj) throws SQLException {
         Provision provision = new DaoProvision().findById(new RequeteSelectProvisionById(), obj.getIDProvision());
-        if (provision == null) {
+        if (provision != null) {
             try {
                 miseAJour(new RequeteDeleteProvisionByID(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La Provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -63,7 +63,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
             float ValeurProvision = curseur.getFloat("ValeurProvision");
             String DebutProvision = String.valueOf((curseur.getString("DebutProvision")));
             String FinProvision = String.valueOf((curseur.getString("FinProvision")));
-            Bail bail = new DaoBail().findById(new RequeteSelectBail(), curseur.getString("IDContrat"));
+            Bail bail = new DaoBail().findById(new RequeteSelectBailById(), curseur.getString("IDContrat"));
             return new Provision(IDProvision, ValeurProvision, DebutProvision, FinProvision, bail);
         } catch (SQLException e) {
             e.printStackTrace();

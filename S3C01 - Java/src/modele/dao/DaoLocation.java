@@ -17,14 +17,14 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
     @Override
     public void update(Location obj) throws SQLException {
         Location location = new DaoLocation().findById(new RequeteSelectLocationById(), obj.getIDContrat());
-        if (location == null) {
+        if (location != null) {
             try {
                 miseAJour(new RequeteUpdateLocation(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La Location existe déjà dans la BD");
         }
     }
 
@@ -38,21 +38,21 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La Location existe déjà dans la BD");
         }
     }
 
     @Override
     public void delete(Location obj) throws SQLException {
         Location location = new DaoLocation().findById(new RequeteSelectLocationById(), obj.getIDContrat());
-        if (location == null) {
+        if (location != null) {
             try {
                 miseAJour(new RequeteDeleteLocationByID(), obj);
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La Location existe déjà dans la BD");
         }
     }
 
@@ -67,13 +67,13 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
             float ValeurProvInit = curseur.getFloat("ValeurProvisionInitiale");
             String Statut = curseur.getString("StatutDuBail");
 
-            Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
+            Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
 
             String dateFinBail = String.valueOf(curseur.getString("DateFinBail"));
             String DateDernierLoyer = String.valueOf(curseur.getString("DernierLoyerPayer"));
             String paiementsAJour = String.valueOf(curseur.getString("PaiementsAJour"));
             float paiementAEffectuer = curseur.getFloat("PaiementsAEffectuer");
-            Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataire(), curseur.getString("IDLocataire"));
+            Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataireById(), curseur.getString("IDLocataire"));
             Location location = new Location(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit,
                     Statut, bien, dateFinBail, DateDernierLoyer, paiementAEffectuer, loc);
             if (paiementsAJour.equals("O")) location.setPaiementAJour(true);

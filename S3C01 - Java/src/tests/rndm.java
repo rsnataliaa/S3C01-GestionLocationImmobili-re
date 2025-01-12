@@ -37,7 +37,7 @@ public class rndm {
         return sb.toString();
     }
 
-    // Méthode pour convertir une String en Map
+    // Méthode pour convertir un string en Map
     public static Map<String, List<String>> stringToMap(String str) {
         Map<String, List<String>> map = new HashMap<>();
         String[] entries = str.split(";"); // Séparer chaque entrée
