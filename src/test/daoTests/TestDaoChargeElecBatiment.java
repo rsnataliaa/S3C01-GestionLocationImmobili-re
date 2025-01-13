@@ -43,24 +43,28 @@ public class TestDaoChargeElecBatiment {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
                 daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        chargeBatiment1 = new ChargeBatiment("CH001", "2025", "Mensuelle", 5000, 190.75f,
-                12.5f, "Trimestrielle", "EnAttente", batiment1);
-        chargeBatiment2 = new ChargeBatiment("CH002", "2024", "Annuelle", 2470, 57.45f,
-                7.0f, "Semestrielle", "Terminee", batiment2);
+        chargeBatiment1 = new ChargeBatiment("CH001", "2025", 12, 5000, 190.75f,
+                12.5f, 4, "EnAttente", batiment1);
+        chargeBatiment2 = new ChargeBatiment("CH002", "2024", 1, 2470, 57.45f,
+                7.0f, 2, "Terminee", batiment2);
 
         try {
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001") == null) {
                 daoChargeBatiment.create(chargeBatiment1);
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment2.getIDChargeBatiment()) == null)
+            }
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH002") == null) {
                 daoChargeBatiment.create(chargeBatiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -141,7 +145,9 @@ public class TestDaoChargeElecBatiment {
 
         // Insertion dans la BD
         try {
-            daoChargeElecBatiment.create(chargeElecBatimentToDelete);
+            if (daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB4") == null) {
+                daoChargeElecBatiment.create(chargeElecBatimentToDelete);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -164,6 +170,7 @@ public class TestDaoChargeElecBatiment {
             ChargeElecBatiment chargeElecBatiment1 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB1");
             ChargeElecBatiment chargeElecBatiment2 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB2");
             ChargeElecBatiment chargeElecBatiment3 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB3");
+            ChargeElecBatiment chargeElecBatiment4 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB4");
 
             if (chargeElecBatiment1 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment1);
@@ -173,6 +180,9 @@ public class TestDaoChargeElecBatiment {
             }
             if (chargeElecBatiment3 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment3);
+            }
+            if (chargeElecBatiment4 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment4);
             }
         } catch (SQLException e) {
             e.printStackTrace();

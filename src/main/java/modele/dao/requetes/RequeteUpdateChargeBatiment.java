@@ -25,11 +25,11 @@ public class RequeteUpdateChargeBatiment extends Requete<ChargeBatiment> {
         }
         try {
             prSt.setString(1, chargeBatiment.getAnneeCharge());
-            prSt.setString(2, chargeBatiment.getFrequenceChargeElec());
+            prSt.setInt(2, chargeBatiment.getFrequenceChargeElec());
             prSt.setInt(3, chargeBatiment.getTotalCotisationTaxeFonciere());
             prSt.setFloat(4, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(5, chargeBatiment.getPourcentage());
-            prSt.setString(6, chargeBatiment.getFrequenceChargeEau());
+            prSt.setInt(6, chargeBatiment.getFrequenceChargeEau());
             prSt.setString(7, chargeBatiment.getStatutRegularisationBatiment());
             prSt.setString(8, chargeBatiment.getBatiment().getIDBatiment());
             prSt.setString(9, chargeBatiment.getIDChargeBatiment());

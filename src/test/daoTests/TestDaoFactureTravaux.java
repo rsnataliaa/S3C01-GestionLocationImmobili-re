@@ -6,6 +6,9 @@ import modele.Devis;
 import modele.Bien;
 import modele.Batiment;
 import modele.dao.*;
+import modele.dao.requetes.RequeteSelectBatimentById;
+import modele.dao.requetes.RequeteSelectBienById;
+import modele.dao.requetes.RequeteSelectDevisById;
 import org.junit.jupiter.api.*;
 import modele.dao.requetes.RequeteSelectFactureTravauxById;
 
@@ -44,8 +47,12 @@ public class TestDaoFactureTravaux {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            daoBatiment.create(batiment1);
-            daoBatiment.create(batiment2);
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
+                daoBatiment.create(batiment1);
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
+                daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -54,20 +61,30 @@ public class TestDaoFactureTravaux {
         bien2 = new Bien("BI2", "5678", 75.0f, "Loué", "Rez-de-chaussée", batiment2, null);
 
         try {
-            daoBien.create(bien1);
-            daoBien.create(bien2);
+            if (daoBien.findById(new RequeteSelectBienById(), "BI1") == null) {
+                daoBien.create(bien1);
+            }
+            if (daoBien.findById(new RequeteSelectBienById(), "BI2") == null) {
+                daoBien.create(bien2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         devis1 = new Devis("D1", "IUT", 1249.99f, "2023-01-15", "Installation d'un ascenseur dans le batiment B1 (10 rue des Lilas)");
         devis2 = new Devis("D2", "Orange Business", 449.49f, "2025-01-01", "Installation de la fibre optique dans le batiment B2 (20 avenue des Fleurs)");
-        devis3 = new Devis("D3", "Tessts", 1.0f, "2024-12-01", "C'est pour les tests");
+        devis3 = new Devis("D3", "Tests", 1.0f, "2024-12-01", "C'est pour les tests");
 
         try {
-            daoDevis.create(devis1);
-            daoDevis.create(devis2);
-            daoDevis.create(devis3);
+            if (daoDevis.findById(new RequeteSelectDevisById(), "D1") == null) {
+                daoDevis.create(devis1);
+            }
+            if (daoDevis.findById(new RequeteSelectDevisById(), "D2") == null) {
+                daoDevis.create(devis2);
+            }
+            if (daoDevis.findById(new RequeteSelectDevisById(), "D3") == null) {
+                daoDevis.create(devis3);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -79,7 +96,7 @@ public class TestDaoFactureTravaux {
         // Création des facturesTravaux
         FactureTravaux factureTravaux1 = new FactureTravaux("FT1", 1299.99f, "Installation d'un équipement", 1083.33f, 0.0f, "2025-01-01", devis1, bien1);
         FactureTravaux factureTravaux2 = new FactureTravaux("FT2", 449.99f, "Amélioration connectivité", 374.99f, 0.1f, "2025-01-01", devis2, bien2);
-        FactureTravaux factureTravaux3 = new FactureTravaux("FT3", 115.0f, "Achat de fournitures", 109.52f, 0.0f, "2025-01-01", devis3, bien1);
+        FactureTravaux factureTravaux3 = new FactureTravaux("FT3", 115.0f, "Achat de fournitures", 109.52f, 0.0f, "2025-01-01", devis3, bien2);
 
         // Test de l'insertion dans la BD
         assertDoesNotThrow(() -> daoFactureTravaux.create(factureTravaux1));
@@ -137,7 +154,7 @@ public class TestDaoFactureTravaux {
     @Test
     @Order(3)
     public void testUpdateFactureTravaux() {
-        FactureTravaux updatedFactureTravaux = new FactureTravaux("FT3", 119.9f, "Installation d'un équipement", 114.19f, 0.0f, "2020-10-01", devis1, bien1);
+        FactureTravaux updatedFactureTravaux = new FactureTravaux("FT3", 119.9f, "Installation d'un équipement", 114.19f, 0.0f, "2024-12-31", devis1, bien1);
 
         // Mise à jour dans la BD de la FactureTravaux
         assertDoesNotThrow(() -> daoFactureTravaux.update(updatedFactureTravaux));
@@ -160,7 +177,10 @@ public class TestDaoFactureTravaux {
 
         // Ajout dans la BD
         try {
-            daoFactureTravaux.create(factureTravauxToDelete);
+            if (daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT4") == null) {
+                daoFactureTravaux.create(factureTravauxToDelete);
+            }
+            System.out.println("Insertion OK !");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -183,6 +203,7 @@ public class TestDaoFactureTravaux {
             FactureTravaux factureTravaux1 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT1");
             FactureTravaux factureTravaux2 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT2");
             FactureTravaux factureTravaux3 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT3");
+            FactureTravaux factureTravaux4 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT4");
 
             if (factureTravaux1 != null) {
                 daoFactureTravaux.delete(factureTravaux1);
@@ -193,16 +214,19 @@ public class TestDaoFactureTravaux {
             if (factureTravaux3 != null) {
                 daoFactureTravaux.delete(factureTravaux3);
             }
+            if (factureTravaux4 != null) {
+                daoFactureTravaux.delete(factureTravaux4);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (bien1 != null) {
-                daoBien.delete(bien1);
-            }
             if (bien2 != null) {
                 daoBien.delete(bien2);
+            }
+            if (bien1 != null) {
+                daoBien.delete(bien1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

@@ -33,11 +33,12 @@ public class TestDaoChargeBatiment {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
                 daoBatiment.create(batiment2);
-
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -49,11 +50,11 @@ public class TestDaoChargeBatiment {
         ChargeBatiment charge1 = new ChargeBatiment(
                 "CH001",               // iDChargeBatiment
                 "2025",                // anneeCharge
-                "Mensuelle",           // frequenceChargeElec
+                12,           // frequenceChargeElec
                 5000,                  // totalCotisationTaxeFonciere
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                "Trimestrielle",       // frequenceChargeEau
+                4,       // frequenceChargeEau
                 "EnAttente",            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
@@ -61,11 +62,11 @@ public class TestDaoChargeBatiment {
         ChargeBatiment charge2 = new ChargeBatiment(
                 "CH002",               // iDChargeBatiment
                 "2024",                // anneeCharge
-                "Bimestrielle",        // frequenceChargeElec
+                2,        // frequenceChargeElec
                 4500,                  // totalCotisationTaxeFonciere
                 250.75f,               // montantOrdureMenagere
                 15.0f,                 // pourcentage
-                "Mensuelle",           // frequenceChargeEau
+                12,           // frequenceChargeEau
                 "Terminee",           // statutRegularisationBatiment
                 batiment2                   // Batiment
         );
@@ -73,11 +74,11 @@ public class TestDaoChargeBatiment {
         ChargeBatiment charge3 = new ChargeBatiment(
                 "CH003",               // iDChargeBatiment
                 "2023",                // anneeCharge
-                "Trimestrielle",       // frequenceChargeElec
+                4,       // frequenceChargeElec
                 6000,                  // totalCotisationTaxeFonciere
                 400.0f,                // montantOrdureMenagere
                 10.0f,                 // pourcentage
-                "Annuelle",              // frequenceChargeEau
+                1,              // frequenceChargeEau
                 "EnAttente",       // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
@@ -114,11 +115,11 @@ public class TestDaoChargeBatiment {
         ChargeBatiment charge1 = new ChargeBatiment(
                 "CH001",               // iDChargeBatiment
                 "2025",                // anneeCharge
-                "Mensuelle",           // frequenceChargeElec
+                12,           // frequenceChargeElec
                 5000,                  // totalCotisationTaxeFonciere
                 190.75F,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                "Trimestrielle",       // frequenceChargeEau
+                4,       // frequenceChargeEau
                 "EnAttente",            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
@@ -138,17 +139,19 @@ public class TestDaoChargeBatiment {
         ChargeBatiment chargeToDelete = new ChargeBatiment(
                 "CH004",               // iDChargeBatiment
                 "2025",                // anneeCharge
-                "Mensuelle",           // frequenceChargeElec
+                12,           // frequenceChargeElec
                 5000,                  // totalCotisationTaxeFonciere
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                "Trimestrielle",       // frequenceChargeEau
+                4,       // frequenceChargeEau
                 "Terminee",            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
         // Ajout de l'assurance dans la BD
         try {
-            daoChargeBatiment.create(chargeToDelete);
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH004") == null) {
+                daoChargeBatiment.create(chargeToDelete);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -171,6 +174,7 @@ public class TestDaoChargeBatiment {
             ChargeBatiment charge1 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001");
             ChargeBatiment charge2 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH002");
             ChargeBatiment charge3 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH003");
+            ChargeBatiment charge4 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH004");
 
             if (charge1 != null) {
                 daoChargeBatiment.delete(charge1);
@@ -180,6 +184,9 @@ public class TestDaoChargeBatiment {
             }
             if (charge3 != null) {
                 daoChargeBatiment.delete(charge3);
+            }
+            if (charge4 != null) {
+                daoChargeBatiment.delete(charge4);
             }
         } catch (SQLException e) {
             e.printStackTrace();

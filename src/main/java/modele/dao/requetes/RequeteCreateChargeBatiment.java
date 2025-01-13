@@ -22,11 +22,11 @@ public class RequeteCreateChargeBatiment extends Requete<ChargeBatiment> {
         try {
             prSt.setString(1, chargeBatiment.getIDChargeBatiment());
             prSt.setString(2, chargeBatiment.getAnneeCharge());
-            prSt.setString(3, chargeBatiment.getFrequenceChargeElec());
+            prSt.setInt(3, chargeBatiment.getFrequenceChargeElec());
             prSt.setInt(4, chargeBatiment.getTotalCotisationTaxeFonciere());
             prSt.setFloat(5, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(6, chargeBatiment.getPourcentage());
-            prSt.setString(7, chargeBatiment.getFrequenceChargeEau());
+            prSt.setInt(7, chargeBatiment.getFrequenceChargeEau());
             prSt.setString(8, chargeBatiment.getStatutRegularisationBatiment());
             prSt.setString(9, chargeBatiment.getBatiment().getIDBatiment());
         } catch (SQLException e) {

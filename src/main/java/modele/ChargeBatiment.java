@@ -6,14 +6,14 @@ public class ChargeBatiment {
 
     private String IDChargeBatiment;
     private String AnneeCharge;
-    private String FrequenceChargeElec;
+    private int FrequenceChargeElec;
     private Float MontantElectricite;
     private Integer TotalCotisationTaxeFonciere;
     private Float MontantOrdureMenagere;
     private Float MontantADeclarer;
     private Float Pourcentage;
     private Float MontantEntretien;
-    private String FrequenceChargeEau;
+    private int FrequenceChargeEau;
     private Integer eauConsommation;
     private Float eauTotalFacture;
     private Float eauMontantBaseCompteur;
@@ -23,9 +23,9 @@ public class ChargeBatiment {
     private Batiment Batiment;
 
 
-    public ChargeBatiment(String iDChargeBatiment, String anneeCharge, String frequenceChargeElec,
+    public ChargeBatiment(String iDChargeBatiment, String anneeCharge, int frequenceChargeElec,
                           Integer totalCotisationTaxeFonciere, Float montantOrdureMenagere, Float pourcentage,
-                          String frequenceChargeEau, String statutRegularisationBatiment, Batiment Batiment) {
+                          int frequenceChargeEau, String statutRegularisationBatiment, Batiment Batiment) {
         this.IDChargeBatiment = iDChargeBatiment;
         this.AnneeCharge = anneeCharge;
         this.FrequenceChargeElec = frequenceChargeElec;
@@ -52,7 +52,7 @@ public class ChargeBatiment {
         return this.AnneeCharge;
     }
 
-    public String getFrequenceChargeElec() {
+    public int getFrequenceChargeElec() {
         return this.FrequenceChargeElec;
     }
 
@@ -80,7 +80,7 @@ public class ChargeBatiment {
         return this.MontantEntretien;
     }
 
-    public String getFrequenceChargeEau() {
+    public int getFrequenceChargeEau() {
         return this.FrequenceChargeEau;
     }
 

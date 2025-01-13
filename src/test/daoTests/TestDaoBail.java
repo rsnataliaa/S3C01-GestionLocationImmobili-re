@@ -4,6 +4,8 @@ import modele.Bail;
 import modele.Batiment;
 import modele.Bien;
 import modele.dao.*;
+import modele.dao.requetes.RequeteSelectBatimentById;
+import modele.dao.requetes.RequeteSelectBienById;
 import org.junit.jupiter.api.*;
 
 
@@ -39,8 +41,12 @@ public class TestDaoBail {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
 
         try {
-            daoBatiment.create(batiment1);
-            daoBatiment.create(batiment2);
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null)  {
+                daoBatiment.create(batiment1);
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null)  {
+                daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -49,8 +55,12 @@ public class TestDaoBail {
         bien2 = new Bien("BI2", "5678", 75.0f, "Loué", "Rez-de-chaussée", batiment2, null);
 
         try {
-            daoBien.create(bien1);
-            daoBien.create(bien2);
+            if (daoBien.findById(new RequeteSelectBienById(), "BI1") == null)  {
+                daoBien.create(bien1);
+            }
+            if (daoBien.findById(new RequeteSelectBienById(), "BI2") == null)  {
+                daoBien.create(bien2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -143,7 +153,9 @@ public class TestDaoBail {
 
         // Ajout du bail dans la BD
         try {
-            daoBail.create(bailToDelete);
+            if (daoBail.findById(new RequeteSelectBailById(), "BA4") == null)  {
+                daoBail.create(bailToDelete);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -163,10 +175,11 @@ public class TestDaoBail {
     public static void tearDown() {
         // Nettoyage des données créées dans les tests
         try {
-            // Suppression des bails créés
+            // Suppression des baux créés
             Bail bail1 = daoBail.findById(new RequeteSelectBailById(), "BA1");
             Bail bail2 = daoBail.findById(new RequeteSelectBailById(), "BA2");
             Bail bail3 = daoBail.findById(new RequeteSelectBailById(), "BA3");
+            Bail bail4 = daoBail.findById(new RequeteSelectBailById(), "BA4");
 
             if (bail1 != null) {
                 daoBail.delete(bail1);
@@ -177,16 +190,8 @@ public class TestDaoBail {
             if (bail3 != null) {
                 daoBail.delete(bail3);
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
-            }
-            if (batiment2 != null) {
-                daoBatiment.delete(batiment2);
+            if (bail4 != null) {
+                daoBail.delete(bail4);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -198,6 +203,17 @@ public class TestDaoBail {
             }
             if (bien2 != null) {
                 daoBien.delete(bien2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
             }
         } catch (SQLException e) {
             e.printStackTrace();

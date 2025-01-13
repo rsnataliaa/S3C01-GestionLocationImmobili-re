@@ -61,11 +61,11 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
         try {
             String IDChargeBatiment = curseur.getString("IDChargeBatiment");
             String AnneeCharge = curseur.getString("AnneeCharge");
-            String FrequenceChargeElec = curseur.getString("FrequenceChargeElec");
+            int FrequenceChargeElec = curseur.getInt("FrequenceChargeElec");
             int totalCotisationTaxeFonciere = curseur.getInt("TotalDesCotisations_TF");
             float OrdureMenagere = curseur.getFloat("OrdureMenagere");
             float Pourcentage = curseur.getFloat("Pourcentage");
-            String frequenceChargeEau = curseur.getString("FrequenceChargeEau");
+            int frequenceChargeEau = curseur.getInt("FrequenceChargeEau");
             String StatutRegularisationBatiment = curseur.getString("StatutRegularisationBatiment");
 
             Batiment batiment = new DaoBatiment().findById(

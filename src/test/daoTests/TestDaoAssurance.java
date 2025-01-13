@@ -37,20 +37,27 @@ public class TestDaoAssurance {
         batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2004-01-01");
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
+        try {
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
+                daoBatiment.create(batiment1);
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
+                daoBatiment.create(batiment2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
         pj1 = new ProtectionJuridique("PJ1", 30, 10, "2020-01-01", null);
         pj2 = new ProtectionJuridique("PJ2", 30, 30, "2021-01-01", "PJ1");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
-                daoBatiment.create(batiment1);
-            };
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
-                daoBatiment.create(batiment2);
-            };
             if (daoProtectionJuridique.findById(new RequeteSelectProtectionJuridiqueById(), "PJ1") == null) {
                 daoProtectionJuridique.create(pj1);
-            };
-            daoProtectionJuridique.create(pj2);
+            }
+            if (daoProtectionJuridique.findById(new RequeteSelectProtectionJuridiqueById(), "PJ2") == null) {
+                daoProtectionJuridique.create(pj2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
