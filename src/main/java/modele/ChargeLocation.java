@@ -19,14 +19,13 @@ public class ChargeLocation {
     private Float totalCharges;
     private Float resteACharge;
     private Float nouvelleProvision;
-    private String StatutRegularisation;
+    private Boolean CLActifON;
 
     private Bail Bail;
     private ChargeBatiment ChargeBatiment;
 
 
-    public ChargeLocation(String iDChargeLocation, String dateCharge, int nbMois, int nouvelIndice, Integer ancienIndice,
-                          String statutRegularisation, Bail bail, ChargeBatiment ChargeBatiment) {
+    public ChargeLocation(String iDChargeLocation, String dateCharge, int nbMois, int nouvelIndice, Integer ancienIndice,Bail bail, ChargeBatiment ChargeBatiment) {
         this.IDChargeLocation = iDChargeLocation;
         this.DateCharge = dateCharge;
         this.NBMoisOccupation = nbMois;
@@ -42,7 +41,7 @@ public class ChargeLocation {
         this.totalCharges = null;
         this.resteACharge = null;
         this.nouvelleProvision = null;
-        this.StatutRegularisation = statutRegularisation;
+        this.CLActifON = false;
         this.Bail = bail;
         this.ChargeBatiment = ChargeBatiment;
     }
@@ -107,8 +106,8 @@ public class ChargeLocation {
         return nouvelleProvision;
     }
 
-    public String getStatutRegularisation() {
-        return this.StatutRegularisation;
+    public Boolean getCLActifON() {
+        return this.CLActifON;
     }
 
     public Bail getBail() {
@@ -157,5 +156,21 @@ public class ChargeLocation {
 
     public void setNouvelleProvision(Float nouvelleProvision) {
         this.nouvelleProvision = nouvelleProvision;
+    }
+
+    public void setCLActifON(Boolean CLActifON) {
+        this.CLActifON = CLActifON;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        ChargeLocation that = (ChargeLocation) o;
+        return NBMoisOccupation == that.NBMoisOccupation && NouvelIndice == that.NouvelIndice && Objects.equals(IDChargeLocation, that.IDChargeLocation) && Objects.equals(DateCharge, that.DateCharge) && Objects.equals(AncienIndice, that.AncienIndice) && Objects.equals(consommation, that.consommation) && Objects.equals(prixConso, that.prixConso) && Objects.equals(locationEau, that.locationEau) && Objects.equals(totalChargeEau, that.totalChargeEau) && Objects.equals(montantOrdureMenagere, that.montantOrdureMenagere) && Objects.equals(montantElectricite, that.montantElectricite) && Objects.equals(montantEntretien, that.montantEntretien) && Objects.equals(totalCharges, that.totalCharges) && Objects.equals(resteACharge, that.resteACharge) && Objects.equals(nouvelleProvision, that.nouvelleProvision) && Objects.equals(CLActifON, that.CLActifON) && Objects.equals(Bail, that.Bail) && Objects.equals(ChargeBatiment, that.ChargeBatiment);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(IDChargeLocation, DateCharge, NBMoisOccupation, NouvelIndice, AncienIndice, consommation, prixConso, locationEau, totalChargeEau, montantOrdureMenagere, montantElectricite, montantEntretien, totalCharges, resteACharge, nouvelleProvision, CLActifON, Bail, ChargeBatiment);
     }
 }

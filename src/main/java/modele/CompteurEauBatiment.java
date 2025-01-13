@@ -13,17 +13,19 @@ public class CompteurEauBatiment {
     private Float PartieFixe;
     private Float PartieVariable;
     private String DateChargeEau;
-    private String IDCompteurEauPrec;
+    private String numCompteurEauPrec;
+    private Boolean CEBBatActifON;
     private ChargeBatiment chargeBatiment;
 
-    public CompteurEauBatiment(String NumCompteur, int IndiceCompteur, Float MontantFactureEau , Float PartieFixe, String DateChargeEau, String IDCompteurEauPrec, ChargeBatiment chargeBatiment) {
+    public CompteurEauBatiment(String NumCompteur, int IndiceCompteur, Float MontantFactureEau , Float PartieFixe, String DateChargeEau, String numCompteurEauPrec, ChargeBatiment chargeBatiment) {
         this.NumCompteur = NumCompteur;
         this.IndiceCompteur = IndiceCompteur;
         this.MontantFactureEau = MontantFactureEau;
         this.PartieFixe = PartieFixe;
         this.PartieVariable = null;
         this.DateChargeEau = DateChargeEau;
-        this.IDCompteurEauPrec = IDCompteurEauPrec;
+        this.numCompteurEauPrec = numCompteurEauPrec;
+        this.CEBBatActifON = false;
         this.chargeBatiment = chargeBatiment;
     }
 
@@ -31,13 +33,13 @@ public class CompteurEauBatiment {
         this.PartieVariable = PartieVariable;
     }
 
-    public String getIDCompteurEauPrec() {
-        return this.IDCompteurEauPrec;
+    public String getnumCompteurEauPrec() {
+        return this.numCompteurEauPrec;
     }
 
     public CompteurEauBatiment getCompteurEauPrec() {
         try {
-            return new DaoCompteurEauBatiment().findById(new RequeteSelectCompteurEauBatimentById(), this.IDCompteurEauPrec);
+            return new DaoCompteurEauBatiment().findById(new RequeteSelectCompteurEauBatimentById(), this.numCompteurEauPrec);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -88,8 +90,8 @@ public class CompteurEauBatiment {
         DateChargeEau = dateChargeEau;
     }
 
-    public void setIDCompteurEauPrec(String IDCompteurEauPrec) {
-        this.IDCompteurEauPrec = IDCompteurEauPrec;
+    public void setnumCompteurEauPrec(String numCompteurEauPrec) {
+        this.numCompteurEauPrec = numCompteurEauPrec;
     }
 
     public ChargeBatiment getChargeBatiment() {
@@ -98,6 +100,14 @@ public class CompteurEauBatiment {
 
     public void setChargeBatiment(ChargeBatiment chargeBatiment) {
         this.chargeBatiment = chargeBatiment;
+    }
+
+    public Boolean getCEBBatActifON() {
+        return CEBBatActifON;
+    }
+
+    public void setCEBBatActifON(Boolean CEBBatActifON) {
+        this.CEBBatActifON = CEBBatActifON;
     }
 
     @Override
@@ -109,7 +119,7 @@ public class CompteurEauBatiment {
                 ", PartieFixe=" + PartieFixe +
                 ", PartieVariable=" + PartieVariable +
                 ", DateChargeEau='" + DateChargeEau + '\'' +
-                ", IDCompteurEauPrec='" + IDCompteurEauPrec + '\'' +
+                ", numCompteurEauPrec='" + numCompteurEauPrec + '\'' +
                 ", chargeBatiment=" + chargeBatiment +
                 '}';
     }

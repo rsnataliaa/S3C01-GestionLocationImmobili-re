@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AjouterBienController">
    <children>
       <Label layoutX="490.0" layoutY="28.0" text="Ajouter le Bien n°">
          <font>
@@ -36,7 +36,7 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <Button layoutX="103.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" />
+      <Button onAction="#annulerAjout" layoutX="103.0" layoutY="682.0" mnemonicParsing="false"  prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" />
       <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
       <Label layoutX="128.0" layoutY="126.0" text="Ajouter les informations :">
          <font>

@@ -4,6 +4,8 @@ import modele.Bail;
 import modele.Batiment;
 import modele.Bien;
 import modele.dao.*;
+import modele.dao.requetes.RequeteSelectBatimentById;
+import modele.dao.requetes.RequeteSelectBienById;
 import org.junit.jupiter.api.*;
 
 
@@ -39,8 +41,10 @@ public class TestDaoBail {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
 
         try {
-            daoBatiment.create(batiment1);
-            daoBatiment.create(batiment2);
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null)
+                daoBatiment.create(batiment1);
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null)
+                daoBatiment.create(batiment2);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -49,8 +53,10 @@ public class TestDaoBail {
         bien2 = new Bien("BI2", "5678", 75.0f, "Loué", "Rez-de-chaussée", batiment2, null);
 
         try {
-            daoBien.create(bien1);
-            daoBien.create(bien2);
+            if (daoBien.findById(new RequeteSelectBienById(), "BI1") == null)
+                daoBien.create(bien1);
+            if (daoBien.findById(new RequeteSelectBienById(), "BI2") == null)
+                daoBien.create(bien2);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -60,9 +66,9 @@ public class TestDaoBail {
     @Order(1)
     public void testCreateMultipleBaux() {
         // Création des baux
-        Bail bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2025-01-01", 50.0f, "Loué", bien1);
-        Bail bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2024-12-01", 75.0f, "Loué", bien2);
-        Bail bail3 = new Bail("BA3", 300.0f, 300.0f, 102, "2024-09-01", 500.f, "Disponible", bien2);
+        Bail bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2025-01-01", 50.0f, bien1);
+        Bail bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2024-12-01", 75.0f, bien2);
+        Bail bail3 = new Bail("BA3", 300.0f, 300.0f, 102, "2024-09-01", 500.f, bien2);
 
         // Insertion dans la BD
         assertDoesNotThrow(() -> daoBail.create(bail1));
@@ -78,35 +84,10 @@ public class TestDaoBail {
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
 
-        // Vérification que les ID's sont identiques
-        assertEquals(retrieved1.getIDContrat(), bail1.getIDContrat());
-        assertEquals(retrieved2.getIDContrat(), bail2.getIDContrat());
-        assertEquals(retrieved3.getIDContrat(), bail3.getIDContrat());
+        assertEquals(bail1,  retrieved1);
+        assertEquals(bail2,  retrieved2);
+        assertEquals(bail3,  retrieved3);
 
-        // Vérification que les biens sont identiques
-        assertEquals(retrieved1.getBien().getIDBien(), bail1.getBien().getIDBien());
-        assertEquals(retrieved2.getBien().getIDBien(), bail2.getBien().getIDBien());
-        assertEquals(retrieved3.getBien().getIDBien(), bail2.getBien().getIDBien());
-
-        // Vérification que les cautions sont identiques
-        assertEquals(retrieved1.getCaution(), bail1.getCaution());
-        assertEquals(retrieved2.getCaution(), bail2.getCaution());
-        assertEquals(retrieved3.getCaution(), bail3.getCaution());
-
-        // Vérification que les status sont identiques
-        assertEquals(retrieved1.getStatutBail(), bail1.getStatutBail());
-        assertEquals(retrieved2.getStatutBail(), bail2.getStatutBail());
-        assertEquals(retrieved3.getStatutBail(), bail3.getStatutBail());
-
-        // Vérification que les dates de signatures sont identiques
-        assertEquals(retrieved1.getDateSignatureBail(), bail1.getDateSignatureBail());
-        assertEquals(retrieved2.getDateSignatureBail(), bail2.getDateSignatureBail());
-        assertEquals(retrieved3.getDateSignatureBail(), bail3.getDateSignatureBail());
-
-        // Vérification que les loyers sont identiques
-        assertEquals(retrieved1.getLoyerTTC(), bail1.getLoyerTTC());
-        assertEquals(retrieved2.getLoyerTTC(), bail2.getLoyerTTC());
-        assertEquals(retrieved3.getLoyerTTC(), bail3.getLoyerTTC());
     }
 
     @Test
@@ -120,26 +101,21 @@ public class TestDaoBail {
     @Test
     @Order(3)
     public void testUpdateBail() {
-        Bail updatedBail = new Bail("BA1", 445.0f, 405.0f, 100, "2025-01-01", 50.0f, "Loué", bien1);
+        Bail updatedBail = new Bail("BA1", 445.0f, 405.0f, 100, "2025-01-01", 50.0f,  bien1);
 
         // Mise à jour du bail ayant l'ID "BA1"
         assertDoesNotThrow(() -> daoBail.update(updatedBail));
 
         // Vérification de la mise à jour
         Bail retrieved = assertDoesNotThrow(() -> daoBail.findById(new RequeteSelectBailById(), "BA1"));
-        assertEquals(retrieved.getIDContrat(), updatedBail.getIDContrat());
-        assertEquals(retrieved.getDateSignatureBail(), updatedBail.getDateSignatureBail());
-        assertEquals(retrieved.getStatutBail(), updatedBail.getStatutBail());
-        assertEquals(retrieved.getCaution(), updatedBail.getCaution());
-        assertEquals(retrieved.getLoyerTTC(), updatedBail.getLoyerTTC());
-        assertEquals(retrieved.getBien().getIDBien(), updatedBail.getBien().getIDBien());
+        assertEquals(retrieved, updatedBail);
     }
 
     @Test
     @Order(4)
     public void testDeleteBail() {
         // Création du bail à supprimer
-        Bail bailToDelete = new Bail("BA4", 150.0f, 100.0f, 156, "2025-01-01", 100.0f, "Libre", bien1);
+        Bail bailToDelete = new Bail("BA4", 150.0f, 100.0f, 156, "2025-01-01", 100.0f, bien1);
 
         // Ajout du bail dans la BD
         try {

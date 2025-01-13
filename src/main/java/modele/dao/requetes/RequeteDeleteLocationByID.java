@@ -1,5 +1,7 @@
 package modele.dao.requetes;
 
+import modele.Location;
+
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -10,12 +12,12 @@ public class RequeteDeleteLocationByID extends Requete<modele.Location> {
     }
 
     @Override
-    public void parametres(PreparedStatement prSt, String... id) {
-        if (id.length < 1) {
+    public void parametres(PreparedStatement prSt, Location loc) {
+        if (loc == null) {
             throw new IllegalArgumentException("Un identifiant est nécessaire pour exécuter la requête.");
         }
         try {
-            prSt.setString(1, id[0]);
+            prSt.setString(1, loc.getIDContrat());
         } catch (SQLException e) {
             e.printStackTrace();
         }

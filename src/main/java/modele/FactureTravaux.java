@@ -10,6 +10,7 @@ public class FactureTravaux {
     private Float MontantADeclarer;
     private String DatePaiement;
     private Devis Devis;
+    private Boolean TravauxActifON;
     private Bien Bien;
 
     public FactureTravaux(String Num, float Montant, String NatureTravaux, float MontantNonDeductible,
@@ -23,7 +24,16 @@ public class FactureTravaux {
         this.MontantADeclarer = null;
         this.DatePaiement = DatePaiement;
         this.Devis = devis;
+        this.TravauxActifON = false;
         this.Bien = bien;
+    }
+
+    public Boolean getTravauxActifON() {
+        return TravauxActifON;
+    }
+
+    public void setTravauxActifON(Boolean travauxActifON) {
+        TravauxActifON = travauxActifON;
     }
 
     public String getNumFacture() {

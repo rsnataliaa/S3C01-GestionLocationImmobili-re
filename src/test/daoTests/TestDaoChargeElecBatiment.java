@@ -51,10 +51,10 @@ public class TestDaoChargeElecBatiment {
             e.printStackTrace();
         }
 
-        chargeBatiment1 = new ChargeBatiment("CH001", "2025", "Mensuelle", 5000, 190.75f,
-                12.5f, "Trimestrielle", "EnAttente", batiment1);
-        chargeBatiment2 = new ChargeBatiment("CH002", "2024", "Annuelle", 2470, 57.45f,
-                7.0f, "Semestrielle", "Terminee", batiment2);
+        chargeBatiment1 = new ChargeBatiment("CH001", "2025", 12, 5000, 190.75f,
+                12.5f, 4, batiment1);
+        chargeBatiment2 = new ChargeBatiment("CH002", "2024", 1, 2470, 57.45f,
+                7.0f, 2, batiment2);
 
         try {
             if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)

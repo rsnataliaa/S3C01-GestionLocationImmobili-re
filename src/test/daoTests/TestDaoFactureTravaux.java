@@ -137,7 +137,7 @@ public class TestDaoFactureTravaux {
     @Test
     @Order(3)
     public void testUpdateFactureTravaux() {
-        FactureTravaux updatedFactureTravaux = new FactureTravaux("FT3", 119.9f, "Installation d'un équipement", 114.19f, 0.0f, "2020-10-01", devis1, bien1);
+        FactureTravaux updatedFactureTravaux = new FactureTravaux("FT3", 119.9f, "Installation d'un équipement", 114.19f, 0.0f, "2024-10-01", devis1, bien1);
 
         // Mise à jour dans la BD de la FactureTravaux
         assertDoesNotThrow(() -> daoFactureTravaux.update(updatedFactureTravaux));

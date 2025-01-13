@@ -11,7 +11,7 @@ public class RequeteCreateChargeLocation extends Requete<ChargeLocation> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_ChargeLocation (IDChargeLocation, dateCharge, NbMoisOccupation, NouvelIndice, AncienIndice, " +
-                "   StatutRegularisationLocation, IDChargeBatiment, IDContrat) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                "   CLActifON, IDChargeBatiment, IDContrat) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -29,7 +29,8 @@ public class RequeteCreateChargeLocation extends Requete<ChargeLocation> {
             } else {
                 prSt.setInt(5, chargeLocation.getAncienIndice());
             }
-            prSt.setString(6, chargeLocation.getStatutRegularisation());
+            if (chargeLocation.getCLActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
             prSt.setString(7, chargeLocation.getChargeBatiment().getIDChargeBatiment());
             prSt.setString(8, chargeLocation.getBail().getIDContrat());
         } catch (SQLException e) {

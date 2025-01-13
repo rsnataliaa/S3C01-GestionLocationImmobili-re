@@ -6,26 +6,26 @@ public class ChargeBatiment {
 
     private String IDChargeBatiment;
     private String AnneeCharge;
-    private String FrequenceChargeElec;
+    private Integer FrequenceChargeElec;
     private Float MontantElectricite;
     private Integer TotalCotisationTaxeFonciere;
     private Float MontantOrdureMenagere;
     private Float MontantADeclarer;
     private Float Pourcentage;
     private Float MontantEntretien;
-    private String FrequenceChargeEau;
+    private Integer FrequenceChargeEau;
     private Integer eauConsommation;
     private Float eauTotalFacture;
     private Float eauMontantBaseCompteur;
     private Float eauPrixMoyenConsommation;
-    private String StatutRegularisationBatiment;
+    private Boolean CBActifON;
 
     private Batiment Batiment;
 
 
-    public ChargeBatiment(String iDChargeBatiment, String anneeCharge, String frequenceChargeElec,
+    public ChargeBatiment(String iDChargeBatiment, String anneeCharge, Integer frequenceChargeElec,
                           Integer totalCotisationTaxeFonciere, Float montantOrdureMenagere, Float pourcentage,
-                          String frequenceChargeEau, String statutRegularisationBatiment, Batiment Batiment) {
+                          Integer frequenceChargeEau, Batiment Batiment) {
         this.IDChargeBatiment = iDChargeBatiment;
         this.AnneeCharge = anneeCharge;
         this.FrequenceChargeElec = frequenceChargeElec;
@@ -40,7 +40,7 @@ public class ChargeBatiment {
         this.eauTotalFacture = null;
         this.eauMontantBaseCompteur = null;
         this.eauPrixMoyenConsommation = null;
-        this.StatutRegularisationBatiment = statutRegularisationBatiment;
+        this.CBActifON = false;
         this.Batiment = Batiment;
     }
 
@@ -52,7 +52,7 @@ public class ChargeBatiment {
         return this.AnneeCharge;
     }
 
-    public String getFrequenceChargeElec() {
+    public Integer getFrequenceChargeElec() {
         return this.FrequenceChargeElec;
     }
 
@@ -80,7 +80,7 @@ public class ChargeBatiment {
         return this.MontantEntretien;
     }
 
-    public String getFrequenceChargeEau() {
+    public Integer getFrequenceChargeEau() {
         return this.FrequenceChargeEau;
     }
 
@@ -100,8 +100,8 @@ public class ChargeBatiment {
         return this.eauPrixMoyenConsommation;
     }
 
-    public String getStatutRegularisationBatiment() {
-        return this.StatutRegularisationBatiment;
+    public Boolean getCBActifON() {
+        return this.CBActifON;
     }
 
     public Batiment getBatiment() {
@@ -136,6 +136,10 @@ public class ChargeBatiment {
         this.MontantEntretien = montantEntretien;
     }
 
+    public void setCBActifON(Boolean CBActifON) {
+        this.CBActifON = CBActifON;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (!(o instanceof ChargeBatiment that)) return false;
@@ -146,13 +150,13 @@ public class ChargeBatiment {
                 Objects.equals(this.MontantOrdureMenagere, that.MontantOrdureMenagere) &&
                 Objects.equals(this.Pourcentage, that.Pourcentage) &&
                 Objects.equals(this.FrequenceChargeEau, that.FrequenceChargeEau) &&
-                Objects.equals(this.StatutRegularisationBatiment, that.StatutRegularisationBatiment) &&
+                Objects.equals(this.CBActifON, that.CBActifON) &&
                 Objects.equals(this.Batiment, that.Batiment);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.IDChargeBatiment, this.AnneeCharge, this.FrequenceChargeElec, this.MontantElectricite, this.TotalCotisationTaxeFonciere, this.MontantOrdureMenagere, this.MontantADeclarer, this.Pourcentage, this.MontantEntretien, this.FrequenceChargeEau, this.eauConsommation, this.eauTotalFacture, this.eauMontantBaseCompteur, this.eauPrixMoyenConsommation, this.StatutRegularisationBatiment, this.Batiment);
+        return Objects.hash(this.IDChargeBatiment, this.AnneeCharge, this.FrequenceChargeElec, this.MontantElectricite, this.TotalCotisationTaxeFonciere, this.MontantOrdureMenagere, this.MontantADeclarer, this.Pourcentage, this.MontantEntretien, this.FrequenceChargeEau, this.eauConsommation, this.eauTotalFacture, this.eauMontantBaseCompteur, this.eauPrixMoyenConsommation, this.Batiment);
     }
 
     @Override
@@ -172,7 +176,7 @@ public class ChargeBatiment {
                 ", eauTotalFacture=" + eauTotalFacture +
                 ", eauMontantBaseCompteur=" + eauMontantBaseCompteur +
                 ", eauPrixMoyenConsommation=" + eauPrixMoyenConsommation +
-                ", StatutRegularisationBatiment='" + StatutRegularisationBatiment + '\'' +
+                ", CBActifON='" + CBActifON + '\'' +
                 ", Batiment=" + Batiment +
                 '}';
     }

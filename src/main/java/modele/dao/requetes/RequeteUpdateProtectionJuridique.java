@@ -10,7 +10,7 @@ public class RequeteUpdateProtectionJuridique extends Requete<ProtectionJuridiqu
 
     @Override
     public String requete() {
-        return "UPDATE SAE_ProtectionJuridique SET valeurPj = ?, nbLogements = ?, DatePJ = ?, augmentationPJ = ?, IDPJPrec = ?" +
+        return "UPDATE SAE_ProtectionJuridique SET valeurPj = ?, nbLogements = ?, DatePJ = ?, augmentationPJ = ?, IDPJPrec = ?, PJActifON = ?" +
                 "   WHERE IDProtectionJuridique = ?";
     }
 
@@ -33,7 +33,9 @@ public class RequeteUpdateProtectionJuridique extends Requete<ProtectionJuridiqu
             } else {
                 prSt.setString(5, protectionJuridique.getProtectionJuridiquePrec().getIDProtectionJuridique());
             }
-            prSt.setString(6, protectionJuridique.getIDProtectionJuridique());
+            if (protectionJuridique.getPJActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
+            prSt.setString(7, protectionJuridique.getIDProtectionJuridique());
         } catch (SQLException e) {
             e.printStackTrace();
         }

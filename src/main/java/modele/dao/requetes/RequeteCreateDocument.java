@@ -12,7 +12,7 @@ import java.sql.SQLException;
 public class RequeteCreateDocument extends Requete<modele.Document> {
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Document (IDDocument, NomDocument, TypeDocument, FileData, DateAjout, IDContrat) " +
+        return "INSERT INTO SAE_Document (IDDocument, NomDocument, TypeDocument, FileData, DateAjout, IDContrat, ArchiverON) " +
                 "VALUES (?, ?, ?, ?, ?, ?)";
     }
 
@@ -28,6 +28,8 @@ public class RequeteCreateDocument extends Requete<modele.Document> {
             prSt.setBlob(4, new FileInputStream(document.getFichier()));
             prSt.setDate(5, Date.valueOf(document.getDateAjout()));
             prSt.setString(6, document.getBail().getIDContrat());
+            if (document.getArchiverON()) prSt.setString(7, "O");
+            else prSt.setString(7, "N");
         }  catch (SQLException | FileNotFoundException e) {
             e.printStackTrace();
         }

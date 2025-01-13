@@ -11,8 +11,8 @@ public class RequeteCreateFactureTravaux extends Requete<FactureTravaux> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_FactureTravaux (NumFacture, MontantTTC, Entreprise, NatureTravaux, " +
-                "   Reduction, MontantNonDeductible, montantADeclarer, DatePayement, NumDevis, IDBien) " +
-                "   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "   Reduction, MontantNonDeductible, montantADeclarer, DatePayement, NumDevis, TravauxActifON, IDBien) " +
+                "   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -34,7 +34,9 @@ public class RequeteCreateFactureTravaux extends Requete<FactureTravaux> {
             }
             prSt.setDate(8, Date.valueOf(factureTravaux.getDatePaiement()));
             prSt.setString(9, factureTravaux.getDevis().getNumDevis());
-            prSt.setString(10, factureTravaux.getBien().getIDBien());
+            if (factureTravaux.getTravauxActifON()) prSt.setString(10, "O");
+            else prSt.setString(10, "N");
+            prSt.setString(11, factureTravaux.getBien().getIDBien());
         } catch (SQLException e) {
             e.printStackTrace();
         }

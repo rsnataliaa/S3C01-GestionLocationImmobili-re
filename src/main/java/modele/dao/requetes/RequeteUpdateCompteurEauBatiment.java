@@ -10,8 +10,8 @@ public class RequeteUpdateCompteurEauBatiment extends Requete<CompteurEauBatimen
     @Override
     public String requete() {
         return "UPDATE SAE_CompteurEauBatiment SET IndiceCompteur = ? , MONTANTFACTURE = ? , " +
-                "   PartieFixe = ? , partieVariable = ? , DateChargeEau = ? , numCompteurPrec = ? , IDChargeBatiment = ? " +
-                "WHERE NumCompteur = ?";
+                "   PartieFixe = ? , partieVariable = ? , DateChargeEau = ? , numCompteurPrec = ? , CEBBatActifON = ?," +
+                " IDChargeBatiment = ? WHERE NumCompteur = ?";
     }
 
     @Override
@@ -32,10 +32,12 @@ public class RequeteUpdateCompteurEauBatiment extends Requete<CompteurEauBatimen
             if (compteur.getCompteurEauPrec() == null) {
                 ps.setNull(6, java.sql.Types.FLOAT);
             } else {
-                ps.setString(6, compteur.getIDCompteurEauPrec());
+                ps.setString(6, compteur.getnumCompteurEauPrec());
             }
-            ps.setString(7, compteur.getChargeBatiment().getIDChargeBatiment());
-            ps.setString(8, compteur.getNumCompteur());
+            if (compteur.getCEBBatActifON()) ps.setString(7, "O");
+            else ps.setString(7, "N");
+            ps.setString(8, compteur.getChargeBatiment().getIDChargeBatiment());
+            ps.setString(9, compteur.getNumCompteur());
         } catch (SQLException e) {
             e.printStackTrace();
         }

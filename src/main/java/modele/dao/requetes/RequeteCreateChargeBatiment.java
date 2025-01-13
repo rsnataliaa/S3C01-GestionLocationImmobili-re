@@ -10,7 +10,7 @@ public class RequeteCreateChargeBatiment extends Requete<ChargeBatiment> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_ChargeBatiment (IDChargeBatiment, AnneeCharge, FrequenceChargeElec, TotalDesCotisations_TF, " +
-                "   OrdureMenagere, Pourcentage, FrequenceChargeEau, StatutRegularisationBatiment, IDBatiment) " +
+                "   OrdureMenagere, Pourcentage, FrequenceChargeEau, CBActifON, IDBatiment) " +
                 "   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
@@ -22,12 +22,13 @@ public class RequeteCreateChargeBatiment extends Requete<ChargeBatiment> {
         try {
             prSt.setString(1, chargeBatiment.getIDChargeBatiment());
             prSt.setString(2, chargeBatiment.getAnneeCharge());
-            prSt.setString(3, chargeBatiment.getFrequenceChargeElec());
+            prSt.setInt(3, chargeBatiment.getFrequenceChargeElec());
             prSt.setInt(4, chargeBatiment.getTotalCotisationTaxeFonciere());
             prSt.setFloat(5, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(6, chargeBatiment.getPourcentage());
-            prSt.setString(7, chargeBatiment.getFrequenceChargeEau());
-            prSt.setString(8, chargeBatiment.getStatutRegularisationBatiment());
+            prSt.setInt(7, chargeBatiment.getFrequenceChargeEau());
+            if (chargeBatiment.getCBActifON()) prSt.setString(8, "O");
+            else prSt.setString(8, "N");
             prSt.setString(9, chargeBatiment.getBatiment().getIDBatiment());
         } catch (SQLException e) {
             e.printStackTrace();

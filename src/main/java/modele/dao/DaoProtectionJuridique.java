@@ -65,7 +65,8 @@ public class DaoProtectionJuridique extends DaoModele<ProtectionJuridique> imple
             String date = String.valueOf(curseur.getDate("DatePJ"));
             String IDPJPrec = curseur.getString("IDPJPrec");
             ProtectionJuridique PJ = new ProtectionJuridique(ID, valeur, nb, date, IDPJPrec);
-            PJ.setAugmentationProtectionJuridique(curseur.getFloat("augmentationPJ"));
+            PJ.setAugmentationProtectionJuridique(curseur.getObject("augmentationPJ",Float.class));
+            PJ.setPJActifON(curseur.getString("PJActifON").equals("O"));
             return PJ;
         } catch (SQLException e) {
             e.printStackTrace();

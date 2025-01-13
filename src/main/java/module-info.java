@@ -6,6 +6,7 @@ module com.s.demo {
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
     requires com.oracle.database.jdbc;
+    requires java.desktop;
 
     opens vue to javafx.fxml;
     exports vue;
