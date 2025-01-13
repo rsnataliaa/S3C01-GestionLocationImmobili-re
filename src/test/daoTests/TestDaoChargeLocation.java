@@ -87,8 +87,8 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
 
-        bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2020-01-01", 50.0f, "Loué", bien1);
-        bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2020-12-01", 75.0f, "Loué", bien2);
+        bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2020-01-01", 50.0f, true, bien1);
+        bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2020-12-01", 75.0f, true, bien2);
 
         try {
             if (daoBail.findById(new RequeteSelectBailById(), "BA1") == null) {

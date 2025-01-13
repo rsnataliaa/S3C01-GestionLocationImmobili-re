@@ -7,7 +7,7 @@ public class Colocation extends Bail {
 
 
     public Colocation(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit,
-                      String Statut, Bien bien, int nbColocActuel, int nbMaxColoc) {
+                      boolean Statut, Bien bien, int nbColocActuel, int nbMaxColoc) {
         super(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit, Statut, bien);
         this.nbMaxColocataires = nbMaxColoc;
         this.nbColocatairesActuel = nbColocActuel;

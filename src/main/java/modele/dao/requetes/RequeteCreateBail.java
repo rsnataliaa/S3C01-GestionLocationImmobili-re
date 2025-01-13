@@ -12,7 +12,7 @@ public class RequeteCreateBail extends Requete<Bail> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_Bail (IDContrat, LoyerTTC, CautionTTC, IndiceInitial, DateSignatureBail, " +
-                "ValeurProvisionInitiale, StatutDuBail, IDBien) " +
+                "ValeurProvisionInitiale, BailActifON, IDBien) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
@@ -28,7 +28,11 @@ public class RequeteCreateBail extends Requete<Bail> {
             prSt.setInt(4, bail.getIndiceInitial());
             prSt.setDate(5, Date.valueOf(bail.getDateSignatureBail()));
             prSt.setFloat(6, bail.getValeurProvisionInitiale());
-            prSt.setString(7, bail.getStatutBail());
+            if (bail.getStatutBail()) {
+                prSt.setString(7, "O");
+            } else {
+                prSt.setString(7, "N");
+            }
             if (bail.getBien().getIDBien() == null) {
                 prSt.setNull(8, java.sql.Types.VARCHAR);
             } else {

@@ -8,7 +8,6 @@ import modele.dao.requetes.RequeteSelectBatimentById;
 import modele.dao.requetes.RequeteSelectBienById;
 import org.junit.jupiter.api.*;
 
-
 import java.sql.SQLException;
 import java.util.List;
 
@@ -37,8 +36,8 @@ public class TestDaoBail {
         daoBatiment = new DaoBatiment();
 
         // Ajout des objets necessaries à la création d'un bail
-        batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2024-01-01");
-        batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
+        batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2000-01-01");
+        batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2000-02-01");
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null)  {
@@ -70,9 +69,9 @@ public class TestDaoBail {
     @Order(1)
     public void testCreateMultipleBaux() {
         // Création des baux
-        Bail bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2025-01-01", 50.0f, "Loué", bien1);
-        Bail bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2024-12-01", 75.0f, "Loué", bien2);
-        Bail bail3 = new Bail("BA3", 300.0f, 300.0f, 102, "2024-09-01", 500.f, "Disponible", bien2);
+        Bail bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2025-01-01", 50.0f, true, bien1);
+        Bail bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2024-12-01", 75.0f, true, bien2);
+        Bail bail3 = new Bail("BA3", 300.0f, 300.0f, 102, "2024-09-01", 500.f, false, bien2);
 
         // Insertion dans la BD
         assertDoesNotThrow(() -> daoBail.create(bail1));
@@ -130,7 +129,7 @@ public class TestDaoBail {
     @Test
     @Order(3)
     public void testUpdateBail() {
-        Bail updatedBail = new Bail("BA1", 445.0f, 405.0f, 100, "2025-01-01", 50.0f, "Loué", bien1);
+        Bail updatedBail = new Bail("BA1", 445.0f, 405.0f, 100, "2025-01-01", 50.0f, true, bien1);
 
         // Mise à jour du bail ayant l'ID "BA1"
         assertDoesNotThrow(() -> daoBail.update(updatedBail));
@@ -149,7 +148,7 @@ public class TestDaoBail {
     @Order(4)
     public void testDeleteBail() {
         // Création du bail à supprimer
-        Bail bailToDelete = new Bail("BA4", 150.0f, 100.0f, 156, "2025-01-01", 100.0f, "Libre", bien1);
+        Bail bailToDelete = new Bail("BA4", 150.0f, 100.0f, 156, "2025-01-01", 100.0f, false, bien1);
 
         // Ajout du bail dans la BD
         try {

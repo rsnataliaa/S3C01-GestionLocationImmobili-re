@@ -95,11 +95,6 @@ public class TestDaoAssurance {
         assertEquals(assurance2.getQuotiteJurisprudence(), retrieved2.getQuotiteJurisprudence());
         assertEquals(assurance3.getQuotiteJurisprudence(), retrieved3.getQuotiteJurisprudence());
 
-        // Test des montantsQuotité equals
-        // ---------------------------------
-        System.out.println(assurance1);
-        System.out.println(retrieved1);
-
         // Test des ID's identiques
         assertEquals(retrieved1.getNumContrat(), assurance1.getNumContrat());
         assertEquals(retrieved2.getNumContrat(), assurance2.getNumContrat());
@@ -125,14 +120,10 @@ public class TestDaoAssurance {
         // Vérification de la mise à jour
         Assurance retrieved = assertDoesNotThrow(() -> daoAssurance.findById(new RequeteSelectAssuranceById(), "A1"));
 
-        // TODO magouille pour que ça marche
-        retrieved.setMontantQuotite(updatedAssurance.getMontantQuotite());
-
         assertEquals(updatedAssurance.getPrime(), retrieved.getPrime());
-        assertEquals(updatedAssurance.getMontantQuotite(), retrieved.getMontantQuotite());
-        assertEquals(updatedAssurance.getTotal(), retrieved.getTotal());
+        assertEquals(updatedAssurance.getPrime() * updatedAssurance.getQuotiteJurisprudence(), retrieved.getMontantQuotite());
+        assertEquals(updatedAssurance.getPrime() * updatedAssurance.getQuotiteJurisprudence() + updatedAssurance.getPrime(), retrieved.getTotal());
         assertEquals(updatedAssurance.getQuotiteJurisprudence(), retrieved.getQuotiteJurisprudence());
-
     }
 
     @Test

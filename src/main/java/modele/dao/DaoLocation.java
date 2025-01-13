@@ -24,7 +24,7 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La location ne peux pas être vide et doit exister dans la BD");
         }
     }
 
@@ -52,32 +52,25 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La location ne peux être vide et doit exister dans la BD");
         }
     }
 
     @Override
     protected Location creerInstance(ResultSet curseur) throws SQLException {
         try {
-            String ID = curseur.getString("IDContrat");
-            float Loyer = curseur.getFloat("LoyerTTC");
-            float Caution = curseur.getFloat("CautionTTC");
-            int IndiceInit = curseur.getInt("IndiceInitial");
-            String DateSignBail = String.valueOf(curseur.getString("DateSignatureBail"));
-            float ValeurProvInit = curseur.getFloat("ValeurProvisionInitiale");
-            String Statut = curseur.getString("StatutDuBail");
-
-            Bien bien = new DaoBien().findById(new RequeteSelectBien(), curseur.getString("IDBien"));
-
+            Bail bail = new DaoBail().findById(new RequeteSelectBailById(), curseur.getString("IDContrat"));
             String dateFinBail = String.valueOf(curseur.getString("DateFinBail"));
             String DateDernierLoyer = String.valueOf(curseur.getString("DernierLoyerPayer"));
             String paiementsAJour = String.valueOf(curseur.getString("PaiementsAJour"));
             float paiementAEffectuer = curseur.getFloat("PaiementsAEffectuer");
             Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataire(), curseur.getString("IDLocataire"));
-            Location location = new Location(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit,
-                    Statut, bien, dateFinBail, DateDernierLoyer, paiementAEffectuer, loc);
-            if (paiementsAJour.equals("O")) location.setPaiementAJour(true);
-            if (paiementsAJour.equals("N")) location.setPaiementAJour(false);
+
+            Location location = new Location(bail, dateFinBail, DateDernierLoyer, paiementAEffectuer, loc);
+
+            if (paiementsAJour.equals("O")) { location.setPaiementAJour(true); }
+            if (paiementsAJour.equals("N")) { location.setPaiementAJour(false); }
+
             return location;
         } catch (SQLException e) {
             e.printStackTrace();

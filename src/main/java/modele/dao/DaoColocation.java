@@ -65,14 +65,15 @@ public class DaoColocation extends DaoModele<Colocation> implements Dao<Colocati
             int IndiceInit = curseur.getInt("IndiceInitial");
             String DateSignatureBail = curseur.getDate("DateSignatureBail").toString();
             float ValeurProvisionInitiale = curseur.getFloat("ValeurProvisionInitiale");
-            String StatutBail = curseur.getString("StatutDuBail");
+            String bailActif = curseur.getString("bailActif");
+            boolean BailActifON = bailActif.equals("O");
 
             Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
 
             int nbColocActuel = curseur.getInt("nbActuelColocataire");
             int nbMaxColoc = curseur.getInt("NbMaxColocataire");
 
-            return new Colocation(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien, nbColocActuel, nbMaxColoc);
+            return new Colocation(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, BailActifON, bien, nbColocActuel, nbMaxColoc);
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
