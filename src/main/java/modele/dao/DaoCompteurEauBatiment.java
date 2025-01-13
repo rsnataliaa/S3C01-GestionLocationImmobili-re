@@ -70,6 +70,7 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
             ChargeBatiment chargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
             CompteurEauBatiment CptEauBat = new CompteurEauBatiment(Num, indice, MontantFacture, fixe, Date, numCompteurPrec, chargeBatiment);
             CptEauBat.setPartieVariable(variable);
+            CptEauBat.setCEBBatActifON(curseur.getString("CEBBatActifON").equals("O"));
             return CptEauBat;
         } catch (SQLException e) {
             e.printStackTrace();

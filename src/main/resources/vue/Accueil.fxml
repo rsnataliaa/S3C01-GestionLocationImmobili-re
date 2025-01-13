@@ -55,11 +55,11 @@
                         <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" valignment="CENTER" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button maxHeight="50.0" maxWidth="150.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-border-color: white; -fx-border-width: 2; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0;" text="Nouvelle Location" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
-                        <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="146.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouveau Logement" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.rowIndex="1" />
-                        <Button maxWidth="151.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="151.0" style="-fx-border-color: white; -fx-border-width: 2; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0;" text="Nouveau Locataire" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Button maxHeight="50.0" maxWidth="150.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0;" text="Nouveau Document" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                        <ImageView fitHeight="64.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                        <Button onAction="#openAjouterLocation" maxHeight="50.0" maxWidth="150.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-border-color: white; -fx-border-width: 2; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0;" text="Nouvelle Location" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                        <Button onAction="#openAjouterLogement" maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="146.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouveau Logement" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.rowIndex="1" />
+                        <Button onAction="#openAjouterLocataire" maxWidth="151.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="151.0" style="-fx-border-color: white; -fx-border-width: 2; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0;" text="Nouveau Locataire" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Button onAction="#openAjouterDocument" maxHeight="50.0" maxWidth="150.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0;" text="Nouveau Document" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        <ImageView onMouseClicked="#openAjouterLocation" fitHeight="64.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../images/Logement.png" />
                            </image>
@@ -67,7 +67,7 @@
                               <Insets bottom="15.0" right="10.0" />
                            </GridPane.margin>
                         </ImageView>
-                        <ImageView fitHeight="67.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
+                        <ImageView onMouseClicked="#openAjouterLogement" fitHeight="67.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1">
                            <image>
                               <Image url="@../images/Locataire.png" />
                            </image>
@@ -75,7 +75,7 @@
                               <Insets bottom="20.0" />
                            </GridPane.margin>
                         </ImageView>
-                        <ImageView fitHeight="82.0" fitWidth="61.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
+                        <ImageView onMouseClicked="#openAjouterLocataire" fitHeight="82.0" fitWidth="61.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2">
                            <image>
                               <Image url="@../images/Intervention.png" />
                            </image>
@@ -83,7 +83,7 @@
                               <Insets bottom="20.0" />
                            </GridPane.margin>
                         </ImageView>
-                        <ImageView fitHeight="67.0" fitWidth="61.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3">
+                        <ImageView onMouseClicked="#openAjouterDocument" fitHeight="67.0" fitWidth="61.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3">
                            <image>
                               <Image url="@../images/Document.png" />
                            </image>

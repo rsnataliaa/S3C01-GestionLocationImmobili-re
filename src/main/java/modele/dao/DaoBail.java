@@ -65,10 +65,11 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
             int IndiceInit = curseur.getInt("IndiceInitial");
             String DateSignatureBail = curseur.getDate("DateSignatureBail").toString();
             float ValeurProvisionInitiale = curseur.getFloat("ValeurProvisionInitiale");
-            String StatutBail = curseur.getString("StatutDuBail");
             Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
 
-            return new Bail(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, StatutBail, bien);
+            Bail bail = new Bail(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, bien);
+            bail.setBailActifON(curseur.getString("BailActifON").equals("O"));
+            return bail;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

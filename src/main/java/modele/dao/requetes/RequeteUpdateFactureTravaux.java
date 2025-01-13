@@ -11,7 +11,7 @@ public class RequeteUpdateFactureTravaux extends Requete<FactureTravaux> {
     @Override
     public String requete() {
         return "UPDATE SAE_FactureTravaux SET MontantTTC = ?, Entreprise = ?, NatureTravaux = ?, Reduction = ?, " +
-                "   MontantNonDeductible = ?, montantADeclarer = ?, DatePayement = ?, NumDevis = ?, IDBien = ?" +
+                "   MontantNonDeductible = ?, montantADeclarer = ?, DatePayement = ?, NumDevis = ?, TravauxActifON = ?, IDBien = ?" +
                 "   WHERE NumFacture = ?";
     }
 
@@ -33,8 +33,10 @@ public class RequeteUpdateFactureTravaux extends Requete<FactureTravaux> {
             }
             prSt.setDate(7, Date.valueOf(facture.getDatePaiement()));
             prSt.setString(8, facture.getDevis().getNumDevis());
-            prSt.setString(9, facture.getBien().getIDBien());
-            prSt.setString(10, facture.getNumFacture());
+            if (facture.getTravauxActifON()) prSt.setString(9, "O");
+            else prSt.setString(9, "N");
+            prSt.setString(10, facture.getBien().getIDBien());
+            prSt.setString(11, facture.getNumFacture());
         } catch (SQLException e) {
             e.printStackTrace();
         }

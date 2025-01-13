@@ -48,13 +48,13 @@ public class TestDaoCompteurEauBatiment {
             e.printStackTrace();
         }
 
-        chargeBatiment1 = new ChargeBatiment("CH001", "2025", "Mensuelle",
-                5000, 300.5f, 12.5f, "Trimestrielle",
-                "EnAttente", batiment1);
+        chargeBatiment1 = new ChargeBatiment("CH001", "2025", 1,
+                5000, 300.5f, 12.5f, 4
+                , batiment1);
 
-        chargeBatiment2 = new ChargeBatiment("CH002", "2024", "Bimestrielle",
-                4500, 250.75f, 15.0f, "Mensuelle",
-                "Terminee", batiment2);
+        chargeBatiment2 = new ChargeBatiment("CH002", "2024", 6,
+                4500, 250.75f, 15.0f, 12,
+                 batiment2);
 
         try {
             if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)

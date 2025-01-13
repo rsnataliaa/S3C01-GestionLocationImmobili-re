@@ -9,7 +9,7 @@ import java.sql.SQLException;
 public class RequeteCreateProvision extends Requete<modele.Provision> {
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Provision (ValeurProvision, DebutProvision,FinProvision, statutProvision, IDContrat, IDProvision)" +
+        return "INSERT INTO SAE_Provision (ValeurProvision, DebutProvision,FinProvision, ProvisionActifON, IDContrat, IDProvision)" +
                 "VALUES (?,?,?,?,?,?)";
     }
 
@@ -22,7 +22,8 @@ public class RequeteCreateProvision extends Requete<modele.Provision> {
             prSt.setFloat(1, provision.getValeurProvision());
             prSt.setDate(2, Date.valueOf(provision.getDebutProvision()));
             prSt.setDate(3, Date.valueOf(provision.getFinProvision()));
-            prSt.setString(4, provision.getStatut());
+            if (provision.getProvisionActifON()) prSt.setString(4, "O");
+            else prSt.setString(4, "N");
             prSt.setString(5, provision.getBail().getIDContrat());
             prSt.setString(6, provision.getIDProvision());
         } catch (SQLException e) {

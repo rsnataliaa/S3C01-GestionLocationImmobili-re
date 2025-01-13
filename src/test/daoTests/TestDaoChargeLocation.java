@@ -54,10 +54,10 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
 
-        chargeBatiment1 = new ChargeBatiment("CH001", "2025", "Mensuelle", 5000, 190.75f,
-                12.5f, "Trimestrielle", "EnAttente", batiment1);
-        chargeBatiment2 = new ChargeBatiment("CH002", "2024", "Annuelle", 2470, 57.45f,
-                7.0f, "Semestrielle", "Terminee", batiment2);
+        chargeBatiment1 = new ChargeBatiment("CH001", "2025", 12, 5000, 190.75f,
+                12.5f, 4, batiment1);
+        chargeBatiment2 = new ChargeBatiment("CH002", "2024", 1, 2470, 57.45f,
+                7.0f, 2, batiment2);
 
         try {
             if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)
@@ -80,8 +80,8 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
 
-        bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2020-01-01", 50.0f, "Loué", bien1);
-        bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2020-12-01", 75.0f, "Loué", bien2);
+        bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2020-01-01", 50.0f,  bien1);
+        bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2020-12-01", 75.0f,  bien2);
 
         try {
             if (daoBail.findById(new RequeteSelectBailById(), bail1.getIDContrat()) == null)
@@ -93,15 +93,13 @@ public class TestDaoChargeLocation {
         }
 
 
-        provision1 = new Provision("P1", 100F, "2024-12-01", "2027-12-20", "Active", bail1);
-        provision2 = new Provision("P2", 100F, "2024-12-01", "2027-12-20","Active", bail2);
+        provision1 = new Provision("P1", 100F, "2024-12-01", "2027-12-20",bail1);
+        provision2 = new Provision("P2", 100F, "2024-12-01", "2027-12-20",bail2);
         try {
             if (daoProvision.findById(new RequeteSelectProvisionById(), provision1.getIDProvision()) == null)
                 daoProvision.create(provision1);
             if (daoProvision.findById(new RequeteSelectProvisionById(), provision2.getIDProvision()) == null)
                 daoProvision.create(provision2);
-            System.out.println(provision1 + provision1.getBail().getIDContrat());
-            System.out.println(daoProvision.findById(new RequeteSelectProvisionById(), provision1.getIDProvision()) + daoProvision.findById(new RequeteSelectProvisionById(), provision1.getIDProvision()).getBail().getIDContrat());
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -111,9 +109,9 @@ public class TestDaoChargeLocation {
     @Order(1)
     public void testCreateMultipleChargeLocation() {
 
-        ChargeLocation chargeLocation1 = new ChargeLocation("CHL1", "2025-01-01", 0, 1254, 1185, "EnAttente", bail1, chargeBatiment1);
-        ChargeLocation chargeLocation2 = new ChargeLocation("CHL2", "2024-07-01", 6, 4582, 3785, "Terminee", bail2, chargeBatiment2);
-        ChargeLocation chargeLocation3 = new ChargeLocation("CHL3", "2024-12-01", 1, 123, 0, "EnAttente", bail2, chargeBatiment2);
+        ChargeLocation chargeLocation1 = new ChargeLocation("CHL1", "2025-01-01", 0, 1254, 1185, bail1, chargeBatiment1);
+        ChargeLocation chargeLocation2 = new ChargeLocation("CHL2", "2024-07-01", 6, 4582, 3785, bail2, chargeBatiment2);
+        ChargeLocation chargeLocation3 = new ChargeLocation("CHL3", "2024-12-01", 1, 123, 0, bail2, chargeBatiment2);
 
         // Test de l'insertion dans la BD
         assertDoesNotThrow(() -> daoChargeLocation.create(chargeLocation1));
@@ -130,33 +128,9 @@ public class TestDaoChargeLocation {
         assertNotNull(retrieved3);
 
         // Test des ID's identiques
-        assertEquals(retrieved1.getIDChargeLocation(), chargeLocation1.getIDChargeLocation());
-        assertEquals(retrieved2.getIDChargeLocation(), chargeLocation2.getIDChargeLocation());
-        assertEquals(retrieved3.getIDChargeLocation(), chargeLocation3.getIDChargeLocation());
-
-        // Test des dates de charges
-        assertEquals(retrieved1.getDateCharge(), chargeLocation1.getDateCharge());
-        assertEquals(retrieved2.getDateCharge(), chargeLocation2.getDateCharge());
-        assertEquals(retrieved3.getDateCharge(), chargeLocation3.getDateCharge());
-
-        // Test des nbMois
-        assertEquals(retrieved1.getNBMoisOccupation(), chargeLocation1.getNBMoisOccupation());
-        assertEquals(retrieved2.getNBMoisOccupation(), chargeLocation2.getNBMoisOccupation());
-        assertEquals(retrieved3.getNBMoisOccupation(), chargeLocation3.getNBMoisOccupation());
-
-        // Test des anciens et nouveaux indices
-        assertEquals(retrieved1.getAncienIndice(), chargeLocation1.getAncienIndice());
-        assertEquals(retrieved2.getAncienIndice(), chargeLocation2.getAncienIndice());
-        assertEquals(retrieved3.getAncienIndice(), chargeLocation3.getAncienIndice());
-
-        assertEquals(retrieved1.getNouvelIndice(), chargeLocation1.getNouvelIndice());
-        assertEquals(retrieved2.getNouvelIndice(), chargeLocation2.getNouvelIndice());
-        assertEquals(retrieved3.getNouvelIndice(), chargeLocation3.getNouvelIndice());
-
-        // Vérification des status
-        assertEquals(retrieved1.getStatutRegularisation(), chargeLocation1.getStatutRegularisation());
-        assertEquals(retrieved2.getStatutRegularisation(), chargeLocation2.getStatutRegularisation());
-        assertEquals(retrieved3.getStatutRegularisation(), chargeLocation3.getStatutRegularisation());
+        assertEquals(retrieved1, chargeLocation1);
+        assertEquals(retrieved2, chargeLocation2);
+        assertEquals(retrieved3, chargeLocation3);
     }
 
     @Test
@@ -170,7 +144,7 @@ public class TestDaoChargeLocation {
     @Test
     @Order(3)
     public void testUpdateChargeLocation() {
-        ChargeLocation updatedCHLocation = new ChargeLocation("CHL1", "2025-01-02", 1, 1254, 1185, "Terminee", bail1, chargeBatiment1);
+        ChargeLocation updatedCHLocation = new ChargeLocation("CHL1", "2025-01-02", 1, 1254, 1185, bail1, chargeBatiment1);
 
         // Mise à jour dans la BD de l'assurance ayant l'ID "CHL1"
         assertDoesNotThrow(() -> daoChargeLocation.update(updatedCHLocation));
@@ -178,18 +152,14 @@ public class TestDaoChargeLocation {
         // Vérification de la mise à jour
         ChargeLocation retrieved = assertDoesNotThrow(() -> daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL1"));
         assertNotNull(retrieved);
-        assertEquals(retrieved.getIDChargeLocation(), updatedCHLocation.getIDChargeLocation());
-        assertEquals(retrieved.getDateCharge(), updatedCHLocation.getDateCharge());
-        assertEquals(retrieved.getNBMoisOccupation(), updatedCHLocation.getNBMoisOccupation());
-        assertEquals(retrieved.getAncienIndice(), updatedCHLocation.getAncienIndice());
-        assertEquals(retrieved.getNouvelIndice(), updatedCHLocation.getNouvelIndice());
-        assertEquals(retrieved.getStatutRegularisation(), updatedCHLocation.getStatutRegularisation());
+        assertEquals(retrieved, updatedCHLocation);
+
     }
 
     @Test
     @Order(4)
     public void testDeleteChargeLocation() {
-        ChargeLocation chargeLocationToDelete = new ChargeLocation("CHL4", "2025-01-02", 1, 4955, 4651, "EnAttente", bail2, chargeBatiment1);
+        ChargeLocation chargeLocationToDelete = new ChargeLocation("CHL4", "2025-01-02", 1, 4955, 4651,  bail2, chargeBatiment1);
 
         // Ajout dans la BD
         try {
@@ -229,15 +199,27 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
         try {
-            if (provision1 != null) {
-                daoProvision.delete(provision1);
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
-            if (provision2 != null) {
-                daoProvision.delete(provision2);
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
+        try {
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
+            if (bien2 != null) {
+                daoBien.delete(bien2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
 
         try {
             if (bail1 != null) {
@@ -260,28 +242,18 @@ public class TestDaoChargeLocation {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         try {
-            if (bien1 != null) {
-                daoBien.delete(bien1);
+            if (provision1 != null) {
+                daoProvision.delete(provision1);
             }
-            if (bien2 != null) {
-                daoBien.delete(bien2);
+            if (provision2 != null) {
+                daoProvision.delete(provision2);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
-            }
-            if (batiment2 != null) {
-                daoBatiment.delete(batiment2);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+
 
 
     }

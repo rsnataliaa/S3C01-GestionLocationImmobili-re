@@ -57,19 +57,33 @@ public class Logement extends Bien {
     }
 
     public void setStringEquipements(String str) {
-        Map<String, List<String>> map = new HashMap<>();
-        String[] entries = str.split(";");
-        for (String entry : entries) {
-            if (!entry.isEmpty()) {
-                String[] keyValue = entry.split("=", 2);
-                String key = keyValue[0];
-                List<String> values = new ArrayList<>();
-                if (keyValue.length > 1 && !keyValue[1].isEmpty()) {
-                    values = Arrays.asList(keyValue[1].split(","));
+        if (str != null && !str.equals("")) {
+            Map<String, List<String>> map = new HashMap<>();
+            String[] entries = str.split(";");
+            for (String entry : entries) {
+                if (!entry.isEmpty()) {
+                    String[] keyValue = entry.split("=", 2);
+                    String key = keyValue[0];
+                    List<String> values = new ArrayList<>();
+                    if (keyValue.length > 1 && !keyValue[1].isEmpty()) {
+                        values = Arrays.asList(keyValue[1].split(","));
+                    }
+                    map.put(key, values);
                 }
-                map.put(key, values);
             }
+            this.Equipements = map;
         }
-        this.Equipements = map;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Logement logement = (Logement) o;
+        return NbPiece == logement.NbPiece && Objects.equals(Equipements, logement.Equipements);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(NbPiece, Equipements);
     }
 }

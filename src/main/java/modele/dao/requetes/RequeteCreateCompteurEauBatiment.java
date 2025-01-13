@@ -1,7 +1,6 @@
 package modele.dao.requetes;
 
 import modele.CompteurEauBatiment;
-import modele.CompteurEauBatiment;
 
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -11,8 +10,8 @@ public class RequeteCreateCompteurEauBatiment extends Requete<modele.CompteurEau
     @Override
     public String requete() {
         return "INSERT INTO SAE_CompteurEauBatiment (IndiceCompteur  , MONTANTFACTURE  , " +
-                "   PartieFixe  , partieVariable  , DateChargeEau  , numCompteurPrec  , IDChargeBatiment, NumCompteur )" +
-                "VALUES ( ?, ?, ?, ?, ?, ?, ?, ?)";
+                "   PartieFixe  , partieVariable  , DateChargeEau  , numCompteurPrec  , CEBBatActifON, IDChargeBatiment, NumCompteur )" +
+                "VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -30,13 +29,15 @@ public class RequeteCreateCompteurEauBatiment extends Requete<modele.CompteurEau
                 ps.setFloat(4, compteur.getPartieVariable());
             }
             ps.setDate(5, Date.valueOf(compteur.getDateChargeEau()));
-            if (compteur.getIDCompteurEauPrec() == null) {
+            if (compteur.getnumCompteurEauPrec() == null) {
                 ps.setNull(6, java.sql.Types.VARCHAR);
             } else {
-                ps.setString(6, compteur.getIDCompteurEauPrec());
+                ps.setString(6, compteur.getnumCompteurEauPrec());
             }
-            ps.setString(7, compteur.getChargeBatiment().getIDChargeBatiment());
-            ps.setString(8, compteur.getNumCompteur());
+            if (compteur.getCEBBatActifON()) ps.setString(7, "O");
+            else ps.setString(7, "N");
+            ps.setString(8, compteur.getChargeBatiment().getIDChargeBatiment());
+            ps.setString(9, compteur.getNumCompteur());
         } catch (SQLException e) {
             e.printStackTrace();
         }

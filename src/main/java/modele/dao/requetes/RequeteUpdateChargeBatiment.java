@@ -14,7 +14,7 @@ public class RequeteUpdateChargeBatiment extends Requete<ChargeBatiment> {
                 "SET \n" +
                 "    AnneeCharge = ?, FrequenceChargeElec = ?, TotalDesCotisations_TF = ?, \n" +
                 "    OrdureMenagere = ?, Pourcentage = ?, FrequenceChargeEau = ?, \n" +
-                "    StatutRegularisationBatiment = ?, IDBatiment = ?\n" +
+                "    CBActifON = ?, IDBatiment = ?\n" +
                 "WHERE IDChargeBatiment = ?\n";
     }
 
@@ -25,12 +25,13 @@ public class RequeteUpdateChargeBatiment extends Requete<ChargeBatiment> {
         }
         try {
             prSt.setString(1, chargeBatiment.getAnneeCharge());
-            prSt.setString(2, chargeBatiment.getFrequenceChargeElec());
+            prSt.setInt(2, chargeBatiment.getFrequenceChargeElec());
             prSt.setInt(3, chargeBatiment.getTotalCotisationTaxeFonciere());
             prSt.setFloat(4, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(5, chargeBatiment.getPourcentage());
-            prSt.setString(6, chargeBatiment.getFrequenceChargeEau());
-            prSt.setString(7, chargeBatiment.getStatutRegularisationBatiment());
+            prSt.setInt(6, chargeBatiment.getFrequenceChargeEau());
+            if (chargeBatiment.getCBActifON()) prSt.setString(7, "O");
+            else prSt.setString(7, "N");
             prSt.setString(8, chargeBatiment.getBatiment().getIDBatiment());
             prSt.setString(9, chargeBatiment.getIDChargeBatiment());
         } catch (SQLException e) {

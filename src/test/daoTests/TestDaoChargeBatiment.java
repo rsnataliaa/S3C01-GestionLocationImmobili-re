@@ -49,36 +49,33 @@ public class TestDaoChargeBatiment {
         ChargeBatiment charge1 = new ChargeBatiment(
                 "CH001",               // iDChargeBatiment
                 "2025",                // anneeCharge
-                "Mensuelle",           // frequenceChargeElec
+                12,           // frequenceChargeElec
                 5000,                  // totalCotisationTaxeFonciere
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                "Trimestrielle",       // frequenceChargeEau
-                "EnAttente",            // statutRegularisationBatiment
+                4,       // frequenceChargeEau,
                 batiment1                   // Batiment
         );
 
         ChargeBatiment charge2 = new ChargeBatiment(
                 "CH002",               // iDChargeBatiment
                 "2024",                // anneeCharge
-                "Bimestrielle",        // frequenceChargeElec
+                6,        // frequenceChargeElec
                 4500,                  // totalCotisationTaxeFonciere
                 250.75f,               // montantOrdureMenagere
                 15.0f,                 // pourcentage
-                "Mensuelle",           // frequenceChargeEau
-                "Terminee",           // statutRegularisationBatiment
+                12,           // frequenceChargeEau
                 batiment2                   // Batiment
         );
 
         ChargeBatiment charge3 = new ChargeBatiment(
                 "CH003",               // iDChargeBatiment
                 "2023",                // anneeCharge
-                "Trimestrielle",       // frequenceChargeElec
+                4,       // frequenceChargeElec
                 6000,                  // totalCotisationTaxeFonciere
                 400.0f,                // montantOrdureMenagere
                 10.0f,                 // pourcentage
-                "Annuelle",              // frequenceChargeEau
-                "EnAttente",       // statutRegularisationBatiment
+                1,              // frequenceChargeEau
                 batiment1                   // Batiment
         );
 
@@ -114,12 +111,11 @@ public class TestDaoChargeBatiment {
         ChargeBatiment charge1 = new ChargeBatiment(
                 "CH001",               // iDChargeBatiment
                 "2025",                // anneeCharge
-                "Mensuelle",           // frequenceChargeElec
+                12,           // frequenceChargeElec
                 5000,                  // totalCotisationTaxeFonciere
                 190.75F,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                "Trimestrielle",       // frequenceChargeEau
-                "EnAttente",            // statutRegularisationBatiment
+                4,       // frequenceChargeEau
                 batiment1                   // Batiment
         );
         // Mise à jour dans la BD de l'assurance à l'id "A1"
@@ -138,12 +134,11 @@ public class TestDaoChargeBatiment {
         ChargeBatiment chargeToDelete = new ChargeBatiment(
                 "CH004",               // iDChargeBatiment
                 "2025",                // anneeCharge
-                "Mensuelle",           // frequenceChargeElec
+                12,           // frequenceChargeElec
                 5000,                  // totalCotisationTaxeFonciere
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                "Trimestrielle",       // frequenceChargeEau
-                "Terminee",            // statutRegularisationBatiment
+                4,       // frequenceChargeEau
                 batiment1                   // Batiment
         );
         // Ajout de l'assurance dans la BD

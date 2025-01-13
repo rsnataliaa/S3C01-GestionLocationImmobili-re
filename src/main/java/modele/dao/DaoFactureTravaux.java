@@ -70,7 +70,7 @@ public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<
 
             FactureTravaux FT = new FactureTravaux(Num, Montant, NatureTravaux, MontantNonDeductible, Reduction, DatePaiement, devis, bien);
             FT.setMontantADeclarer(curseur.getFloat("montantADeclarer"));
-
+            FT.setTravauxActifON(curseur.getString("TravauxActifON").equals("O"));
             return FT;
         } catch (SQLException e) {
             e.printStackTrace();

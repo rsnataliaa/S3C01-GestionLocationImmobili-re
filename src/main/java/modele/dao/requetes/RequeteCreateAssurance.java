@@ -11,8 +11,8 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
     @Override
     public String requete() {
         return "INSERT INTO SAE_ASSURANCE (numContrat, Prime, quotiteJurisprudence, montantQuotite, total, " +
-                "augmentationTotal, DateAssurance, IDProtectionJuridique, IDBatiment, numContratPrec) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "augmentationTotal, DateAssurance, IDProtectionJuridique, IDBatiment, numContratPrec, AssuranceActifON) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -47,6 +47,8 @@ public class RequeteCreateAssurance extends Requete<Assurance> {
             } else {
                 prSt.setString(10, assurance.getAssurancePrec().getNumContrat());
             }
+            if (assurance.getAssuranceActifON()) prSt.setString(11, "O");
+            else prSt.setString(11, "N");
         } catch (SQLException e) {
             e.printStackTrace();
         }
