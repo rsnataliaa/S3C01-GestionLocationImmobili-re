@@ -17,52 +17,14 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
    <left>
-      <BorderPane prefHeight="777.0" prefWidth="206.0" style="-fx-border-color: black; -fx-border-style: hidden solid hidden hidden;" BorderPane.alignment="CENTER">
-         <top>
-            <ImageView fitHeight="95.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
-               <image>
-                  <Image url="@../Images/maison.png" />
-               </image>
-               <BorderPane.margin>
-                  <Insets top="10.0" />
-               </BorderPane.margin>
-            </ImageView>
-         </top>
-         <center>
-            <GridPane BorderPane.alignment="CENTER">
-               <columnConstraints>
-                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-               </rowConstraints>
-               <children>
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Logements" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="1" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Archives" GridPane.rowIndex="4" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="3" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locations" GridPane.rowIndex="2" />
-               </children>
-               <padding>
-                  <Insets bottom="50.0" top="50.0" />
-               </padding>
-            </GridPane>
-         </center>
-         <padding>
-            <Insets top="35.0" />
-         </padding>
-      </BorderPane>
+      <fx:include source="../Menu.fxml"/>
    </left>
    <center>
       <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <top>
-            <Label alignment="CENTER" text="Charges de la Location" BorderPane.alignment="CENTER">
+            <Label alignment="CENTER" text="Liste des Assurances" BorderPane.alignment="CENTER">
                <font>
                   <Font name="System Bold" size="26.0" />
                </font>
