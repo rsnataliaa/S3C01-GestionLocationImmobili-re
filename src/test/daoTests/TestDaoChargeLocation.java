@@ -58,9 +58,9 @@ public class TestDaoChargeLocation {
         }
 
         chargeBatiment1 = new ChargeBatiment("CH001", "2025", 12, 5000, 190.75f,
-                12.5f, 4, "EnAttente", batiment1);
+                12.5f, 4, false, batiment1);
         chargeBatiment2 = new ChargeBatiment("CH002", "2024", 1, 2470, 57.45f,
-                7.0f, 2, "Terminee", batiment2);
+                7.0f, 2, false, batiment2);
 
         try {
             if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001") == null) {

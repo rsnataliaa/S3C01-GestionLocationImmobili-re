@@ -18,14 +18,14 @@ public class ChargeBatiment {
     private Float eauTotalFacture;
     private Float eauMontantBaseCompteur;
     private Float eauPrixMoyenConsommation;
-    private String StatutRegularisationBatiment;
+    private boolean CBActifON;
 
     private Batiment Batiment;
 
 
     public ChargeBatiment(String iDChargeBatiment, String anneeCharge, int frequenceChargeElec,
                           Integer totalCotisationTaxeFonciere, Float montantOrdureMenagere, Float pourcentage,
-                          int frequenceChargeEau, String statutRegularisationBatiment, Batiment Batiment) {
+                          int frequenceChargeEau, boolean statut, Batiment Batiment) {
         this.IDChargeBatiment = iDChargeBatiment;
         this.AnneeCharge = anneeCharge;
         this.FrequenceChargeElec = frequenceChargeElec;
@@ -40,7 +40,7 @@ public class ChargeBatiment {
         this.eauTotalFacture = null;
         this.eauMontantBaseCompteur = null;
         this.eauPrixMoyenConsommation = null;
-        this.StatutRegularisationBatiment = statutRegularisationBatiment;
+        this.CBActifON = statut;
         this.Batiment = Batiment;
     }
 
@@ -100,8 +100,8 @@ public class ChargeBatiment {
         return this.eauPrixMoyenConsommation;
     }
 
-    public String getStatutRegularisationBatiment() {
-        return this.StatutRegularisationBatiment;
+    public boolean getCBActifON() {
+        return this.CBActifON;
     }
 
     public Batiment getBatiment() {
@@ -137,22 +137,23 @@ public class ChargeBatiment {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (!(o instanceof ChargeBatiment that)) return false;
-        return Objects.equals(this.IDChargeBatiment, that.IDChargeBatiment) &&
-                Objects.equals(this.AnneeCharge, that.AnneeCharge) &&
-                Objects.equals(this.FrequenceChargeElec, that.FrequenceChargeElec) &&
-                Objects.equals(this.TotalCotisationTaxeFonciere, that.TotalCotisationTaxeFonciere) &&
-                Objects.equals(this.MontantOrdureMenagere, that.MontantOrdureMenagere) &&
-                Objects.equals(this.Pourcentage, that.Pourcentage) &&
-                Objects.equals(this.FrequenceChargeEau, that.FrequenceChargeEau) &&
-                Objects.equals(this.StatutRegularisationBatiment, that.StatutRegularisationBatiment) &&
-                Objects.equals(this.Batiment, that.Batiment);
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        ChargeBatiment that = (ChargeBatiment) o;
+        return FrequenceChargeElec == that.FrequenceChargeElec &&
+                FrequenceChargeEau == that.FrequenceChargeEau &&
+                Objects.equals(IDChargeBatiment, that.IDChargeBatiment) &&
+                Objects.equals(AnneeCharge, that.AnneeCharge) &&
+                Objects.equals(TotalCotisationTaxeFonciere, that.TotalCotisationTaxeFonciere) &&
+                Objects.equals(MontantOrdureMenagere, that.MontantOrdureMenagere) &&
+                Objects.equals(Pourcentage, that.Pourcentage) &&
+                Batiment.equals(that.Batiment);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.IDChargeBatiment, this.AnneeCharge, this.FrequenceChargeElec, this.MontantElectricite, this.TotalCotisationTaxeFonciere, this.MontantOrdureMenagere, this.MontantADeclarer, this.Pourcentage, this.MontantEntretien, this.FrequenceChargeEau, this.eauConsommation, this.eauTotalFacture, this.eauMontantBaseCompteur, this.eauPrixMoyenConsommation, this.StatutRegularisationBatiment, this.Batiment);
+        return Objects.hash(IDChargeBatiment, AnneeCharge, FrequenceChargeElec, TotalCotisationTaxeFonciere,
+                MontantOrdureMenagere, Pourcentage, FrequenceChargeEau, CBActifON, Batiment);
     }
 
     @Override
@@ -172,8 +173,8 @@ public class ChargeBatiment {
                 ", eauTotalFacture=" + eauTotalFacture +
                 ", eauMontantBaseCompteur=" + eauMontantBaseCompteur +
                 ", eauPrixMoyenConsommation=" + eauPrixMoyenConsommation +
-                ", StatutRegularisationBatiment='" + StatutRegularisationBatiment + '\'' +
-                ", Batiment=" + Batiment +
+                ", Statut actif ? ='" + CBActifON + '\'' +
+                ", Batiment=" + Batiment.toString() +
                 '}';
     }
 }

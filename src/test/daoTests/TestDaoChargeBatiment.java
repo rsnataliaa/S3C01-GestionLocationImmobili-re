@@ -55,7 +55,7 @@ public class TestDaoChargeBatiment {
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
                 4,       // frequenceChargeEau
-                "EnAttente",            // statutRegularisationBatiment
+                false,            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
 
@@ -67,7 +67,7 @@ public class TestDaoChargeBatiment {
                 250.75f,               // montantOrdureMenagere
                 15.0f,                 // pourcentage
                 12,           // frequenceChargeEau
-                "Terminee",           // statutRegularisationBatiment
+                true,           // statutRegularisationBatiment
                 batiment2                   // Batiment
         );
 
@@ -79,7 +79,7 @@ public class TestDaoChargeBatiment {
                 400.0f,                // montantOrdureMenagere
                 10.0f,                 // pourcentage
                 1,              // frequenceChargeEau
-                "EnAttente",       // statutRegularisationBatiment
+                false,       // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
 
@@ -95,10 +95,9 @@ public class TestDaoChargeBatiment {
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
 
-        assertEquals(charge1,retrieved1);
-        assertEquals(charge2,retrieved2);
-        assertEquals(charge3,retrieved3);
-
+        assertTrue(charge1.equals(retrieved1));
+        assertTrue(charge2.equals(retrieved2));
+        assertTrue(charge3.equals(retrieved3));
     }
 
     @Test
@@ -120,7 +119,7 @@ public class TestDaoChargeBatiment {
                 190.75F,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
                 4,       // frequenceChargeEau
-                "EnAttente",            // statutRegularisationBatiment
+                false,            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
         // Mise à jour dans la BD de l'assurance à l'id "A1"
@@ -144,7 +143,7 @@ public class TestDaoChargeBatiment {
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
                 4,       // frequenceChargeEau
-                "Terminee",            // statutRegularisationBatiment
+                true,            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
         // Ajout de l'assurance dans la BD

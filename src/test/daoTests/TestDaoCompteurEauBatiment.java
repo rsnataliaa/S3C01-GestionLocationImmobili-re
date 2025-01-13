@@ -51,11 +51,11 @@ public class TestDaoCompteurEauBatiment {
 
         chargeBatiment1 = new ChargeBatiment("CH001", "2025", 12,
                 5000, 300.5f, 12.5f, 4,
-                "EnAttente", batiment1);
+                false, batiment1);
 
         chargeBatiment2 = new ChargeBatiment("CH002", "2024", 2,
                 4500, 250.75f, 15.0f, 1,
-                "Terminee", batiment2);
+                true, batiment2);
 
         try {
             if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001") == null) {
