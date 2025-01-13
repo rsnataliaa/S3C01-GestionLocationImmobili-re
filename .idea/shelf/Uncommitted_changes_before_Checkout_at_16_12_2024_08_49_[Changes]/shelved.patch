@@ -1,0 +1,49 @@
+Index: S3C01 - Java/src/modele/Logement.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package modele;\r\n\r\nimport java.util.HashMap;\r\nimport java.util.Map;\r\n\r\npublic class Logement extends Bien {\r\n\r\n    private int NbPiece;\r\n    private Map<String, String> Equipements;\r\n    private String Etage;\r\n\r\n    public Logement(String ID, String NumFiscal, float Surface, String Statut, Batiment Bat, String IDBienAssocie,\r\n                    int nbPiece, String etage) {\r\n        super(ID, NumFiscal, Surface, Statut, Bat, IDBienAssocie);\r\n        this.NbPiece = nbPiece;\r\n        this.Equipements = new HashMap<>();\r\n        this.Etage = etage;\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/S3C01 - Java/src/modele/Logement.java b/S3C01 - Java/src/modele/Logement.java
+--- a/S3C01 - Java/src/modele/Logement.java	(revision 902042b8f497cabc93f9095e489b2424c6a6b43b)
++++ b/S3C01 - Java/src/modele/Logement.java	(date 1734335187092)
+@@ -1,19 +1,31 @@
+ package modele;
+ 
++import java.util.ArrayList;
+ import java.util.HashMap;
++import java.util.List;
+ import java.util.Map;
+ 
+-public class Logement extends Bien {
++public class Logement extends Bien{
+ 
+     private int NbPiece;
+-    private Map<String, String> Equipements;
++    private Map<String, List<String>> Equipements;
+     private String Etage;
+ 
+-    public Logement(String ID, String NumFiscal, float Surface, String Statut, Batiment Bat, String IDBienAssocie,
+-                    int nbPiece, String etage) {
+-        super(ID, NumFiscal, Surface, Statut, Bat, IDBienAssocie);
++    public Logement(String ID, String NumFiscal, float Surface, String Statut, Batiment Bat, String IDBienAssocié, int nbPiece, String etage) {
++        super(ID, NumFiscal, Surface, Statut, Bat, IDBienAssocié);
+         this.NbPiece = nbPiece;
+-        this.Equipements = new HashMap<>();
+-        this.Etage = etage;
++        this.Equipements = new HashMap<String, List<String>>(){};
++    }
++
++    public void setEquipement(String pièce, String equipement) {
++        for (String key : this.Equipements.keySet()) {
++            if (key = pièce) {
++                this.Equipements.put(pièce,this.Equipements.get(pièce).add(equipement));
++                return;
++            }
++        }
++        List<String> list = new ArrayList<String>();
++        list.add(equipement);
++        this.Equipements.put(pièce, list);
+     }
+ }

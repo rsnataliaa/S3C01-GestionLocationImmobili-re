@@ -1,0 +1,5 @@
+INDEX VERSION 1.134+C:\Users\MICHELON Scott\Documents\Superieur\BUT Informatique 2A\S3.C.01 - Création et exploitation d’une base de données\Code\s3c01\.metadata\.plugins\org.eclipse.jdt.core
+961732893.index
+1865797976.index
+1925507087.index
+1070650619.index
