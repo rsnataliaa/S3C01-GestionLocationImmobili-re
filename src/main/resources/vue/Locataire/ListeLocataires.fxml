@@ -42,7 +42,7 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Logements" />
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Biens" />
                   <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="1" />
                   <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Archives" GridPane.rowIndex="4" />
                   <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="3" />

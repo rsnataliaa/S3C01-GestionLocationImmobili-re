@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ListeBienController">
    <left>
       <BorderPane prefHeight="777.0" prefWidth="206.0" style="-fx-border-color: black; -fx-border-style: hidden solid hidden hidden;" BorderPane.alignment="CENTER">
          <top>
@@ -43,11 +43,11 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Logements" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="1" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Archives" GridPane.rowIndex="4" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="3" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locations" GridPane.rowIndex="2" />
+                  <Button onAction="#openLogements" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Logements" />
+                  <Button onAction="#openLogements" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="1" />
+                  <Button  onAction="#open" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Archives" GridPane.rowIndex="4" />
+                  <Button onAction="#openFiscalite" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="3" />
+                  <Button onAction="#openLocations" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locations" GridPane.rowIndex="2" />
                </children>
                <padding>
                   <Insets bottom="50.0" top="50.0" />

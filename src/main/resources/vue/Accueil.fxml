@@ -190,7 +190,7 @@
          <children>
             <BorderPane prefHeight="777.0" prefWidth="206.0" style="-fx-border-color: black; -fx-border-style: hidden solid hidden hidden;">
                <top>
-                  <ImageView fitHeight="95.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER" onMouseClicked="#openAccueil">
+                  <ImageView fitHeight="95.0" fitWidth="119.0" onMouseClicked="#openAccueil" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                      <image>
                         <Image url="@../Images/maison.png" />
                      </image>
@@ -211,13 +211,15 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button onAction="#openLogements" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Logements" GridPane.rowIndex="1"  />
-                        <Button onAction="#openLocataires" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="2" />
-                        <Button onAction="#openBatiments" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Bâtiments" GridPane.rowIndex="5" />
-                        <Button onAction="#openFiscalite" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="4" />
-                        <Button onAction="#openLocations" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locations" GridPane.rowIndex="3" />
+                        <Button mnemonicParsing="false" onAction="#openLogements" prefHeight="48.0" prefWidth="114.0" text="Logements" GridPane.rowIndex="1" />
+                        <Button mnemonicParsing="false" onAction="#openLocataires" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="2" />
+                        <Button mnemonicParsing="false" onAction="#openDocuments" prefHeight="48.0" prefWidth="114.0" text="Documents" GridPane.rowIndex="6"/>
+                        <Button mnemonicParsing="false" onAction="#openFiscalite" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="5" />
+                        <Button mnemonicParsing="false" onAction="#openLocations" prefHeight="48.0" prefWidth="114.0" text="Locations" GridPane.rowIndex="3" />
+                        <Button mnemonicParsing="false" onAction="#openBatiments" prefHeight="48.0" prefWidth="114.0" text="Batiments" GridPane.rowIndex="4" />
                      </children>
                      <padding>
                         <Insets bottom="50.0" top="50.0" />

@@ -18,7 +18,7 @@ public class AccueilController {
     }
 
     public void openBatiments(ActionEvent event) {
-        SceneManager.switchScene("Location/ListeLocation.fxml");
+        SceneManager.switchScene("Batîment/ListeBatiment.fxml");
     }
 
     public void openFiscalite(ActionEvent event) {
@@ -26,6 +26,10 @@ public class AccueilController {
     }
 
     public void openLocations(ActionEvent event) {
-        SceneManager.switchScene("Locataire/ListeDocument.fxml");
+        SceneManager.switchScene("Location/ListeLocation.fxml");
+    }
+
+    public void openDocuments(ActionEvent event) {
+        SceneManager.switchScene("Locataire/ListeDocuments.fxml");
     }
 }
