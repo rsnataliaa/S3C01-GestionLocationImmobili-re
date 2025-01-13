@@ -1,0 +1,26 @@
+package modele.dao.requetes;
+
+import modele.Garage;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class RequeteDeleteGarageByID extends Requete<Garage> {
+
+    @Override
+    public String requete() {
+        return "DELETE FROM SAE_Garage WHERE IDBien = ?";
+    }
+
+    @Override
+    public void parametres(PreparedStatement prSt, Garage garage) {
+        if (garage == null) {
+            throw new IllegalArgumentException("Le garage ne peux être vide");
+        }
+        try {
+            prSt.setString(1, garage.getIDBien());
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
