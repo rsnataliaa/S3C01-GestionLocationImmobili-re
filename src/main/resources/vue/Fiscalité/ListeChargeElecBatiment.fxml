@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <BorderPane prefHeight="777.0" prefWidth="206.0" style="-fx-border-color: black; -fx-border-style: hidden solid hidden hidden;" BorderPane.alignment="CENTER">
+         <top>
+            <ImageView fitHeight="95.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+               <image>
+                  <Image url="@../Images/maison.png" />
+               </image>
+               <BorderPane.margin>
+                  <Insets top="10.0" />
+               </BorderPane.margin>
+            </ImageView>
+         </top>
+         <center>
+            <GridPane BorderPane.alignment="CENTER">
+               <columnConstraints>
+                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Logements" />
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locataires" GridPane.rowIndex="1" />
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Archives" GridPane.rowIndex="4" />
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Fiscalité" GridPane.rowIndex="3" />
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Locations" GridPane.rowIndex="2" />
+               </children>
+               <padding>
+                  <Insets bottom="50.0" top="50.0" />
+               </padding>
+            </GridPane>
+         </center>
+         <padding>
+            <Insets top="35.0" />
+         </padding>
+      </BorderPane>
+   </left>
+   <center>
+      <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <top>
+            <Label alignment="CENTER" text="Charges d'éléctricité du Bâtiment" BorderPane.alignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="26.0" />
+               </font>
+               <padding>
+                  <Insets top="30.0" />
+               </padding>
+            </Label>
+         </top>
+         <center>
+            <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <top>
+                  <ButtonBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <buttons>
+                        <Pane prefHeight="40.0" prefWidth="496.0">
+                           <children>
+                              <TextField layoutX="-5.0" layoutY="5.0" prefHeight="31.0" prefWidth="389.0" />
+                           </children>
+                        </Pane>
+                        <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
+                           <children>
+                              <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="114.0" text="Le bâtiment" />
+                              <Button mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
+                           </children>
+                        </HBox>
+                     </buttons>
+                  </ButtonBar>
+               </top>
+               <center>
+                  <TableView prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <columns>
+                        <TableColumn prefWidth="75.0" text="C1" />
+                        <TableColumn prefWidth="75.0" text="C2" />
+                     </columns>
+                     <BorderPane.margin>
+                        <Insets />
+                     </BorderPane.margin>
+                  </TableView>
+               </center>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" />
+               </padding>
+            </BorderPane>
+         </center>
+      </BorderPane>
+   </center>
+</BorderPane>

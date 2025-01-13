@@ -9,4 +9,8 @@ module com.s.demo {
 
     opens vue to javafx.fxml;
     exports vue;
+    exports utils;
+    opens utils to javafx.fxml;
+    exports controller;
+    opens controller to javafx.fxml;
 }
