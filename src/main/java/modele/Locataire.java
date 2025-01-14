@@ -130,4 +130,21 @@ public class Locataire {
     public int hashCode() {
         return Objects.hash(IDLocataire, Nom, Prenom, Adresse, CodePostal, Ville, DateNaissance, NumTelephone, Email, LieuNaissance, Civilite);
     }
+
+    @Override
+    public String toString() {
+        return "Locataire{" +
+                "IDLocataire='" + IDLocataire + '\'' +
+                ", Nom='" + Nom + '\'' +
+                ", Prenom='" + Prenom + '\'' +
+                ", Adresse='" + Adresse + '\'' +
+                ", CodePostal='" + CodePostal + '\'' +
+                ", Ville='" + Ville + '\'' +
+                ", DateNaissance='" + DateNaissance + '\'' +
+                ", NumTelephone='" + NumTelephone + '\'' +
+                ", Email='" + Email + '\'' +
+                ", LieuNaissance='" + LieuNaissance + '\'' +
+                ", Civilite='" + Civilite + '\'' +
+                '}';
+    }
 }

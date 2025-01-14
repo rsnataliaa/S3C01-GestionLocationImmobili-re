@@ -64,12 +64,12 @@ public class DaoChargeLocation extends DaoModele<ChargeLocation> implements Dao<
             int nbMois = curseur.getInt("NbMoisOccupation");
             int nouvelIndice = curseur.getInt("NouvelIndice");
             int ancienIndice = curseur.getInt("AncienIndice");
-            String statutRegularisation = curseur.getString("StatutRegularisationLocation");
             Bail bail = new DaoBail().findById(new RequeteSelectBailById(), curseur.getString("IDContrat"));
             ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
 
-            ChargeLocation chargeLoc = new ChargeLocation(iDChargeLocation, dateCharge, nbMois, nouvelIndice, ancienIndice, statutRegularisation, bail, ChargeBatiment);
+            ChargeLocation chargeLoc = new ChargeLocation(iDChargeLocation, dateCharge, nbMois, nouvelIndice, ancienIndice, bail, ChargeBatiment);
 
+            chargeLoc.setCLActifON(curseur.getString("CLActifON").equals("O"));
             chargeLoc.setConsommation(curseur.getFloat("consommation"));
             chargeLoc.setPrixConso(curseur.getFloat("prixConso"));
             chargeLoc.setLocationEau(curseur.getFloat("locationEau"));

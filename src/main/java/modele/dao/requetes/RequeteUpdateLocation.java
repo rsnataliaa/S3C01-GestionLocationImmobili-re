@@ -10,8 +10,8 @@ import java.sql.SQLException;
 public class RequeteUpdateLocation extends Requete<modele.Location> {
     @Override
     public String requete() {
-        return "UPDATE SAE_Location SET DateFinBail = ?, DernierLoyerPayer = ?, PaiementsAEffectuer = ?, paiementsAJour = ?, " +
-                "   IDLocataire = ? WHERE IDContrat = ?";
+        return "UPDATE SAE_Location SET DateFinBail = ?,DernierLoyerPayer = ?,PaiementsAEffectuer = ?," +
+                "paiementsAJour = ?,IDLocataire = ? WHERE IDContrat = ?";
     }
 
     @Override
@@ -23,14 +23,10 @@ public class RequeteUpdateLocation extends Requete<modele.Location> {
             prSt.setDate(1, Date.valueOf(location.getDateFinBail()));
             prSt.setDate(2, Date.valueOf(location.getDateDernierLoyer()));
             prSt.setFloat(3, location.getPaiementAEffectuer());
-            if (location.getPaiementAJour() == null) {
-                prSt.setNull(4, java.sql.Types.CHAR);
+            if (location.getPaiementAJour()) {
+                prSt.setString(4, "O");
             } else {
-                if (location.getPaiementAJour()) {
-                    prSt.setString(4, "O");
-                } else {
-                    prSt.setString(4, "N");
-                }
+                prSt.setString(4, "N");
             }
             prSt.setString(5, location.getLocataire().getIDLocataire());
             prSt.setString(6, location.getIDContrat());

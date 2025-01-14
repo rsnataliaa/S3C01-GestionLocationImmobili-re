@@ -12,12 +12,12 @@ public class RequeteDeleteLocationByID extends Requete<modele.Location> {
     }
 
     @Override
-    public void parametres(PreparedStatement prSt, Location location) {
-        if (location == null) {
-            throw new IllegalArgumentException("La location ne peux être vide");
+    public void parametres(PreparedStatement prSt, Location loc) {
+        if (loc == null) {
+            throw new IllegalArgumentException("Un identifiant est nécessaire pour exécuter la requête.");
         }
         try {
-            prSt.setString(1, location.getIDContrat());
+            prSt.setString(1, loc.getIDContrat());
         } catch (SQLException e) {
             e.printStackTrace();
         }

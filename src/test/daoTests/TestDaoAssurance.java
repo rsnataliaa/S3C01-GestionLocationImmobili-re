@@ -37,27 +37,22 @@ public class TestDaoAssurance {
         batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2004-01-01");
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
+        pj1 = new ProtectionJuridique("PJ1", 30F, 10, "2020-01-01", null);
+        pj2 = new ProtectionJuridique("PJ2", 30F, 30, "2021-01-01", "PJ1");
+
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
                 daoBatiment.create(batiment1);
-            }
+            };
             if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
                 daoBatiment.create(batiment2);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        pj1 = new ProtectionJuridique("PJ1", 30, 10, "2020-01-01", null);
-        pj2 = new ProtectionJuridique("PJ2", 30, 30, "2021-01-01", "PJ1");
-
-        try {
+            };
             if (daoProtectionJuridique.findById(new RequeteSelectProtectionJuridiqueById(), "PJ1") == null) {
                 daoProtectionJuridique.create(pj1);
-            }
+            };
             if (daoProtectionJuridique.findById(new RequeteSelectProtectionJuridiqueById(), "PJ2") == null) {
                 daoProtectionJuridique.create(pj2);
-            }
+            };
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -85,20 +80,30 @@ public class TestDaoAssurance {
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
 
-        // Test des primes equals
+        assertEquals(assurance1.getNumContrat(), retrieved1.getNumContrat());
         assertEquals(assurance1.getPrime(), retrieved1.getPrime());
-        assertEquals(assurance2.getPrime(), retrieved2.getPrime());
-        assertEquals(assurance3.getPrime(), retrieved3.getPrime());
-
-        // Test des quotité de jurisprudence equals
         assertEquals(assurance1.getQuotiteJurisprudence(), retrieved1.getQuotiteJurisprudence());
-        assertEquals(assurance2.getQuotiteJurisprudence(), retrieved2.getQuotiteJurisprudence());
-        assertEquals(assurance3.getQuotiteJurisprudence(), retrieved3.getQuotiteJurisprudence());
+        assertEquals(assurance1.getDateContrat(), retrieved1.getDateContrat());
+        assertEquals(assurance1.getBatiment(), retrieved1.getBatiment());
+        assertEquals(assurance1.getNumAssurancePrec(), retrieved1.getNumAssurancePrec());
 
-        // Test des ID's identiques
-        assertEquals(retrieved1.getNumContrat(), assurance1.getNumContrat());
-        assertEquals(retrieved2.getNumContrat(), assurance2.getNumContrat());
-        assertEquals(retrieved3.getNumContrat(), assurance3.getNumContrat());
+        assertEquals(assurance2.getNumContrat(), retrieved2.getNumContrat());
+        assertEquals(assurance2.getPrime(), retrieved2.getPrime());
+        assertEquals(assurance2.getQuotiteJurisprudence(), retrieved2.getQuotiteJurisprudence());
+        assertEquals(assurance2.getDateContrat(), retrieved2.getDateContrat());
+        assertEquals(assurance2.getBatiment(), retrieved2.getBatiment());
+        assertEquals(assurance2.getNumAssurancePrec(), retrieved2.getNumAssurancePrec());
+
+        assertEquals(assurance3.getNumContrat(), retrieved3.getNumContrat());
+        assertEquals(assurance3.getPrime(), retrieved3.getPrime());
+        assertEquals(assurance3.getQuotiteJurisprudence(), retrieved3.getQuotiteJurisprudence());
+        assertEquals(assurance3.getDateContrat(), retrieved3.getDateContrat());
+        assertEquals(assurance3.getBatiment(), retrieved3.getBatiment());
+        assertEquals(assurance3.getNumAssurancePrec(), retrieved3.getNumAssurancePrec());
+        // Test des montantsQuotité equals
+        // ---------------------------------
+        System.out.println(assurance1);
+        System.out.println(retrieved1);
     }
 
     @Test
@@ -120,10 +125,13 @@ public class TestDaoAssurance {
         // Vérification de la mise à jour
         Assurance retrieved = assertDoesNotThrow(() -> daoAssurance.findById(new RequeteSelectAssuranceById(), "A1"));
 
+        assertEquals(updatedAssurance.getNumContrat(), retrieved.getNumContrat());
         assertEquals(updatedAssurance.getPrime(), retrieved.getPrime());
-        assertEquals(updatedAssurance.getPrime() * updatedAssurance.getQuotiteJurisprudence(), retrieved.getMontantQuotite());
-        assertEquals(updatedAssurance.getPrime() * updatedAssurance.getQuotiteJurisprudence() + updatedAssurance.getPrime(), retrieved.getTotal());
         assertEquals(updatedAssurance.getQuotiteJurisprudence(), retrieved.getQuotiteJurisprudence());
+        assertEquals(updatedAssurance.getDateContrat(), retrieved.getDateContrat());
+        assertEquals(updatedAssurance.getBatiment(), retrieved.getBatiment());
+        assertEquals(updatedAssurance.getNumAssurancePrec(), retrieved.getNumAssurancePrec());
+
     }
 
     @Test

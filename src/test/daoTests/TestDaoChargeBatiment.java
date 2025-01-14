@@ -33,12 +33,11 @@ public class TestDaoChargeBatiment {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
                 daoBatiment.create(batiment1);
-            }
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
                 daoBatiment.create(batiment2);
-            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -54,20 +53,18 @@ public class TestDaoChargeBatiment {
                 5000,                  // totalCotisationTaxeFonciere
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
-                4,       // frequenceChargeEau
-                false,            // statutRegularisationBatiment
+                4,       // frequenceChargeEau,
                 batiment1                   // Batiment
         );
 
         ChargeBatiment charge2 = new ChargeBatiment(
                 "CH002",               // iDChargeBatiment
                 "2024",                // anneeCharge
-                2,        // frequenceChargeElec
+                6,        // frequenceChargeElec
                 4500,                  // totalCotisationTaxeFonciere
                 250.75f,               // montantOrdureMenagere
                 15.0f,                 // pourcentage
                 12,           // frequenceChargeEau
-                true,           // statutRegularisationBatiment
                 batiment2                   // Batiment
         );
 
@@ -79,7 +76,6 @@ public class TestDaoChargeBatiment {
                 400.0f,                // montantOrdureMenagere
                 10.0f,                 // pourcentage
                 1,              // frequenceChargeEau
-                false,       // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
 
@@ -95,9 +91,10 @@ public class TestDaoChargeBatiment {
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
 
-        assertTrue(charge1.equals(retrieved1));
-        assertTrue(charge2.equals(retrieved2));
-        assertTrue(charge3.equals(retrieved3));
+        assertEquals(charge1,retrieved1);
+        assertEquals(charge2,retrieved2);
+        assertEquals(charge3,retrieved3);
+
     }
 
     @Test
@@ -119,7 +116,6 @@ public class TestDaoChargeBatiment {
                 190.75F,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
                 4,       // frequenceChargeEau
-                false,            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
         // Mise à jour dans la BD de l'assurance à l'id "A1"
@@ -143,14 +139,11 @@ public class TestDaoChargeBatiment {
                 300.5f,                // montantOrdureMenagere
                 12.5f,                 // pourcentage
                 4,       // frequenceChargeEau
-                true,            // statutRegularisationBatiment
                 batiment1                   // Batiment
         );
         // Ajout de l'assurance dans la BD
         try {
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH004") == null) {
-                daoChargeBatiment.create(chargeToDelete);
-            }
+            daoChargeBatiment.create(chargeToDelete);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -173,7 +166,6 @@ public class TestDaoChargeBatiment {
             ChargeBatiment charge1 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001");
             ChargeBatiment charge2 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH002");
             ChargeBatiment charge3 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH003");
-            ChargeBatiment charge4 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH004");
 
             if (charge1 != null) {
                 daoChargeBatiment.delete(charge1);
@@ -183,9 +175,6 @@ public class TestDaoChargeBatiment {
             }
             if (charge3 != null) {
                 daoChargeBatiment.delete(charge3);
-            }
-            if (charge4 != null) {
-                daoChargeBatiment.delete(charge4);
             }
         } catch (SQLException e) {
             e.printStackTrace();

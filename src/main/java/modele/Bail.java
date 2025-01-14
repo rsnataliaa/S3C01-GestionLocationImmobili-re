@@ -10,21 +10,28 @@ public class Bail {
     private int IndiceInitial;
     private String DateSignatureBail;
     private float ValeurProvisionInitiale;
-    private boolean BailActifON;
+    private Boolean BailActifON;
 
     private Bien Bien;
 
 
-    public Bail(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit,
-                boolean Statut, Bien bien) {
+    public Bail(String ID, float Loyer, float Caution, int IndiceInit, String DateSignBail, float ValeurProvInit, Bien bien) {
         this.IDContrat = ID;
         this.LoyerTTC = Loyer;
         this.Caution = Caution;
         this.IndiceInitial = IndiceInit;
         this.DateSignatureBail = DateSignBail;
         this.ValeurProvisionInitiale = ValeurProvInit;
-        this.BailActifON = Statut;
+        this.BailActifON = false;
         this.Bien = bien;
+    }
+
+    public Boolean getBailActifON() {
+        return BailActifON;
+    }
+
+    public void setBailActifON(Boolean bailActifON) {
+        BailActifON = bailActifON;
     }
 
     public String getIDContrat() {
@@ -51,18 +58,15 @@ public class Bail {
         return this.ValeurProvisionInitiale;
     }
 
-    public boolean getStatutBail() {
-        return this.BailActifON;
-    }
-
     public Bien getBien() {
         return this.Bien;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Bail bail)) return false;
-        return Float.compare(LoyerTTC, bail.LoyerTTC) == 0 && Float.compare(Caution, bail.Caution) == 0 && IndiceInitial == bail.IndiceInitial && Float.compare(ValeurProvisionInitiale, bail.ValeurProvisionInitiale) == 0 && Objects.equals(IDContrat, bail.IDContrat) && Objects.equals(DateSignatureBail, bail.DateSignatureBail) && Objects.equals(BailActifON, bail.BailActifON) && this.getBien().equals(bail.getBien());
+        if (o == null || getClass() != o.getClass()) return false;
+        Bail bail = (Bail) o;
+        return Float.compare(LoyerTTC, bail.LoyerTTC) == 0 && Float.compare(Caution, bail.Caution) == 0 && IndiceInitial == bail.IndiceInitial && Float.compare(ValeurProvisionInitiale, bail.ValeurProvisionInitiale) == 0 && Objects.equals(IDContrat, bail.IDContrat) && Objects.equals(DateSignatureBail, bail.DateSignatureBail) && Objects.equals(BailActifON, bail.BailActifON) && Objects.equals(Bien.getIDBien(), bail.Bien.getIDBien());
     }
 
     @Override

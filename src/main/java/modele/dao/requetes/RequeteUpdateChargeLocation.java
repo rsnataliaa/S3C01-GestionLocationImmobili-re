@@ -13,7 +13,7 @@ public class RequeteUpdateChargeLocation extends Requete<ChargeLocation> {
         return "UPDATE SAE_ChargeLocation SET dateCharge = ? , NbMoisOccupation = ? , NouvelIndice = ? , " +
                 "   AncienIndice = ? , consommation = ? , prixConso = ? , locationEau = ? , totalChargeEau = ? , " +
                 "   ordureMenagere = ? , electricite = ? , entretien = ? , totalCharge = ? , " +
-                "   resteACharge = ? , nouvelleProvision = ? , StatutRegularisationLocation = ? , " +
+                "   resteACharge = ? , nouvelleProvision = ? , CLActifON = ? , " +
                 "   IDChargeBatiment = ? , IDContrat = ?" +
                 "   WHERE IDChargeLocation = ?";
     }
@@ -82,7 +82,8 @@ public class RequeteUpdateChargeLocation extends Requete<ChargeLocation> {
             } else {
                 prSt.setFloat(14, chargeLocation.getNouvelleProvision());
             }
-            prSt.setString(15, chargeLocation.getStatutRegularisation());
+            if (chargeLocation.getCLActifON()) prSt.setString(15, "O");
+            else prSt.setString(15, "N");
             prSt.setString(16, chargeLocation.getChargeBatiment().getIDChargeBatiment());
             prSt.setString(17, chargeLocation.getBail().getIDContrat());
             prSt.setString(18, chargeLocation.getIDChargeLocation());

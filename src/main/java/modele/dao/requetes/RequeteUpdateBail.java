@@ -25,11 +25,8 @@ public class RequeteUpdateBail extends Requete<Bail> {
             prSt.setInt(3, bail.getIndiceInitial());
             prSt.setDate(4, Date.valueOf(bail.getDateSignatureBail()));
             prSt.setFloat(5, bail.getValeurProvisionInitiale());
-            if (bail.getStatutBail()) {
-                prSt.setString(6, "O");
-            } else {
-                prSt.setString(6, "N");
-            }
+            if (bail.getBailActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
             if (bail.getBien().getIDBien() == null) {
                 prSt.setNull(7, java.sql.Types.VARCHAR);
             } else {

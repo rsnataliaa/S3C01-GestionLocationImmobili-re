@@ -39,31 +39,28 @@ public class TestDaoCompteurEauBatiment {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
                 daoBatiment.create(batiment1);
-            }
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
                 daoBatiment.create(batiment2);
-            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        chargeBatiment1 = new ChargeBatiment("CH001", "2025", 12,
-                5000, 300.5f, 12.5f, 4,
-                false, batiment1);
+        chargeBatiment1 = new ChargeBatiment("CH001", "2025", 1,
+                5000, 300.5f, 12.5f, 4
+                , batiment1);
 
-        chargeBatiment2 = new ChargeBatiment("CH002", "2024", 2,
-                4500, 250.75f, 15.0f, 1,
-                true, batiment2);
+        chargeBatiment2 = new ChargeBatiment("CH002", "2024", 6,
+                4500, 250.75f, 15.0f, 12,
+                 batiment2);
 
         try {
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001") == null) {
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)
                 daoChargeBatiment.create(chargeBatiment1);
-            }
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH002") == null) {
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment2.getIDChargeBatiment()) == null)
                 daoChargeBatiment.create(chargeBatiment2);
-            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -86,7 +83,8 @@ public class TestDaoCompteurEauBatiment {
         CompteurEauBatiment retrieved1 = assertDoesNotThrow(() -> daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB1"));
         CompteurEauBatiment retrieved2 = assertDoesNotThrow(() -> daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB2"));
         CompteurEauBatiment retrieved3 = assertDoesNotThrow(() -> daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB3"));
-
+        System.out.println(compteurEauBatiment1);
+        System.out.println(retrieved1);
         assertNotNull(retrieved1);
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
@@ -146,15 +144,13 @@ public class TestDaoCompteurEauBatiment {
 
         // Ajout dans la BD
         try {
-            if (daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB4") == null) {
-                daoCompteurEauBatiment.create(compteurEauBatimentToDelete);
-            }
+            daoCompteurEauBatiment.create(compteurEauBatimentToDelete);
             System.out.println("Insertion OK !");
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        // Suppression du compteurEauBatiment à supprimer (ID : CEB4)
+        // Suppression du compteurEauBatiment à supprimer (id: CEB4)
         assertDoesNotThrow(() -> daoCompteurEauBatiment.delete(compteurEauBatimentToDelete));
 
         // Vérification de la suppression
@@ -172,7 +168,6 @@ public class TestDaoCompteurEauBatiment {
             CompteurEauBatiment compteurEauBatiment1 = daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB1");
             CompteurEauBatiment compteurEauBatiment2 = daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB2");
             CompteurEauBatiment compteurEauBatiment3 = daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB3");
-            CompteurEauBatiment compteurEauBatiment4 = daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB4");
 
             if (compteurEauBatiment1 != null) {
                 daoCompteurEauBatiment.delete(compteurEauBatiment1);
@@ -182,9 +177,6 @@ public class TestDaoCompteurEauBatiment {
             }
             if (compteurEauBatiment3 != null) {
                 daoCompteurEauBatiment.delete(compteurEauBatiment3);
-            }
-            if (compteurEauBatiment4 != null) {
-                daoCompteurEauBatiment.delete(compteurEauBatiment4);
             }
         } catch (SQLException e) {
             e.printStackTrace();

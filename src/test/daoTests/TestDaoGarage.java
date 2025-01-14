@@ -169,6 +169,7 @@ public class TestDaoGarage {
 
         // Suppression du bien
         assertDoesNotThrow(() -> daoGarage.delete(garageToDelete));
+        assertDoesNotThrow(() -> daoBien.delete(bienTestGarageToDelete));
 
         // Vérification de la suppression
         try {

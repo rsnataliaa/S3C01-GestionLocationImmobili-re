@@ -27,11 +27,8 @@ public class RequeteCreateChargeBatiment extends Requete<ChargeBatiment> {
             prSt.setFloat(5, chargeBatiment.getMontantOrdureMenagere());
             prSt.setFloat(6, chargeBatiment.getPourcentage());
             prSt.setInt(7, chargeBatiment.getFrequenceChargeEau());
-            if (chargeBatiment.getCBActifON()) {
-                prSt.setString(8, "O");
-            } else {
-                prSt.setString(8, "N");
-            }
+            if (chargeBatiment.getCBActifON()) prSt.setString(8, "O");
+            else prSt.setString(8, "N");
             prSt.setString(9, chargeBatiment.getBatiment().getIDBatiment());
         } catch (SQLException e) {
             e.printStackTrace();
