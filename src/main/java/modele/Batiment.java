@@ -1,5 +1,8 @@
 package modele;
 
+import modele.dao.DaoBatiment;
+
+import java.sql.SQLException;
 import java.util.Objects;
 
 public class Batiment {
@@ -18,7 +21,22 @@ public class Batiment {
         this.Ville = Ville;
         this.DateConstruction = Date;
     }
+    public Batiment(String Adresse, String CodePostal, String Ville, String Date) {
+        this.IDBatiement = createIDBatiement();
+        this.Adresse = Adresse;
+        this.CP = CodePostal;
+        this.Ville = Ville;
+        this.DateConstruction = Date;
+    }
 
+    public String createIDBatiement() {
+        try {
+            int size = new DaoBatiment().findAll().size();
+            return "BAT" + (size + 1);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
     public String getIDBatiment() {
         return this.IDBatiement;
     }
