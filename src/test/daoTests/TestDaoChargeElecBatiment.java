@@ -39,8 +39,8 @@ public class TestDaoChargeElecBatiment {
         daoBatiment = new DaoBatiment();
 
         // Création des objets nécessaires aux tests
-        batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2024-01-01");
-        batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
+        batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2000-01-01");
+        batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2000-02-01");
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
@@ -137,7 +137,7 @@ public class TestDaoChargeElecBatiment {
     @Order(4)
     public void testDeleteChargeElecBatiment() {
         // Création de la chargeElecBatiment à supprimer
-        ChargeElecBatiment chargeElecBatimentToDelete = new ChargeElecBatiment("CHEB4", "Juin", 8714.0f, chargeBatiment1);
+        ChargeElecBatiment chargeElecBatimentToDelete = new ChargeElecBatiment("CHEB4", "Juin", 8714.0f, chargeBatiment2);
 
         // Insertion dans la BD
         try {
@@ -164,6 +164,7 @@ public class TestDaoChargeElecBatiment {
             ChargeElecBatiment chargeElecBatiment1 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB1");
             ChargeElecBatiment chargeElecBatiment2 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB2");
             ChargeElecBatiment chargeElecBatiment3 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB3");
+            ChargeElecBatiment chargeElecBatiment4 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB4");
 
             if (chargeElecBatiment1 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment1);
@@ -174,27 +175,30 @@ public class TestDaoChargeElecBatiment {
             if (chargeElecBatiment3 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment3);
             }
+            if (chargeElecBatiment4 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment4);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (chargeBatiment1 != null) {
-                daoChargeBatiment.delete(chargeBatiment1);
-            }
             if (chargeBatiment2 != null) {
                 daoChargeBatiment.delete(chargeBatiment2);
             }
+            if (chargeBatiment1 != null) {
+                daoChargeBatiment.delete(chargeBatiment1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
-            }
             if (batiment2 != null) {
                 daoBatiment.delete(batiment2);
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

@@ -164,19 +164,25 @@ public class TestDaoLogement {
         }
 
         try {
-            daoBien.delete(bien1);
-
-            daoBien.delete(bien2);
-
-            daoBien.delete(bien3);
+            if (bien3 != null) {
+                daoBien.delete(bien3);
+            }
+            if (bien2 != null) {
+                daoBien.delete(bien2);
+            }
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         try {
-            daoBatiment.delete(batiment1);
-
-            daoBatiment.delete(batiment2);
-
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

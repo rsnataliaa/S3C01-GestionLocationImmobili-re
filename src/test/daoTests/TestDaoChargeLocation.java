@@ -19,16 +19,28 @@ public class TestDaoChargeLocation {
     private static DaoBatiment daoBatiment;
     private static DaoBail daoBail;
     private static DaoBien daoBien;
+    private static DaoChargeElecBatiment daoChargeElecBatiment;
+    private static DaoCompteurEauBatiment daoCompteurEauBatiment;
     private static DaoProvision daoProvision;
 
     private static Batiment batiment1;
     private static Batiment batiment2;
+
     private static ChargeBatiment chargeBatiment1;
     private static ChargeBatiment chargeBatiment2;
+
     private static Bien bien1;
     private static Bien bien2;
+
     private static Bail bail1;
     private static Bail bail2;
+
+    private static ChargeElecBatiment chargeElecBatiment1;
+    private static ChargeElecBatiment chargeElecBatiment2;
+
+    private static CompteurEauBatiment compteurEauBatiment1;
+    private static CompteurEauBatiment compteurEauBatiment2;
+
     private static Provision provision1;
     private static Provision provision2;
 
@@ -37,19 +49,24 @@ public class TestDaoChargeLocation {
         // Initialisation des objets DAO
         daoChargeLocation = new DaoChargeLocation();
         daoChargeBatiment = new DaoChargeBatiment();
+        daoChargeElecBatiment = new DaoChargeElecBatiment();
+        daoCompteurEauBatiment = new DaoCompteurEauBatiment();
         daoBatiment = new DaoBatiment();
         daoBail = new DaoBail();
         daoBien = new DaoBien();
         daoProvision = new DaoProvision();
+
         // Création et ajout des objets nécessaires à la création d'une ChargeLocation
         batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2004-01-01");
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null) {
                 daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -60,10 +77,14 @@ public class TestDaoChargeLocation {
                 7.0f, 2, batiment2);
 
         try {
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null) {
+                chargeBatiment1.setCBActifON(true);
                 daoChargeBatiment.create(chargeBatiment1);
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment2.getIDChargeBatiment()) == null)
+            }
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment2.getIDChargeBatiment()) == null) {
+                chargeBatiment2.setCBActifON(true);
                 daoChargeBatiment.create(chargeBatiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -72,34 +93,69 @@ public class TestDaoChargeLocation {
         bien2 = new Bien("BI2", "5678", 75.0f, "Loué", "Rez-de-chaussée", batiment2, null);
 
         try {
-            if (daoBien.findById(new RequeteSelectBienById(), bien1.getIDBien()) == null)
+            if (daoBien.findById(new RequeteSelectBienById(), bien1.getIDBien()) == null) {
                 daoBien.create(bien1);
-            if (daoBien.findById(new RequeteSelectBienById(), bien2.getIDBien()) == null)
+            }
+            if (daoBien.findById(new RequeteSelectBienById(), bien2.getIDBien()) == null) {
                 daoBien.create(bien2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
-        bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2020-01-01", 50.0f,  bien1);
-        bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2020-12-01", 75.0f,  bien2);
+        bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2023-01-01", 50.0f, bien1);
+        bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2023-12-01", 75.0f, bien2);
 
         try {
-            if (daoBail.findById(new RequeteSelectBailById(), bail1.getIDContrat()) == null)
+            if (daoBail.findById(new RequeteSelectBailById(), bail1.getIDContrat()) == null) {
                 daoBail.create(bail1);
-            if (daoBail.findById(new RequeteSelectBailById(), bail2.getIDContrat()) == null)
+            }
+            if (daoBail.findById(new RequeteSelectBailById(), bail2.getIDContrat()) == null) {
                 daoBail.create(bail2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
+        chargeElecBatiment1 = new ChargeElecBatiment("CHEB1", "Janvier", 4500.0f, chargeBatiment1);
+        chargeElecBatiment2 = new ChargeElecBatiment("CHEB2", "Mars", 2780.78f, chargeBatiment2);
 
-        provision1 = new Provision("P1", 100F, "2024-12-01", "2027-12-20",bail1);
-        provision2 = new Provision("P2", 100F, "2024-12-01", "2027-12-20",bail2);
         try {
-            if (daoProvision.findById(new RequeteSelectProvisionById(), provision1.getIDProvision()) == null)
+            if (daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB1") == null) {
+                daoChargeElecBatiment.create(chargeElecBatiment1);
+            }
+            if (daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB2") == null) {
+                daoChargeElecBatiment.create(chargeElecBatiment2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        compteurEauBatiment1 = new CompteurEauBatiment("CEB1", 1, 150.0f, 88.08f, "2022-04-12", null, chargeBatiment1);
+        compteurEauBatiment2 = new CompteurEauBatiment("CEB2", 2, 217.45f, 97.42f, "2022-09-15", "CEB1", chargeBatiment1);
+
+
+        try {
+            if (daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB1") == null) {
+                daoCompteurEauBatiment.create(compteurEauBatiment1);
+            }
+            if (daoCompteurEauBatiment.findById(new RequeteSelectCompteurEauBatimentById(), "CEB2") == null) {
+                daoCompteurEauBatiment.create(compteurEauBatiment2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        provision1 = new Provision("P1", 100F, "2024-12-01", "2027-12-20", bail1);
+        provision2 = new Provision("P2", 100F, "2024-12-01", "2027-12-20", bail2);
+
+        try {
+            if (daoProvision.findById(new RequeteSelectProvisionById(), "P1") == null) {
                 daoProvision.create(provision1);
-            if (daoProvision.findById(new RequeteSelectProvisionById(), provision2.getIDProvision()) == null)
+            }
+            if (daoProvision.findById(new RequeteSelectProvisionById(), "P2") == null) {
                 daoProvision.create(provision2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -159,7 +215,7 @@ public class TestDaoChargeLocation {
     @Test
     @Order(4)
     public void testDeleteChargeLocation() {
-        ChargeLocation chargeLocationToDelete = new ChargeLocation("CHL4", "2025-01-02", 1, 4955, 4651,  bail2, chargeBatiment1);
+        ChargeLocation chargeLocationToDelete = new ChargeLocation("CHL4", "2025-01-02", 1, 4955, 4651, bail2, chargeBatiment2);
 
         // Ajout dans la BD
         try {
@@ -185,6 +241,7 @@ public class TestDaoChargeLocation {
             ChargeLocation chargeLocation1 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL1");
             ChargeLocation chargeLocation2 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL2");
             ChargeLocation chargeLocation3 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL3");
+            ChargeLocation chargeLocation4 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL4");
 
             if (chargeLocation1 != null) {
                 daoChargeLocation.delete(chargeLocation1);
@@ -195,15 +252,52 @@ public class TestDaoChargeLocation {
             if (chargeLocation3 != null) {
                 daoChargeLocation.delete(chargeLocation3);
             }
+            if (chargeLocation4 != null) {
+                daoChargeLocation.delete(chargeLocation4);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
+            if (chargeElecBatiment1 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment1);
             }
-            if (batiment2 != null) {
-                daoBatiment.delete(batiment2);
+            if (chargeElecBatiment2 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (compteurEauBatiment1 != null) {
+                daoCompteurEauBatiment.delete(compteurEauBatiment1);
+            }
+            if (compteurEauBatiment2 != null) {
+                daoCompteurEauBatiment.delete(compteurEauBatiment2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (provision1 != null) {
+                daoProvision.delete(provision1);
+            }
+            if (provision2 != null) {
+                daoProvision.delete(provision2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (bail1 != null) {
+                daoBail.delete(bail1);
+            }
+            if (bail2 != null) {
+                daoBail.delete(bail2);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -220,18 +314,6 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
 
-
-        try {
-            if (bail1 != null) {
-                daoBail.delete(bail1);
-            }
-            if (bail2 != null) {
-                daoBail.delete(bail2);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
         try {
             if (chargeBatiment1 != null) {
                 daoChargeBatiment.delete(chargeBatiment1);
@@ -242,19 +324,16 @@ public class TestDaoChargeLocation {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         try {
-            if (provision1 != null) {
-                daoProvision.delete(provision1);
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
-            if (provision2 != null) {
-                daoProvision.delete(provision2);
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
-
-
-
     }
 }

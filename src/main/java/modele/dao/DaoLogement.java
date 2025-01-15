@@ -24,7 +24,7 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le logement ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -38,7 +38,7 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le logement existe déjà dans la BD");
         }
     }
 
@@ -52,7 +52,7 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le logement ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -60,9 +60,12 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
     protected Logement creerInstance(ResultSet curseur) throws SQLException {
         try {
             Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
-            int nbPiece = curseur.getInt("NbDePieces");
+            int nbPiece = curseur.getInt("NbDePiece");
+
             Logement logement = new Logement(bien, nbPiece);
+
             logement.setStringEquipements(curseur.getString("Equipements"));
+
             return logement;
         } catch (SQLException e) {
             e.printStackTrace();

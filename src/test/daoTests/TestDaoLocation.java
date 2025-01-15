@@ -28,6 +28,7 @@ public class TestDaoLocation {
     private static DaoLocation daoLocation;
     private static DaoBail daoBail;
     private static DaoLocataire daoLocataire;
+
     @BeforeAll
     public static void setUp() {
         // Initialisation des DAO's
@@ -37,8 +38,8 @@ public class TestDaoLocation {
         daoBail = new DaoBail();
         daoLocataire = new DaoLocataire();
         // Création des objets nécessaires aux tests
-        batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2024-01-01");
-        batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
+        batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2020-01-01");
+        batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2020-02-01");
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
@@ -180,24 +181,53 @@ public class TestDaoLocation {
         }
 
         try {
-            daoLocataire.delete(locataire1);
-            daoLocataire.delete(locataire2);
-            daoLocataire.delete(locataire3);
-
-            daoBail.delete(bail1);
-            daoBail.delete(bail2);
-            daoBail.delete(bail3);
-
-            daoBien.delete(bien1);
-            daoBien.delete(bien2);
-
-            daoBatiment.delete(batiment1);
-            daoBatiment.delete(batiment2);
-
+            if (locataire1 != null) {
+                daoLocataire.delete(locataire1);
+            }
+            if (locataire2 != null) {
+                daoLocataire.delete(locataire2);
+            }
+            if (locataire3 != null) {
+                daoLocataire.delete(locataire3);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
+        try {
+            if (bail3 != null) {
+                daoBail.delete(bail3);
+            }
+            if (bail2 != null) {
+                daoBail.delete(bail2);
+            }
+            if (bail1 != null) {
+                daoBail.delete(bail1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
+        try {
+            if (bien2 != null) {
+                daoBien.delete(bien2);
+            }
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

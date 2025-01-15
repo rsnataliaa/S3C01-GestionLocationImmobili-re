@@ -66,7 +66,14 @@ public class Bail {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Bail bail = (Bail) o;
-        return Float.compare(LoyerTTC, bail.LoyerTTC) == 0 && Float.compare(Caution, bail.Caution) == 0 && IndiceInitial == bail.IndiceInitial && Float.compare(ValeurProvisionInitiale, bail.ValeurProvisionInitiale) == 0 && Objects.equals(IDContrat, bail.IDContrat) && Objects.equals(DateSignatureBail, bail.DateSignatureBail) && Objects.equals(BailActifON, bail.BailActifON) && Objects.equals(Bien.getIDBien(), bail.Bien.getIDBien());
+        return Float.compare(LoyerTTC, bail.LoyerTTC) == 0 &&
+                Float.compare(Caution, bail.Caution) == 0 &&
+                IndiceInitial == bail.IndiceInitial &&
+                Float.compare(ValeurProvisionInitiale, bail.ValeurProvisionInitiale) == 0 &&
+                Objects.equals(IDContrat, bail.IDContrat) &&
+                Objects.equals(DateSignatureBail, bail.DateSignatureBail) &&
+                Objects.equals(BailActifON, bail.BailActifON) &&
+                Objects.equals(Bien.getIDBien(), bail.Bien.getIDBien());
     }
 
     @Override
