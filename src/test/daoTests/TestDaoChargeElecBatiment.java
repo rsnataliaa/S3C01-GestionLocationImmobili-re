@@ -43,10 +43,12 @@ public class TestDaoChargeElecBatiment {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2000-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
                 daoBatiment.create(batiment2);
+                }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -57,10 +59,12 @@ public class TestDaoChargeElecBatiment {
                 7.0f, 2, batiment2);
 
         try {
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment1.getIDChargeBatiment()) == null)
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001") == null) {
                 daoChargeBatiment.create(chargeBatiment1);
-            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment2.getIDChargeBatiment()) == null)
+            }
+            if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH002") == null) {
                 daoChargeBatiment.create(chargeBatiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -104,9 +108,9 @@ public class TestDaoChargeElecBatiment {
         assertEquals(retrieved3.getValeurCharge(), chargeElecBatiment3.getValeurCharge());
 
         // Vérification que les charges bâtiments sont identiques
-        assertEquals(retrieved1.getChargeBatiment().getIDChargeBatiment(), chargeBatiment1.getIDChargeBatiment());
-        assertEquals(retrieved2.getChargeBatiment().getIDChargeBatiment(), chargeBatiment2.getIDChargeBatiment());
-        assertEquals(retrieved3.getChargeBatiment().getIDChargeBatiment(), chargeBatiment2.getIDChargeBatiment());
+        assertEquals(retrieved1.getChargeBatiment().getIDChargeBatiment(), chargeElecBatiment1.getChargeBatiment().getIDChargeBatiment());
+        assertEquals(retrieved2.getChargeBatiment().getIDChargeBatiment(), chargeElecBatiment2.getChargeBatiment().getIDChargeBatiment());
+        assertEquals(retrieved3.getChargeBatiment().getIDChargeBatiment(), chargeElecBatiment3.getChargeBatiment().getIDChargeBatiment());
     }
 
     @Test
@@ -166,17 +170,17 @@ public class TestDaoChargeElecBatiment {
             ChargeElecBatiment chargeElecBatiment3 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB3");
             ChargeElecBatiment chargeElecBatiment4 = daoChargeElecBatiment.findById(new RequeteSelectChargeElecBatimentById(), "CHEB4");
 
-            if (chargeElecBatiment1 != null) {
-                daoChargeElecBatiment.delete(chargeElecBatiment1);
-            }
-            if (chargeElecBatiment2 != null) {
-                daoChargeElecBatiment.delete(chargeElecBatiment2);
+            if (chargeElecBatiment4 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment4);
             }
             if (chargeElecBatiment3 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment3);
             }
-            if (chargeElecBatiment4 != null) {
-                daoChargeElecBatiment.delete(chargeElecBatiment4);
+            if (chargeElecBatiment2 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment2);
+            }
+            if (chargeElecBatiment1 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

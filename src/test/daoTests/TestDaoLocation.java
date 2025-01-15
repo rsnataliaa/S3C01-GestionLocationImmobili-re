@@ -15,14 +15,18 @@ public class TestDaoLocation {
 
     private static Bien bien1;
     private static Bien bien2;
+
     private static Batiment batiment1;
     private static Batiment batiment2;
+
     private static Bail bail1;
     private static Bail bail2;
     private static Bail bail3;
+
     private static Locataire locataire1;
     private static Locataire locataire2;
     private static Locataire locataire3;
+
     private static DaoBatiment daoBatiment;
     private static DaoBien daoBien;
     private static DaoLocation daoLocation;
@@ -37,15 +41,18 @@ public class TestDaoLocation {
         daoBien = new DaoBien();
         daoBail = new DaoBail();
         daoLocataire = new DaoLocataire();
+
         // Création des objets nécessaires aux tests
         batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2020-01-01");
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2020-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null) {
                 daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -54,26 +61,34 @@ public class TestDaoLocation {
         bien2 = new Bien("BI2", "7410", 11.85f, "EnRenovation", "Étage -1", batiment1, "BI1");
 
         try {
-            if (daoBien.findById(new RequeteSelectBienById(), bien1.getIDBien()) == null)
+            if (daoBien.findById(new RequeteSelectBienById(), "BI1") == null) {
                 daoBien.create(bien1);
-            if (daoBien.findById(new RequeteSelectBienById(), bien2.getIDBien()) == null)
+            }
+            if (daoBien.findById(new RequeteSelectBienById(), "BI2") == null) {
                 daoBien.create(bien2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         bail1 = new Bail("BA1", 445.0f, 445.0f, 1, "2025-01-01", 50.0f, bien1);
         bail2 = new Bail("BA2", 525.0f, 500.0f, 5, "2024-12-01", 75.0f, bien2);
         bail3 = new Bail("BA3", 300.0f, 300.0f, 102, "2024-09-01", 500.f, bien2);
+
         try {
-            if (daoBail.findById(new RequeteSelectBailById(), bail1.getIDContrat()) == null)
+            if (daoBail.findById(new RequeteSelectBailById(), "BA1") == null) {
                 daoBail.create(bail1);
-            if (daoBail.findById(new RequeteSelectBailById(), bail2.getIDContrat()) == null)
+            }
+            if (daoBail.findById(new RequeteSelectBailById(), "BA2") == null) {
                 daoBail.create(bail2);
-            if (daoBail.findById(new RequeteSelectBailById(), bail3.getIDContrat()) == null)
+            }
+            if (daoBail.findById(new RequeteSelectBailById(), "BA3") == null) {
                 daoBail.create(bail3);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         locataire1 = new Locataire("L1", "AZERTY", "Azerty", "10 chemin de la salade Ponsan",
                 "31400", "Toulouse", "2000-01-01", "+33600000000", "azerty@gmail.com",
                 "Toulouse", "H");
@@ -83,13 +98,17 @@ public class TestDaoLocation {
         locataire3 = new Locataire("L3", "WXCVBN", "Wxcvbn", "999 rue des Abricots",
                 "82000", "Montauban", "2004-01-01", "+33600000001", "wxcvbn@gmail.com",
                 "Montauban", "A");
+
         try {
-            if (daoLocataire.findById(new RequeteSelectLocataireById(), locataire1.getIDLocataire()) == null)
+            if (daoLocataire.findById(new RequeteSelectLocataireById(), "L1") == null) {
                 daoLocataire.create(locataire1);
-            if (daoLocataire.findById(new RequeteSelectLocataireById(), locataire2.getIDLocataire()) == null)
+            }
+            if (daoLocataire.findById(new RequeteSelectLocataireById(), "L2") == null) {
                 daoLocataire.create(locataire2);
-            if (daoLocataire.findById(new RequeteSelectLocataireById(), locataire3.getIDLocataire()) == null)
+            }
+            if (daoLocataire.findById(new RequeteSelectLocataireById(), "L3") == null) {
                 daoLocataire.create(locataire3);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -170,28 +189,28 @@ public class TestDaoLocation {
             Location location2 = daoLocation.findById(new RequeteSelectLocationById(), "BA2");
             Location location3 = daoLocation.findById(new RequeteSelectLocationById(), "BA3");
 
-            if (location1 != null) {
-                daoLocation.delete(location1);
+            if (location3 != null) {
+                daoLocation.delete(location3);
             }
             if (location2 != null) {
                 daoLocation.delete(location2);
             }
-            if (location3 != null) {
-                daoLocation.delete(location3);
+            if (location1 != null) {
+                daoLocation.delete(location1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (locataire1 != null) {
-                daoLocataire.delete(locataire1);
+            if (locataire3 != null) {
+                daoLocataire.delete(locataire3);
             }
             if (locataire2 != null) {
                 daoLocataire.delete(locataire2);
             }
-            if (locataire3 != null) {
-                daoLocataire.delete(locataire3);
+            if (locataire1 != null) {
+                daoLocataire.delete(locataire1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

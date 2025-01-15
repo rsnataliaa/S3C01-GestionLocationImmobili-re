@@ -177,4 +177,28 @@ public class ChargeLocation {
     public int hashCode() {
         return Objects.hash(IDChargeLocation, DateCharge, NBMoisOccupation, NouvelIndice, AncienIndice, Bail, ChargeBatiment);
     }
+
+    @Override
+    public String toString() {
+        return "ChargeLocation{" +
+                "IDChargeLocation='" + IDChargeLocation + '\'' +
+                ", DateCharge='" + DateCharge + '\'' +
+                ", NBMoisOccupation=" + NBMoisOccupation +
+                ", NouvelIndice=" + NouvelIndice +
+                ", AncienIndice=" + AncienIndice +
+                ", consommation=" + consommation +
+                ", prixConso=" + prixConso +
+                ", locationEau=" + locationEau +
+                ", totalChargeEau=" + totalChargeEau +
+                ", montantOrdureMenagere=" + montantOrdureMenagere +
+                ", montantElectricite=" + montantElectricite +
+                ", montantEntretien=" + montantEntretien +
+                ", totalCharges=" + totalCharges +
+                ", resteACharge=" + resteACharge +
+                ", nouvelleProvision=" + nouvelleProvision +
+                ", CLActifON=" + CLActifON +
+                ", Bail=" + Bail +
+                ", ChargeBatiment=" + ChargeBatiment +
+                '}';
+    }
 }

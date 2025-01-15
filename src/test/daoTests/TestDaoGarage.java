@@ -189,17 +189,17 @@ public class TestDaoGarage {
             Garage garage3 = daoGarage.findById(new RequeteSelectGarageById(), "BI3");
             Garage garage4 = daoGarage.findById(new RequeteSelectGarageById(), "BI6");
 
-            if (garage1 != null) {
-                daoGarage.delete(garage1);
-            }
-            if (garage2 != null) {
-                daoGarage.delete(garage2);
+            if (garage4 != null) {
+                daoGarage.delete(garage4);
             }
             if (garage3 != null) {
                 daoGarage.delete(garage3);
             }
-            if (garage4 != null) {
-                daoGarage.delete(garage4);
+            if (garage2 != null) {
+                daoGarage.delete(garage2);
+            }
+            if (garage1 != null) {
+                daoGarage.delete(garage1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -223,11 +223,11 @@ public class TestDaoGarage {
         }
 
         try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
-            }
             if (batiment2 != null) {
                 daoBatiment.delete(batiment2);
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

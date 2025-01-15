@@ -175,8 +175,8 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
 
-        location1 = new Location(bail1, "2028-01-01", "2027-01-01", 100F, locataire1);
-        location2 = new Location(bail2, "2028-01-01", "2027-01-01", 100F, locataire2);
+        location1 = new Location(bail1, "2028-01-01", "2024-01-01", 100F, locataire1);
+        location2 = new Location(bail2, "2028-01-01", "2024-01-01", 100F, locataire2);
 
         try {
             if (daoLocation.findById(new RequeteSelectLocationById(), "BA1") == null) {
