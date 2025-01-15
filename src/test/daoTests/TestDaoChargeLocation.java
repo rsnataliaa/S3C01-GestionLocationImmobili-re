@@ -8,6 +8,7 @@ import org.junit.jupiter.api.*;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -21,6 +22,8 @@ public class TestDaoChargeLocation {
     private static DaoBien daoBien;
     private static DaoChargeElecBatiment daoChargeElecBatiment;
     private static DaoCompteurEauBatiment daoCompteurEauBatiment;
+    private static DaoLocataire daoLocataire;
+    private static DaoLocation daoLocation;
     private static DaoProvision daoProvision;
 
     private static Batiment batiment1;
@@ -41,6 +44,12 @@ public class TestDaoChargeLocation {
     private static CompteurEauBatiment compteurEauBatiment1;
     private static CompteurEauBatiment compteurEauBatiment2;
 
+    private static Locataire locataire1;
+    private static Locataire locataire2;
+
+    private static Location location1;
+    private static Location location2;
+
     private static Provision provision1;
     private static Provision provision2;
 
@@ -52,6 +61,8 @@ public class TestDaoChargeLocation {
         daoChargeElecBatiment = new DaoChargeElecBatiment();
         daoCompteurEauBatiment = new DaoCompteurEauBatiment();
         daoBatiment = new DaoBatiment();
+        daoLocation = new DaoLocation();
+        daoLocataire = new DaoLocataire();
         daoBail = new DaoBail();
         daoBien = new DaoBien();
         daoProvision = new DaoProvision();
@@ -146,8 +157,40 @@ public class TestDaoChargeLocation {
             e.printStackTrace();
         }
 
-        provision1 = new Provision("P1", 100F, "2024-12-01", "2027-12-20", bail1);
-        provision2 = new Provision("P2", 100F, "2024-12-01", "2027-12-20", bail2);
+        locataire1 = new Locataire("L1", "AZERTY", "Azerty", "10 chemin de la salade Ponsan",
+                "31400", "Toulouse", "2000-01-01", "+33600000000", "azerty@gmail.com",
+                "Toulouse", "H");
+        locataire2 = new Locataire("L2", "QSDFGH", "Qsdfgh", "1 avenue de Paris",
+                "75140", "Paris", "1999-01-01", "+33700000000", "qsdfgh@gmail.com",
+                "Paris", "F");
+
+        try {
+            if (daoLocataire.findById(new RequeteSelectLocataireById(), "L1") == null) {
+                daoLocataire.create(locataire1);
+            }
+            if (daoLocataire.findById(new RequeteSelectLocataireById(), "L2") == null) {
+                daoLocataire.create(locataire2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        location1 = new Location(bail1, "2028-01-01", "2027-01-01", 100F, locataire1);
+        location2 = new Location(bail2, "2028-01-01", "2027-01-01", 100F, locataire2);
+
+        try {
+            if (daoLocation.findById(new RequeteSelectLocationById(), "BA1") == null) {
+                daoLocation.create(location1);
+            }
+            if (daoLocation.findById(new RequeteSelectLocationById(), "BA2") == null) {
+                daoLocation.create(location2);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        provision1 = new Provision("P1", 100F, "2024-07-01", "2027-12-20", bail1);
+        provision2 = new Provision("P2", 100F, "2024-07-01", "2027-12-20", bail2);
 
         try {
             if (daoProvision.findById(new RequeteSelectProvisionById(), "P1") == null) {
@@ -166,7 +209,7 @@ public class TestDaoChargeLocation {
     public void testCreateMultipleChargeLocation() {
 
         ChargeLocation chargeLocation1 = new ChargeLocation("CHL1", "2025-01-01", 0, 1254, 1185, bail1, chargeBatiment1);
-        ChargeLocation chargeLocation2 = new ChargeLocation("CHL2", "2024-07-01", 6, 4582, 3785, bail2, chargeBatiment2);
+        ChargeLocation chargeLocation2 = new ChargeLocation("CHL2", "2024-07-15", 6, 4582, 3785, bail2, chargeBatiment2);
         ChargeLocation chargeLocation3 = new ChargeLocation("CHL3", "2024-12-01", 1, 123, 0, bail2, chargeBatiment2);
 
         // Test de l'insertion dans la BD
@@ -184,9 +227,9 @@ public class TestDaoChargeLocation {
         assertNotNull(retrieved3);
 
         // Test des ID's identiques
-        assertEquals(retrieved1, chargeLocation1);
-        assertEquals(retrieved2, chargeLocation2);
-        assertEquals(retrieved3, chargeLocation3);
+        assertTrue(retrieved1.equals(chargeLocation1));
+        assertTrue(retrieved2.equals(chargeLocation2));
+        assertTrue(retrieved3.equals(chargeLocation3));
     }
 
     @Test
@@ -260,77 +303,99 @@ public class TestDaoChargeLocation {
         }
 
         try {
-            if (chargeElecBatiment1 != null) {
-                daoChargeElecBatiment.delete(chargeElecBatiment1);
-            }
             if (chargeElecBatiment2 != null) {
                 daoChargeElecBatiment.delete(chargeElecBatiment2);
             }
+            if (chargeElecBatiment1 != null) {
+                daoChargeElecBatiment.delete(chargeElecBatiment1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (compteurEauBatiment1 != null) {
-                daoCompteurEauBatiment.delete(compteurEauBatiment1);
-            }
             if (compteurEauBatiment2 != null) {
                 daoCompteurEauBatiment.delete(compteurEauBatiment2);
             }
+            if (compteurEauBatiment1 != null) {
+                daoCompteurEauBatiment.delete(compteurEauBatiment1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (provision1 != null) {
-                daoProvision.delete(provision1);
+            if (location2 != null) {
+                daoLocation.delete(location2);
             }
+            if (location1 != null) {
+                daoLocation.delete(location1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (locataire2 != null) {
+                daoLocataire.delete(locataire2);
+            }
+            if (locataire1 != null) {
+                daoLocataire.delete(locataire1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
             if (provision2 != null) {
                 daoProvision.delete(provision2);
             }
+            if (provision1 != null) {
+                daoProvision.delete(provision1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (bail1 != null) {
-                daoBail.delete(bail1);
-            }
             if (bail2 != null) {
                 daoBail.delete(bail2);
             }
+            if (bail1 != null) {
+                daoBail.delete(bail1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (bien1 != null) {
-                daoBien.delete(bien1);
-            }
             if (bien2 != null) {
                 daoBien.delete(bien2);
             }
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (chargeBatiment1 != null) {
-                daoChargeBatiment.delete(chargeBatiment1);
-            }
             if (chargeBatiment2 != null) {
                 daoChargeBatiment.delete(chargeBatiment2);
             }
+            if (chargeBatiment1 != null) {
+                daoChargeBatiment.delete(chargeBatiment1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
-            }
             if (batiment2 != null) {
                 daoBatiment.delete(batiment2);
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

@@ -166,8 +166,9 @@ public class TestDaoLocation {
         // Nettoyage des données du test
         try {
             // Suppression des Locations créés
-            Location location1 = new Location(bail1, "2028-01-01", "2027-01-01", 100F, locataire1);
-            Location location2 = new Location(bail2, "2028-01-01", "2027-01-01", 100F, locataire2);
+            Location location1 = daoLocation.findById(new RequeteSelectLocationById(), "BA1");
+            Location location2 = daoLocation.findById(new RequeteSelectLocationById(), "BA2");
+            Location location3 = daoLocation.findById(new RequeteSelectLocationById(), "BA3");
 
             if (location1 != null) {
                 daoLocation.delete(location1);
@@ -175,7 +176,9 @@ public class TestDaoLocation {
             if (location2 != null) {
                 daoLocation.delete(location2);
             }
-
+            if (location3 != null) {
+                daoLocation.delete(location3);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
