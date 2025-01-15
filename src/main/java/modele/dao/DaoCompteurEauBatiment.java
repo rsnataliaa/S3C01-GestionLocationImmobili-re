@@ -64,12 +64,13 @@ public class DaoCompteurEauBatiment extends DaoModele<CompteurEauBatiment> imple
             int indice = curseur.getInt("IndiceCompteur");
             Float MontantFacture = curseur.getFloat("MONTANTFACTURE");
             Float fixe = curseur.getFloat("PartieFixe");
-            Float variable = curseur.getObject("PartieVariable", Float.class);
             String Date = String.valueOf(curseur.getDate("DateChargeEau"));
             String numCompteurPrec = curseur.getString("numCompteurPrec");
             ChargeBatiment chargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
+
             CompteurEauBatiment CptEauBat = new CompteurEauBatiment(Num, indice, MontantFacture, fixe, Date, numCompteurPrec, chargeBatiment);
-            CptEauBat.setPartieVariable(variable);
+
+            CptEauBat.setPartieVariable(curseur.getObject("PartieVariable", Float.class));
             CptEauBat.setCEBBatActifON(curseur.getString("CEBBatActifON").equals("O"));
             return CptEauBat;
         } catch (SQLException e) {

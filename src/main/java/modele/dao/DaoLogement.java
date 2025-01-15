@@ -63,7 +63,6 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
             int nbPiece = curseur.getInt("NbDePiece");
 
             Logement logement = new Logement(bien, nbPiece);
-
             logement.setStringEquipements(curseur.getString("Equipements"));
 
             return logement;

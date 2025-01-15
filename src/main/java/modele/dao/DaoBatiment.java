@@ -68,10 +68,11 @@ public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
             String CodePostal = curseur.getString("CP");
             String Ville = curseur.getString("Ville");
             String Date = String.valueOf(curseur.getDate("DateConstruction"));
+
             return new Batiment(ID, Adresse, CodePostal, Ville, Date);
         } catch (SQLException e) {
             e.printStackTrace();
+            return null;
         }
-        return null;
     }
 }

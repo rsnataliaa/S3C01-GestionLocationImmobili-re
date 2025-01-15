@@ -81,6 +81,7 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
             chargeBatiment.setEauTotalFacture(curseur.getObject("eauTotalFacture", Float.class));
             chargeBatiment.setEauMontantBaseCompteur(curseur.getObject("eauCompteur", Float.class));
             chargeBatiment.setEauPrixMoyenConsommation(curseur.getObject("eauPrixMoyenConso", Float.class));
+
             return chargeBatiment;
         } catch (SQLException e) {
             e.printStackTrace();
