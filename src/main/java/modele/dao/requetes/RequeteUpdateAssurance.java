@@ -46,8 +46,11 @@ public class RequeteUpdateAssurance extends Requete<Assurance> {
             } else {
                 prSt.setString(9, assurance.getAssurancePrec().getNumContrat());
             }
-            if (assurance.getAssuranceActifON()) prSt.setString(10, "O");
-            else prSt.setString(10, "N");
+            if (assurance.getAssuranceActifON()) {
+                prSt.setString(10, "O");
+            } else {
+                prSt.setString(10, "N");
+            }
             prSt.setString(11, assurance.getNumContrat());
         } catch (SQLException e) {
             e.printStackTrace();

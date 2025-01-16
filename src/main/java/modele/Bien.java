@@ -3,6 +3,7 @@ import modele.dao.DaoBien;
 import modele.dao.requetes.RequeteSelectBienById;
 
 import java.sql.SQLException;
+import java.util.Objects;
 
 public class Bien {
 
@@ -61,5 +62,16 @@ public class Bien {
             e.printStackTrace();
         }
         return null;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Bien bien)) return false;
+        return Float.compare(Surface, bien.Surface) == 0 && Objects.equals(IDBien, bien.IDBien) && Objects.equals(NumeroFiscal, bien.NumeroFiscal) && Objects.equals(StatutBien, bien.StatutBien) && Objects.equals(ComplementAdresse, bien.ComplementAdresse) && this.getBatiment().equals(bien.getBatiment()) && Objects.equals(IDBienAssocie, bien.IDBienAssocie);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(IDBien, NumeroFiscal, Surface, StatutBien, ComplementAdresse, Batiment, IDBienAssocie);
     }
 }

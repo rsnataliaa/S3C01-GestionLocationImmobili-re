@@ -40,9 +40,14 @@ public class Batiment {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (!(o instanceof Batiment batiment)) return false;
-        return Objects.equals(this.IDBatiement, batiment.IDBatiement) && Objects.equals(this.Adresse, batiment.Adresse) && Objects.equals(this.CP, batiment.CP) && Objects.equals(this.Ville, batiment.Ville) && Objects.equals(this.DateConstruction, batiment.DateConstruction);
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Batiment batiment = (Batiment) o;
+        return Objects.equals(IDBatiement, batiment.IDBatiement) &&
+                Objects.equals(Adresse, batiment.Adresse) &&
+                Objects.equals(CP, batiment.CP) &&
+                Objects.equals(Ville, batiment.Ville) &&
+                Objects.equals(DateConstruction, batiment.DateConstruction);
     }
 
     @Override
