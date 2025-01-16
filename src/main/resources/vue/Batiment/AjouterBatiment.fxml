@@ -50,7 +50,7 @@
             <Font size="24.0" />
          </font>
       </Label>
-      <TextField fx:id="adresseField1" layoutX="137.0" layoutY="207.0" prefHeight="37.0" prefWidth="413.0" />
+      <TextField fx:id="IDField" layoutX="137.0" layoutY="207.0" prefHeight="37.0" prefWidth="413.0" />
       <Label layoutX="138.0" layoutY="184.0" text="Identifiant du batiment">
          <font>
             <Font size="18.0" />

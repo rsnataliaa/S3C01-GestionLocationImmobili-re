@@ -46,11 +46,11 @@
                <center>
                   <TableView fx:id="batimentTable" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                      <columns>
-                        <TableColumn prefWidth="121.76161193847656" text="ID Batiment" />
-                        <TableColumn prefWidth="288.2384033203125" text="Adresse" />
-                        <TableColumn prefWidth="137.42059326171875" text="CP" />
-                        <TableColumn prefWidth="210.63592529296875" text="Ville" />
-                        <TableColumn prefWidth="258.50048828125" text="Date de construction" />
+                        <TableColumn fx:id="IDBatiment" prefWidth="121.76161193847656" text="ID Batiment" />
+                        <TableColumn fx:id="Adresse" prefWidth="288.2384033203125" text="Adresse" />
+                        <TableColumn fx:id="CodePostal" prefWidth="137.42059326171875" text="CP" />
+                        <TableColumn fx:id="Ville" prefWidth="210.63592529296875" text="Ville" />
+                        <TableColumn fx:id="DateConstruction" prefWidth="258.50048828125" text="Date de construction" />
                      </columns>
                      <BorderPane.margin>
                         <Insets />
