@@ -7,17 +7,12 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.batiment.ListeBatimentController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.batiment.ListeBatimentController">
    <center>
       <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <top>
@@ -42,21 +37,27 @@
                         </Pane>
                         <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
                            <children>
-                              <Button onAction="#openAjouterBatiment" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
+                              <Button mnemonicParsing="false" onAction="#openAjouterBatiment" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
                            </children>
                         </HBox>
                      </buttons>
                   </ButtonBar>
                </top>
                <center>
-                  <TableView prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                  <TableView fx:id="batimentTable" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                      <columns>
-                        <TableColumn prefWidth="75.0" text="C1" />
-                        <TableColumn prefWidth="75.0" text="C2" />
+                        <TableColumn prefWidth="121.76161193847656" text="ID Batiment" />
+                        <TableColumn prefWidth="288.2384033203125" text="Adresse" />
+                        <TableColumn prefWidth="137.42059326171875" text="CP" />
+                        <TableColumn prefWidth="210.63592529296875" text="Ville" />
+                        <TableColumn prefWidth="258.50048828125" text="Date de construction" />
                      </columns>
                      <BorderPane.margin>
                         <Insets />
                      </BorderPane.margin>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
                   </TableView>
                </center>
                <padding>
@@ -67,6 +68,6 @@
       </BorderPane>
    </center>
    <left>
-      <fx:include source="../Menu.fxml"/>
+      <fx:include source="../Menu.fxml" />
    </left>
 </BorderPane>
