@@ -38,7 +38,9 @@ public abstract class DaoModele<T> implements Dao<T> {
             e.printStackTrace();
         }
         req.parametres(prSt, donnee);
-        return prSt.executeUpdate();
+        int res = prSt.executeUpdate();
+        prSt.close();
+        return res;
     }
 
     public List<T> find(Requete<T> req, String... id) throws SQLException {
@@ -50,7 +52,9 @@ public abstract class DaoModele<T> implements Dao<T> {
             e.printStackTrace();
         }
         req.parametres(prSt, id);
-        return select(prSt);
+        List<T> res = select(prSt);
+        prSt.close();
+        return res;
     }
 
     public T findById(Requete<T> req, String... id) throws SQLException {

@@ -24,7 +24,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -52,7 +52,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("Impossible de Supprimer : La provision n'existe pas dans la BD");
+            throw new IllegalArgumentException("La provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 

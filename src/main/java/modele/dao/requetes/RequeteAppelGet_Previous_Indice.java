@@ -21,7 +21,7 @@ public class RequeteAppelGet_Previous_Indice extends Requete<Location> {
             throw new IllegalArgumentException("Le paramètre ne peux être vide");
         }
         try {
-            csSt.registerOutParameter(1, Types.INTEGER);
+            csSt.registerOutParameter(1, Types.NUMERIC);
             csSt.setString(2, loc.getIDContrat());
             csSt.setDate(3, Date.valueOf(String.valueOf(LocalDate.now())));
         } catch (SQLException e) {
