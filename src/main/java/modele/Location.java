@@ -11,17 +11,6 @@ public class Location extends Bail {
     private Boolean paiementAJour;
     private Locataire Locataire;
 
-    public Location(String ID, Float Loyer, Float Caution, int IndiceInit, String DateSignBail, Float ValeurProvInit,
-                    String Statut, Bien bien, Boolean BailActif, String dateFinBail, String DateDernierLoyer,
-                    Float paiementAEffectuer, Locataire loc) {
-        super(ID, Loyer, Caution, IndiceInit, DateSignBail, ValeurProvInit, bien);
-        super.setBailActifON(BailActif);
-        this.DateFinBail = dateFinBail;
-        this.DateDernierLoyer = DateDernierLoyer;
-        this.PaiementAEffectuer = paiementAEffectuer;
-        this.paiementAJour = false;
-        this.Locataire = loc;
-    }
     public Location(Bail bail, String dateFinBail, String DateDernierLoyer,
                     Float paiementAEffectuer, Locataire loc) {
         super(bail.getIDContrat(), bail.getLoyerTTC(), bail.getCaution(), bail.getIndiceInitial(), bail.getDateSignatureBail(), bail.getValeurProvisionInitiale(), bail.getBien());

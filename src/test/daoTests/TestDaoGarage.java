@@ -40,10 +40,12 @@ public class TestDaoGarage {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
                 daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -53,12 +55,15 @@ public class TestDaoGarage {
         bien3 = new Bien("BI3", "9632", 25.12f, "Loué", "2e sous-sol", batiment2, null);
 
         try {
-            if (daoBien.findById(new RequeteSelectBienById(), bien1.getIDBien()) == null)
+            if (daoBien.findById(new RequeteSelectBienById(), "BI1") == null) {
                 daoBien.create(bien1);
-            if (daoBien.findById(new RequeteSelectBienById(), bien2.getIDBien()) == null)
+            }
+            if (daoBien.findById(new RequeteSelectBienById(), "BI2") == null) {
                 daoBien.create(bien2);
-            if (daoBien.findById(new RequeteSelectBienById(), bien3.getIDBien()) == null)
+            }
+            if (daoBien.findById(new RequeteSelectBienById(), "BI3") == null) {
                 daoBien.create(bien3);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -152,8 +157,12 @@ public class TestDaoGarage {
 
         // Insertion dans la BD
         try {
-            daoBien.create(bienTestGarageToDelete);
-            daoGarage.create(garageToDelete);
+            if (daoBien.findById(new RequeteSelectBienById(), "BI6") == null) {
+                daoBien.create(bienTestGarageToDelete);
+            }
+            if (daoGarage.findById(new RequeteSelectGarageById(), "BI6") == null) {
+                daoGarage.create(garageToDelete);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -178,35 +187,48 @@ public class TestDaoGarage {
             Garage garage1 = daoGarage.findById(new RequeteSelectGarageById(), "BI1");
             Garage garage2 = daoGarage.findById(new RequeteSelectGarageById(), "BI2");
             Garage garage3 = daoGarage.findById(new RequeteSelectGarageById(), "BI3");
+            Garage garage4 = daoGarage.findById(new RequeteSelectGarageById(), "BI6");
 
-            if (garage1 != null) {
-                daoGarage.delete(garage1);
-            }
-            if (garage2 != null) {
-                daoGarage.delete(garage2);
+            if (garage4 != null) {
+                daoGarage.delete(garage4);
             }
             if (garage3 != null) {
                 daoGarage.delete(garage3);
             }
+            if (garage2 != null) {
+                daoGarage.delete(garage2);
+            }
+            if (garage1 != null) {
+                daoGarage.delete(garage1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            daoBien.delete(bien1);
-
-            daoBien.delete(bien2);
-
+            if (daoBien.findById(new RequeteSelectBienById(), "BI6") != null) {
+                daoBien.delete(daoBien.findById(new RequeteSelectBienById(), "BI6"));
+            }
+            if (bien3 != null) {
                 daoBien.delete(bien3);
+            }
+            if (bien2 != null) {
+                daoBien.delete(bien2);
+            }
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-                daoBatiment.delete(batiment1);
-
+            if (batiment2 != null) {
                 daoBatiment.delete(batiment2);
-
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
