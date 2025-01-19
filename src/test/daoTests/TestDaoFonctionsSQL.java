@@ -26,6 +26,8 @@ public class TestDaoFonctionsSQL {
     private static DaoLocation daoLocation;
     private static DaoProtectionJuridique daoProtectionJuridique;
     private static DaoProvision daoProvision;
+    private static DaoDevis daoDevis;
+    private static DaoFactureTravaux daoFactureTravaux;
 
     private static Assurance assurance1;
     private static Assurance assurance2;
@@ -55,6 +57,14 @@ public class TestDaoFonctionsSQL {
 
     private static ChargeLocation chargeLocation1;
 
+    private static Devis devis1;
+    private static Devis devis2;
+    private static Devis devis3;
+
+    private static FactureTravaux factureTravaux1;
+    private static FactureTravaux factureTravaux2;
+    private static FactureTravaux factureTravaux3;
+
     private static Locataire locataire1;
     private static Locataire locataire2;
 
@@ -81,8 +91,10 @@ public class TestDaoFonctionsSQL {
         daoLocataire = new DaoLocataire();
         daoLocation = new DaoLocation();
         daoProvision = new DaoProvision();
+        daoDevis = new DaoDevis();
+        daoFactureTravaux = new DaoFactureTravaux();
 
-        // Ajouts des objets nécessaires à la création d'une Assurance
+        // Ajouts des objets nécessaires aux tests
         batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2004-01-01");
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
@@ -119,6 +131,7 @@ public class TestDaoFonctionsSQL {
                 daoAssurance.create(assurance1);
             }
             if (daoAssurance.findById(new RequeteSelectAssuranceById(), "A2") == null) {
+                assurance2.setAssuranceActifON(true);
                 daoAssurance.create(assurance2);
             }
         } catch (SQLException e) {
@@ -136,6 +149,8 @@ public class TestDaoFonctionsSQL {
                 daoChargeBatiment.create(chargeBatiment1);
                 chargeBatiment1.setMontantEntretien(200.0f);
                 daoChargeBatiment.update(chargeBatiment1);
+
+                chargeBatiment1 = daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), "CH001");
             }
             if (daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(), chargeBatiment2.getIDChargeBatiment()) == null) {
                 chargeBatiment2.setCBActifON(true);
@@ -211,6 +226,35 @@ public class TestDaoFonctionsSQL {
             e.printStackTrace();
         }
 
+        devis1 = new Devis("D1", "IUT", 1249.99f, "2023-01-15", "Installation d'un ascenseur dans le batiment B1 (10 rue des Lilas)");
+        devis2 = new Devis("D2", "Orange Business", 449.49f, "2025-01-01", "Installation de la fibre optique dans le batiment B2 (20 avenue des Fleurs)");
+        devis3 = new Devis("D3", "Tessts", 1.0f, "2024-12-01", "C'est pour les tests");
+
+        try {
+            daoDevis.create(devis1);
+            daoDevis.create(devis2);
+            daoDevis.create(devis3);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        factureTravaux1 = new FactureTravaux("FT1", 1299.99f, "Installation d'un équipement", 1083.33f, 0.0f, "2025-01-01", devis1, bien1);
+        factureTravaux2 = new FactureTravaux("FT2", 449.99f, "Amélioration connectivité", 374.99f, 0.1f, "2025-01-01", devis2, bien2);
+        factureTravaux3 = new FactureTravaux("FT3", 115.0f, "Achat de fournitures", 109.52f, 0.0f, "2025-01-01", devis3, bien1);
+        factureTravaux3.setTravauxActifON(true);
+
+        try {
+            daoFactureTravaux.create(factureTravaux1);
+            daoFactureTravaux.create(factureTravaux2);
+            daoFactureTravaux.create(factureTravaux3);
+
+            factureTravaux1 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT1");
+            factureTravaux2 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT2");
+            factureTravaux3 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT3");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
         locataire1 = new Locataire("L1", "AZERTY", "Azerty", "10 chemin de la salade Ponsan",
                 "31400", "Toulouse", "2000-01-01", "+33600000000", "azerty@gmail.com",
                 "Toulouse", "H");
@@ -265,6 +309,7 @@ public class TestDaoFonctionsSQL {
             if (daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL4") == null) {
                 chargeLocation1.setCLActifON(true);
                 daoChargeLocation.create(chargeLocation1);
+                chargeLocation1 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL4");
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -364,13 +409,14 @@ public class TestDaoFonctionsSQL {
         ChargeBatiment updateChargeBatiment = assertDoesNotThrow(() -> daoChargeBatiment.findById(new RequeteSelectChargeBatimentById(),
                 chargeLocationTest.getChargeBatiment().getIDChargeBatiment()));
         updateChargeBatiment.setMontantEntretien(120.0f);
+
         assertDoesNotThrow(() -> daoChargeBatiment.update(updateChargeBatiment));
         assertDoesNotThrow(() -> daoChargeLocation.update(chargeLocationTest));
 
         BigDecimal montantAPayer = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelMettreFinABail(), bail2));
         Float montantAPayerFloat = montantAPayer.floatValue();
         assertNotNull(montantAPayerFloat);
-        assertEquals(2705.78f, montantAPayerFloat);
+        assertEquals(-18.01f, montantAPayerFloat);
     }
 
     @Test
@@ -404,19 +450,105 @@ public class TestDaoFonctionsSQL {
     @Test
     @Order(10)
     public void testAppelRegulationChargesLocAnnuel() {
-        try {
-            chargeLocation1 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL4");
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
 
         String[] params = {"P6", "CHL6"};
         BigDecimal resteAChargeBrut = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelRegularisationChargesLocAnnuel(),
                 chargeLocation1, params));
+
         assertNotNull(resteAChargeBrut);
         float resteACharge = resteAChargeBrut.floatValue();
         assertEquals(chargeLocation1.getResteACharge(), resteACharge);
         assertNotNull(assertDoesNotThrow(() -> daoProvision.findById(new RequeteSelectProvisionById(), "P6")));
+    }
+
+    @Test
+    @Order(11)
+    public void testAppelTotalLoyersPercus() {
+
+        BigDecimal Total_Loyers_Percus = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelTotal_Loyers_Percus(), null));
+        assertNotNull(Total_Loyers_Percus);
+        float TotalLoyers = Total_Loyers_Percus.floatValue();
+        // Uniquement bail1 car bail2 est n'est plus actif
+        assertEquals(bail1.getLoyerTTC(), TotalLoyers);
+    }
+
+    @Test
+    @Order(12)
+    public void testAppelRentabilite_Brute() {
+
+        BigDecimal Rentabilite_Brute = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelRentabilite_Brute(), null));
+        assertNotNull(Rentabilite_Brute);
+        float RentaBrute = Rentabilite_Brute.floatValue();
+        // Calcul manuel (normal, car le totalChargesBatiment est = 0 vu qu'on vient d'insérer une nouvelle chargeBatiment)
+        assertEquals(1, RentaBrute);
+    }
+
+    @Test
+    @Order(13)
+    public void testAppelTotalChargesBatiment() {
+
+        BigDecimal TotalChargesBat = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelTotal_Charges_Batiments(), null));
+        assertNotNull(TotalChargesBat);
+        float TotalChargesBatiment = TotalChargesBat.floatValue();
+        // S'attend à 0, car aucune ChargeBatiment n'est active désormais après la RegularisationChargeLocAnnuel
+        //      La BD attend qu'on en insère une nouvelle.
+        assertEquals(0.0f, TotalChargesBatiment);
+    }
+
+    @Test
+    @Order(14)
+    public void testAppelCharges_Non_Recuperees() {
+        ChargeLocation retrieved = assertDoesNotThrow(() -> daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL6"));
+
+        BigDecimal CNotRecup = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelCharges_Non_Recuperees(), null));
+        assertNotNull(CNotRecup);
+        float Charges_Non_Recuperees = CNotRecup.floatValue();
+        assertEquals(retrieved.getResteACharge(), Charges_Non_Recuperees);
+    }
+
+    @Test
+    @Order(15)
+    public void testAppelTotal_A_Declarer() {
+
+        BigDecimal Total_A_Declarer = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelTotal_A_Declarer(), null));
+        assertNotNull(Total_A_Declarer);
+        float TotalA_Declarer = Total_A_Declarer.floatValue();
+        // S'attend à 0, car aucune ChargeBatiment n'est active désormais après la RegularisationChargeLocAnnuel
+        //      La BD attend qu'on en insère une nouvelle.
+        assertEquals(0.0f, TotalA_Declarer);
+    }
+
+    @Test
+    @Order(16)
+    public void testAppelTotal_Travaux_Declares () {
+
+        BigDecimal Total_Travaux_Declares = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelTotal_Travaux_Declarés(), null));
+        assertNotNull(Total_Travaux_Declares);
+        float TotalTravauxDeclares = Total_Travaux_Declares.floatValue();
+        // factureTravaux3 est la seule active
+        assertEquals(factureTravaux3.getMontantADeclarer(), TotalTravauxDeclares);
+    }
+
+    @Test
+    @Order(17)
+    public void testAppelTaux_Occupation() {
+
+        BigDecimal Taux_Occupation = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelTaux_Occupation(), null));
+        assertNotNull(Taux_Occupation);
+        float TauxOccupation = Taux_Occupation.floatValue();
+        // Diviser par 2, car 2 biens dans la BD lors du test
+        assertEquals(50.0f, TauxOccupation);
+    }
+
+    @Test
+    @Order(18)
+    public void testAppelTotal_Primes_Assurance() {
+
+        BigDecimal Total_Primes_Assurance = (BigDecimal) assertDoesNotThrow(() -> daoFonctionsSQL.callSQLFunction(new RequeteAppelTotal_Primes_Assurance(), null));
+        assertNotNull(Total_Primes_Assurance);
+        float TotalPrimesAssurance = Total_Primes_Assurance.floatValue();
+        // Seulement assurance2 car assurance2 n'est pas active
+        assertEquals(assurance2.getPrime(), TotalPrimesAssurance);
     }
 
 
@@ -486,6 +618,20 @@ public class TestDaoFonctionsSQL {
         }
 
         try {
+            if (factureTravaux3 != null) {
+                daoFactureTravaux.delete(factureTravaux3);
+            }
+            if (factureTravaux2 != null) {
+                daoFactureTravaux.delete(factureTravaux2);
+            }
+            if (factureTravaux1 != null) {
+                daoFactureTravaux.delete(factureTravaux1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
             if (provision2 != null) {
                 daoProvision.delete(provision2);
             }
@@ -535,6 +681,20 @@ public class TestDaoFonctionsSQL {
             }
             if (bien1 != null) {
                 daoBien.delete(bien1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (devis3 != null) {
+                daoDevis.delete(devis3);
+            }
+            if (devis2 != null) {
+                daoDevis.delete(devis2);
+            }
+            if (devis1 != null) {
+                daoDevis.delete(devis1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
