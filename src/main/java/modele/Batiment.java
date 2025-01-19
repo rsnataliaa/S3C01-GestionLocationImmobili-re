@@ -1,8 +1,5 @@
 package modele;
 
-import modele.dao.DaoBatiment;
-
-import java.sql.SQLException;
 import java.util.Objects;
 
 public class Batiment {
@@ -12,6 +9,7 @@ public class Batiment {
     private String codePostal;
     private String Ville;
     private String DateConstruction;
+    private Boolean BatActifON;
 
 
     public Batiment(String ID, String Adresse, String CodePostal, String Ville, String Date) {
@@ -20,23 +18,17 @@ public class Batiment {
         this.codePostal = CodePostal;
         this.Ville = Ville;
         this.DateConstruction = Date;
-    }
-    public Batiment(String Adresse, String CodePostal, String Ville, String Date) {
-        this.IDBatiment = createIDBatiment();
-        this.Adresse = Adresse;
-        this.codePostal = CodePostal;
-        this.Ville = Ville;
-        this.DateConstruction = Date;
+        this.BatActifON = false;
     }
 
-    public String createIDBatiment() {
-        try {
-            int size = new DaoBatiment().findAll().size();
-            return "BAT" + (size + 1);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    public Boolean getBatActifON() {
+        return BatActifON;
     }
+
+    public void setBatActifON(Boolean batActifON) {
+        BatActifON = batActifON;
+    }
+
     public String getIDBatiment() {
         return this.IDBatiment;
     }
@@ -58,13 +50,19 @@ public class Batiment {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        if (!(o instanceof Batiment batiment)) return false;
-        return Objects.equals(this.IDBatiment, batiment.IDBatiment) && Objects.equals(this.Adresse, batiment.Adresse) && Objects.equals(this.codePostal, batiment.codePostal) && Objects.equals(this.Ville, batiment.Ville) && Objects.equals(this.DateConstruction, batiment.DateConstruction);
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Batiment batiment = (Batiment) o;
+        return Objects.equals(IDBatiment, batiment.IDBatiment) &&
+                Objects.equals(Adresse, batiment.Adresse) &&
+                Objects.equals(codePostal, batiment.codePostal) &&
+                Objects.equals(Ville, batiment.Ville) &&
+                Objects.equals(DateConstruction, batiment.DateConstruction) &&
+                Objects.equals(BatActifON, batiment.BatActifON);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.IDBatiment, this.Adresse, this.codePostal, this.Ville, this.DateConstruction);
+        return Objects.hash(IDBatiment, Adresse, codePostal, Ville, DateConstruction, BatActifON);
     }
 }

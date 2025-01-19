@@ -50,9 +50,9 @@ public class TestDaoLocataire {
         assertNotNull(retrieved3);
 
         // Vérification des données
-        assertTrue(locataire1.equals(retrieved1));
-        assertTrue(locataire2.equals(retrieved2));
-        assertTrue(locataire3.equals(retrieved3));
+        assertEquals(locataire1, retrieved1);
+        assertEquals(locataire2, retrieved2);
+        assertEquals(locataire3, retrieved3);
     }
 
     @Test
