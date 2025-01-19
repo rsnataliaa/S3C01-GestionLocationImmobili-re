@@ -556,7 +556,7 @@ public class TestDaoFonctionsSQL {
 
     @AfterAll
     public static void teardown() {
-        // Suppression des données créées lors des tests FonctionsSQL
+        // Suppression des données créées lors des tests
         try {
             ChargeLocation chargeLocationTest1 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL5");
             ChargeLocation chargeLocationTest2 = daoChargeLocation.findById(new RequeteSelectChargeLocationById(), "CHL6");
