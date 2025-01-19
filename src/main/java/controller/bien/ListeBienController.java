@@ -5,6 +5,6 @@ import utils.SceneManager;
 
 public class ListeBienController {
     public void openAjouterLogement(ActionEvent actionEvent) {
-        SceneManager.switchScene("Bien/AjouterBien.fxml");
+        SceneManager.switchScene("Bien/AjouterBienLogement.fxml");
     }
 }

@@ -1,7 +1,6 @@
 package modele.dao.requetes;
 
 import modele.Bail;
-import modele.Batiment;
 
 import java.sql.Date;
 import java.sql.PreparedStatement;

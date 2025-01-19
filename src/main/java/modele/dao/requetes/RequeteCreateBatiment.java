@@ -25,11 +25,8 @@ public class RequeteCreateBatiment extends Requete<Batiment> {
             prSt.setString(3, batiment.getCodePostal());
             prSt.setString(4, batiment.getVille());
             prSt.setDate(5, java.sql.Date.valueOf(batiment.getDateConstruction()));
-            if (batiment.getBatActifON()) {
-                prSt.setString(6, "O");
-            } else {
-                prSt.setString(6, "N");
-            }
+            if (batiment.getBatActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
         } catch (SQLException e) {
             e.printStackTrace();
         }

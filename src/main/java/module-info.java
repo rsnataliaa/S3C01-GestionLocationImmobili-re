@@ -7,6 +7,8 @@ module com.s.demo {
     requires java.sql;
     requires com.oracle.database.jdbc;
     requires java.desktop;
+    requires org.controlsfx.controls;
+
 
     opens vue to javafx.fxml;
     exports vue;

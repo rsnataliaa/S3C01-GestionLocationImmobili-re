@@ -1,6 +1,5 @@
 package modele.dao.requetes;
 
-import modele.ChargeBatiment;
 import modele.Location;
 
 import java.sql.Date;

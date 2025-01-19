@@ -7,6 +7,7 @@ import javafx.scene.control.TextField;
 import modele.Batiment;
 import modele.dao.Dao;
 import modele.dao.DaoBatiment;
+import org.controlsfx.control.ToggleSwitch;
 import utils.SceneManager;
 
 import java.sql.SQLException;
@@ -25,6 +26,9 @@ public class AjouterBatimentController {
     private DaoBatiment daoBatiment;
 
     @FXML
+    private ToggleSwitch actifSwitch;
+
+    @FXML
     private void initialize() {
         daoBatiment = new DaoBatiment();
     }
@@ -36,12 +40,14 @@ public class AjouterBatimentController {
         String ville = villeField.getText();
         String CP = CPField.getText();
         String dateDeConstruction = dateDeConstructionPicker.getValue().toString();
+        Batiment batiment = new Batiment(ID,adresse,CP , ville, dateDeConstruction );
+        batiment.setBatActifON(actifSwitch.isSelected());
         System.out.println(dateDeConstruction);
         try {
-            daoBatiment.create(new Batiment(ID,adresse,CP , ville, dateDeConstruction ));
+            daoBatiment.create(batiment);
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        SceneManager.goBack();
+        SceneManager.switchScene("Batiment/ListeBatiment.fxml");
     }
 }

@@ -1,7 +1,5 @@
 package modele.dao.requetes;
 
-import modele.ProtectionJuridique;
-
 import java.sql.CallableStatement;
 import java.sql.Date;
 import java.sql.SQLException;

@@ -9,7 +9,7 @@ public class RequeteUpdateBatiment extends Requete<Batiment> {
 
     @Override
     public String requete() {
-        return "UPDATE SAE_Batiment SET Adresse = ?, CP = ?, Ville = ?, DateConstruction = ?, BatActifON = ?" +
+        return "UPDATE SAE_Batiment SET Adresse = ?, CP = ?, Ville = ?, DateConstruction = ?, BatActifON = ? " +
                 "WHERE IDBatiment = ?";
     }
 
@@ -23,11 +23,8 @@ public class RequeteUpdateBatiment extends Requete<Batiment> {
             prSt.setString(2, batiment.getCodePostal());
             prSt.setString(3, batiment.getVille());
             prSt.setDate(4, java.sql.Date.valueOf(batiment.getDateConstruction()));
-            if (batiment.getBatActifON()) {
-                prSt.setString(5, "O");
-            } else {
-                prSt.setString(5, "N");
-            }
+            if (batiment.getBatActifON()) prSt.setString(5, "O");
+            else prSt.setString(5, "N");
             prSt.setString(6, batiment.getIDBatiment());
         } catch (SQLException e) {
             e.printStackTrace();

@@ -53,12 +53,7 @@ public class Batiment {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Batiment batiment = (Batiment) o;
-        return Objects.equals(IDBatiment, batiment.IDBatiment) &&
-                Objects.equals(Adresse, batiment.Adresse) &&
-                Objects.equals(codePostal, batiment.codePostal) &&
-                Objects.equals(Ville, batiment.Ville) &&
-                Objects.equals(DateConstruction, batiment.DateConstruction) &&
-                Objects.equals(BatActifON, batiment.BatActifON);
+        return Objects.equals(IDBatiment, batiment.IDBatiment) && Objects.equals(Adresse, batiment.Adresse) && Objects.equals(codePostal, batiment.codePostal) && Objects.equals(Ville, batiment.Ville) && Objects.equals(DateConstruction, batiment.DateConstruction) && Objects.equals(BatActifON, batiment.BatActifON);
     }
 
     @Override

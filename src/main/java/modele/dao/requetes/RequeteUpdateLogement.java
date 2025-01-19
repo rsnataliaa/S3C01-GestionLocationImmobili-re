@@ -1,16 +1,14 @@
 package modele.dao.requetes;
 
-import modele.Assurance;
 import modele.Logement;
 
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class RequeteUpdateLogement extends Requete<modele.Logement> {
     @Override
     public String requete() {
-        return "UPDATE SAE_Logement SET NbDePiece = ?, Equipements = ? WHERE IDBien = ?";
+        return "UPDATE SAE_Logement SET NbDePieces = ?, Equipements = ? WHERE IDBien = ?";
     }
 
     @Override
