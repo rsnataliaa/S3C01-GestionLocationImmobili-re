@@ -11,7 +11,7 @@ public class RequeteUpdateBail extends Requete<Bail> {
     @Override
     public String requete() {
         return "UPDATE SAE_Bail SET LoyerTTC = ? , CautionTTC = ? , IndiceInitial = ? , DateSignatureBail = ? " +
-                ", ValeurProvisionInitiale = ? , StatutDuBail = ? , IDBien = ? WHERE IDContrat = ?";
+                ", ValeurProvisionInitiale = ? , BailActifON = ? , IDBien = ? WHERE IDContrat = ?";
     }
 
     @Override
@@ -25,7 +25,8 @@ public class RequeteUpdateBail extends Requete<Bail> {
             prSt.setInt(3, bail.getIndiceInitial());
             prSt.setDate(4, Date.valueOf(bail.getDateSignatureBail()));
             prSt.setFloat(5, bail.getValeurProvisionInitiale());
-            prSt.setString(6, bail.getStatutBail());
+            if (bail.getBailActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
             if (bail.getBien().getIDBien() == null) {
                 prSt.setNull(7, java.sql.Types.VARCHAR);
             } else {

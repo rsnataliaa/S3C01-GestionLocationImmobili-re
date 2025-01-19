@@ -13,7 +13,8 @@ public class Main extends Application {
         primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/maison.png"))));
         SceneManager.setStage(primaryStage);
         SceneManager.switchScene("Accueil.fxml");
-        primaryStage.setTitle("LocaPro");
+        primaryStage.setTitle("Application JavaFX");
+        primaryStage.setResizable(false);
         primaryStage.show();
     }
 

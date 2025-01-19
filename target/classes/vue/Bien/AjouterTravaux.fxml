@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="399.0" layoutY="34.0" text="Ajouter une facture de travaux">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <TextField layoutX="139.0" layoutY="266.0" prefHeight="37.0" prefWidth="413.0" />
+      <DatePicker layoutX="139.0" layoutY="551.0" prefHeight="37.0" prefWidth="195.0" promptText="JJ/MM/AA" />
+      <Label layoutX="141.0" layoutY="239.0" text="Numéro de la facture">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <fx:include source="../Annuler.fxml"/>
+      <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
+      <Label layoutX="128.0" layoutY="126.0" text="Ajouter les informations :">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <ComboBox layoutX="388.0" layoutY="187.0" prefHeight="37.0" prefWidth="171.0" promptText="Le devis" />
+      <Label layoutX="140.0" layoutY="519.0" text="Date de payement">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField layoutX="377.0" layoutY="347.0" prefHeight="37.0" prefWidth="178.0" promptText="€" />
+      <Label layoutX="377.0" layoutY="315.0" text="Montant non déductible">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField layoutX="139.0" layoutY="430.0" prefHeight="72.0" prefWidth="413.0" />
+      <Label layoutX="140.0" layoutY="399.0" text="Nature des travaux">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField layoutX="139.0" layoutY="349.0" prefHeight="37.0" prefWidth="178.0" promptText="€" />
+      <Label layoutX="139.0" layoutY="317.0" text="Montant TTC">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Button layoutX="609.0" layoutY="181.0" maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="113.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouveau devis" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
+      <ComboBox layoutX="140.0" layoutY="187.0" prefHeight="37.0" prefWidth="171.0" promptText="Le bien *" />
+      <Label layoutX="501.0" layoutY="751.0" text="* : informations non modifiable">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>

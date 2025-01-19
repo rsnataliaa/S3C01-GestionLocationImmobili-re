@@ -9,6 +9,7 @@ public class Document {
     private String typeDocument;
     private String dateAjout;
     private File fichier;
+    private Boolean ArchiverON;
     private Bail bail;
 
     public Document(String IDDocument, String NomDocument, String TypeDocument, String LienDocument, String  dateAjout, Bail contrat) {
@@ -17,9 +18,17 @@ public class Document {
         this.typeDocument = TypeDocument;
         this.fichier = new File(LienDocument);
         this.dateAjout = dateAjout;
+        this.ArchiverON = false;
         this.bail = contrat;
     }
 
+    public Boolean getArchiverON() {
+        return ArchiverON;
+    }
+
+    public void setArchiverON(Boolean archiverON) {
+        ArchiverON = archiverON;
+    }
 
     public String getDateAjout() {
         return this.dateAjout;

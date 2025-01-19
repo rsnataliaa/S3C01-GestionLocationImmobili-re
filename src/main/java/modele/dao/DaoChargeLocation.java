@@ -64,22 +64,23 @@ public class DaoChargeLocation extends DaoModele<ChargeLocation> implements Dao<
             int nbMois = curseur.getInt("NbMoisOccupation");
             int nouvelIndice = curseur.getInt("NouvelIndice");
             int ancienIndice = curseur.getInt("AncienIndice");
-            String statutRegularisation = curseur.getString("StatutRegularisationLocation");
             Bail bail = new DaoBail().findById(new RequeteSelectBailById(), curseur.getString("IDContrat"));
             ChargeBatiment ChargeBatiment = new DaoChargeBatiment().findById(new RequeteSelectChargeBatimentById(), curseur.getString("IDChargeBatiment"));
 
-            ChargeLocation chargeLoc = new ChargeLocation(iDChargeLocation, dateCharge, nbMois, nouvelIndice, ancienIndice, statutRegularisation, bail, ChargeBatiment);
+            ChargeLocation chargeLoc = new ChargeLocation(iDChargeLocation, dateCharge, nbMois, nouvelIndice, ancienIndice, bail, ChargeBatiment);
 
-            chargeLoc.setConsommation(curseur.getFloat("consommation"));
-            chargeLoc.setPrixConso(curseur.getFloat("prixConso"));
-            chargeLoc.setLocationEau(curseur.getFloat("locationEau"));
-            chargeLoc.setTotalChargeEau(curseur.getFloat("totalChargeEau"));
-            chargeLoc.setMontantOrdureMenagere(curseur.getFloat("ordureMenagere"));
-            chargeLoc.setMontantElectricite(curseur.getFloat("electricite"));
-            chargeLoc.setMontantEntretien(curseur.getFloat("entretien"));
-            chargeLoc.setTotalCharges(curseur.getFloat("totalCharge"));
-            chargeLoc.setResteACharge(curseur.getFloat("resteACharge"));
-            chargeLoc.setNouvelleProvision(curseur.getFloat("nouvelleProvision"));
+            chargeLoc.setCLActifON(curseur.getString("CLActifON").equals("O"));
+            chargeLoc.setConsommation(curseur.getObject("consommation", Float.class));
+            chargeLoc.setPrixConso(curseur.getObject("prixConso", Float.class));
+            chargeLoc.setLocationEau(curseur.getObject("locationEau", Float.class));
+            chargeLoc.setTotalChargeEau(curseur.getObject("totalChargeEau", Float.class));
+            chargeLoc.setMontantOrdureMenagere(curseur.getObject("ordureMenagere", Float.class));
+            chargeLoc.setMontantElectricite(curseur.getObject("electricite", Float.class));
+            chargeLoc.setMontantEntretien(curseur.getObject("entretien", Float.class));
+            chargeLoc.setTotalCharges(curseur.getObject("totalCharge", Float.class));
+            chargeLoc.setResteACharge(curseur.getObject("resteACharge", Float.class));
+            chargeLoc.setNouvelleProvision(curseur.getObject("nouvelleProvision", Float.class));
+
             return chargeLoc;
         } catch (SQLException e) {
             e.printStackTrace();

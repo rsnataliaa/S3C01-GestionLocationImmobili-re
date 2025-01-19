@@ -89,11 +89,14 @@ public class TestDaoLocataire {
 
         // Insertion dans la BD
         try {
-            daoLocataire.create(locataireToDelete);
+            if (daoLocataire.findById(new RequeteSelectLocataireById(), "L4") == null) {
+                daoLocataire.create(locataireToDelete);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
+        // Suppression du locataire à supprimer
         assertDoesNotThrow(() -> daoLocataire.delete(locataireToDelete));
 
         // Vérification de la suppression
@@ -112,6 +115,7 @@ public class TestDaoLocataire {
             Locataire locataire1 = daoLocataire.findById(new RequeteSelectLocataireById(), "L1");
             Locataire locataire2 = daoLocataire.findById(new RequeteSelectLocataireById(), "L2");
             Locataire locataire3 = daoLocataire.findById(new RequeteSelectLocataireById(), "L3");
+            Locataire locataire4 = daoLocataire.findById(new RequeteSelectLocataireById(), "L4");
 
             if (locataire1 != null) {
                 daoLocataire.delete(locataire1);
@@ -121,6 +125,9 @@ public class TestDaoLocataire {
             }
             if (locataire3 != null) {
                 daoLocataire.delete(locataire3);
+            }
+            if (locataire4 != null) {
+                daoLocataire.delete(locataire4);
             }
         } catch (SQLException e) {
             e.printStackTrace();
