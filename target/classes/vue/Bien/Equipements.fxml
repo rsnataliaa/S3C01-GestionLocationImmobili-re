@@ -30,4 +30,8 @@
             </TableColumn>
         </columns>
     </TableView>
+
+    <!-- Bouton Supprimer -->
+    <Button text="Supprimer" onAction="#supprimerEquipement" />
 </VBox>
+

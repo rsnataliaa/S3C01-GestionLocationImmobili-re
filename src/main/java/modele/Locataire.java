@@ -79,7 +79,7 @@ public class Locataire {
         this.Ville = ville;
     }
 
-    public String getDateNaissance() {
+    public String getDateNaissance() {System.out.println(this.DateNaissance);
         return this.DateNaissance;
     }
 
