@@ -4,25 +4,37 @@ import modele.dao.DaoProtectionJuridique;
 import modele.dao.requetes.RequeteSelectProtectionJuridiqueById;
 
 import java.sql.SQLException;
+import java.util.Objects;
 
 public class ProtectionJuridique {
 
     private String IDProtectionJuridique;
-    private float ValeurProtectionJuridique;
-    private int nbProtectionJuridique;
+    private Float ValeurProtectionJuridique;
+    private Integer nbProtectionJuridique;
     private String DatePJ;
     private Float augmentationProtectionJuridique;
+    private Boolean PJActifON;
     private String IDProtectionJuridiquePrecedente;
+
 
     private static final DaoProtectionJuridique daoProtectionJuridique = new DaoProtectionJuridique();
 
-    public ProtectionJuridique(String ID, float valeur, int nb, String Date, String IDPJPrec) {
+    public ProtectionJuridique(String ID, Float valeur, Integer nb, String Date, String IDPJPrec) {
         this.IDProtectionJuridique = ID;
         this.ValeurProtectionJuridique = valeur;
         this.nbProtectionJuridique = nb;
         this.DatePJ = Date;
         this.augmentationProtectionJuridique = null;
+        this.PJActifON = false;
         this.IDProtectionJuridiquePrecedente = IDPJPrec;
+    }
+
+    public Boolean getPJActifON() {
+        return PJActifON;
+    }
+
+    public void setPJActifON(Boolean PJActifON) {
+        this.PJActifON = PJActifON;
     }
 
     public String getIDProtectionJuridique() {
@@ -64,4 +76,28 @@ public class ProtectionJuridique {
         this.augmentationProtectionJuridique = augmentationProtectionJuridique;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        ProtectionJuridique that = (ProtectionJuridique) o;
+        return Objects.equals(IDProtectionJuridique, that.IDProtectionJuridique) && Objects.equals(ValeurProtectionJuridique, that.ValeurProtectionJuridique) && Objects.equals(nbProtectionJuridique, that.nbProtectionJuridique) && Objects.equals(DatePJ, that.DatePJ)  && Objects.equals(PJActifON, that.PJActifON) && Objects.equals(IDProtectionJuridiquePrecedente, that.IDProtectionJuridiquePrecedente);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(IDProtectionJuridique, ValeurProtectionJuridique, nbProtectionJuridique, DatePJ, augmentationProtectionJuridique, PJActifON, IDProtectionJuridiquePrecedente);
+    }
+
+    @Override
+    public String toString() {
+        return "ProtectionJuridique{" +
+                "IDProtectionJuridique='" + IDProtectionJuridique + '\'' +
+                ", ValeurProtectionJuridique=" + ValeurProtectionJuridique +
+                ", nbProtectionJuridique=" + nbProtectionJuridique +
+                ", DatePJ='" + DatePJ + '\'' +
+                ", augmentationProtectionJuridique=" + augmentationProtectionJuridique +
+                ", PJActifON=" + PJActifON +
+                ", IDProtectionJuridiquePrecedente='" + IDProtectionJuridiquePrecedente + '\'' +
+                '}';
+    }
 }

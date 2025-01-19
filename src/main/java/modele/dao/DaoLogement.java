@@ -24,7 +24,7 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le logement ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -38,7 +38,7 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le logement existe déjà dans la BD");
         }
     }
 
@@ -52,22 +52,20 @@ public class DaoLogement extends DaoModele<Logement> implements Dao<Logement> {
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("Le logement ne doit pas être vide et doit exister dans la BD");
         }
     }
 
     @Override
     protected Logement creerInstance(ResultSet curseur) throws SQLException {
         try {
-            String ID = curseur.getString("IDBien");
-            String NumFiscal = curseur.getString("NumeroFiscal");
-            String compAddr = curseur.getString("ComplementAdresse");
-            float Surface = curseur.getFloat("Surface");
-            String Statut = curseur.getString("StatutDuBien");
-            Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatiment(), curseur.getString("IDBatiment"));
-            String IDBienAssocie = curseur.getString("IDBienAssocier");
+            Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
             int nbPiece = curseur.getInt("NbDePiece");
-            return new Logement(ID, NumFiscal, Surface, Statut, compAddr, Bat, IDBienAssocie, nbPiece);
+
+            Logement logement = new Logement(bien, nbPiece);
+            logement.setStringEquipements(curseur.getString("Equipements"));
+
+            return logement;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

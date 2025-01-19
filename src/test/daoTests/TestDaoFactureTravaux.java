@@ -137,7 +137,7 @@ public class TestDaoFactureTravaux {
     @Test
     @Order(3)
     public void testUpdateFactureTravaux() {
-        FactureTravaux updatedFactureTravaux = new FactureTravaux("FT3", 119.9f, "Installation d'un équipement", 114.19f, 0.0f, "2020-10-01", devis1, bien1);
+        FactureTravaux updatedFactureTravaux = new FactureTravaux("FT3", 119.9f, "Installation d'un équipement", 114.19f, 0.0f, "2024-10-01", devis1, bien1);
 
         // Mise à jour dans la BD de la FactureTravaux
         assertDoesNotThrow(() -> daoFactureTravaux.update(updatedFactureTravaux));
@@ -183,51 +183,55 @@ public class TestDaoFactureTravaux {
             FactureTravaux factureTravaux1 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT1");
             FactureTravaux factureTravaux2 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT2");
             FactureTravaux factureTravaux3 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT3");
+            FactureTravaux factureTravaux4 = daoFactureTravaux.findById(new RequeteSelectFactureTravauxById(), "FT4");
 
-            if (factureTravaux1 != null) {
-                daoFactureTravaux.delete(factureTravaux1);
-            }
-            if (factureTravaux2 != null) {
-                daoFactureTravaux.delete(factureTravaux2);
+            if (factureTravaux4 != null) {
+                daoFactureTravaux.delete(factureTravaux4);
             }
             if (factureTravaux3 != null) {
                 daoFactureTravaux.delete(factureTravaux3);
             }
+            if (factureTravaux2 != null) {
+                daoFactureTravaux.delete(factureTravaux2);
+            }
+            if (factureTravaux1 != null) {
+                daoFactureTravaux.delete(factureTravaux1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (bien1 != null) {
-                daoBien.delete(bien1);
-            }
             if (bien2 != null) {
                 daoBien.delete(bien2);
             }
+            if (bien1 != null) {
+                daoBien.delete(bien1);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (devis1 != null) {
-                daoDevis.delete(devis1);
+            if (devis3 != null) {
+                daoDevis.delete(devis3);
             }
             if (devis2 != null) {
                 daoDevis.delete(devis2);
             }
-            if (devis3 != null) {
-                daoDevis.delete(devis3);
+            if (devis1 != null) {
+                daoDevis.delete(devis1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
-            }
             if (batiment2 != null) {
                 daoBatiment.delete(batiment2);
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

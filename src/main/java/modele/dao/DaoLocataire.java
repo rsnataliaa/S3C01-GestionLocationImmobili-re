@@ -70,6 +70,7 @@ public class DaoLocataire extends DaoModele<Locataire> implements Dao<Locataire>
             String email = curseur.getString("Mail");
             String lieuNaissance = curseur.getString("Lieu_De_Naissance");
             String civilite = curseur.getString("Civilite");
+
             return new Locataire(IDLocataire, nom, prenom, adresse, codePostal, ville, dateNaissance, numTelephone, email, lieuNaissance, civilite);
         } catch (SQLException e) {
             e.printStackTrace();

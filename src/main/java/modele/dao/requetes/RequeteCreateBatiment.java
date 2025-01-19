@@ -10,8 +10,8 @@ public class RequeteCreateBatiment extends Requete<Batiment> {
 
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Batiment (IDBatiment, Adresse, CP, Ville, DateConstruction) " +
-                "VALUES (?, ?, ?, ?, ?)";
+        return "INSERT INTO SAE_Batiment (IDBatiment, Adresse, CP, Ville, DateConstruction, BatActifON) " +
+                "VALUES (?, ?, ?, ?, ?, ?)";
     }
 
     @Override
@@ -25,6 +25,8 @@ public class RequeteCreateBatiment extends Requete<Batiment> {
             prSt.setString(3, batiment.getCodePostal());
             prSt.setString(4, batiment.getVille());
             prSt.setDate(5, java.sql.Date.valueOf(batiment.getDateConstruction()));
+            if (batiment.getBatActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
         } catch (SQLException e) {
             e.printStackTrace();
         }

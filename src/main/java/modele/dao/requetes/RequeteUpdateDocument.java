@@ -11,7 +11,7 @@ import java.sql.SQLException;
 public class RequeteUpdateDocument extends Requete<modele.Document> {
     @Override
     public String requete() {
-        return "UPDATE SAE_Document SET NomDocument= ?, TypeDocument= ?, FileData= ?, DateAjout= ?, IDContrat = ? " +
+        return "UPDATE SAE_Document SET NomDocument= ?, TypeDocument= ?, FileData= ?, DateAjout= ?,ArchiverON = ?, IDContrat = ? " +
                 "WHERE IDDocument = ?";
     }
 
@@ -25,8 +25,10 @@ public class RequeteUpdateDocument extends Requete<modele.Document> {
             prSt.setString(2, document.getTypeDocument());
             prSt.setBlob(3, new FileInputStream(document.getFichier()));
             prSt.setDate(4, Date.valueOf(document.getDateAjout()));
-            prSt.setString(5, document.getBail().getIDContrat());
-            prSt.setString(6, document.getIDDocument());
+            if (document.getArchiverON()) prSt.setString(5, "O");
+            else prSt.setString(5, "N");
+            prSt.setString(6, document.getBail().getIDContrat());
+            prSt.setString(7, document.getIDDocument());
         }  catch (SQLException | FileNotFoundException e) {
             e.printStackTrace();
         }

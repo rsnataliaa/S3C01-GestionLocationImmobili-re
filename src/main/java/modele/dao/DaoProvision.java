@@ -24,7 +24,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("La protection juridique existe déjà dans la BD");
+            throw new IllegalArgumentException("La provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -52,7 +52,7 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
                 e.printStackTrace();
             }
         } else {
-            throw new IllegalArgumentException("Impossible de Supprimer : La provision n'existe pas dans la BD");
+            throw new IllegalArgumentException("La provision ne doit pas être vide et doit exister dans la BD");
         }
     }
 
@@ -61,11 +61,14 @@ public class DaoProvision extends DaoModele<Provision> implements Dao<Provision>
         try {
             String IDProvision = curseur.getString("IDProvision");
             float ValeurProvision = curseur.getFloat("ValeurProvision");
-            String DebutProvision = String.valueOf((curseur.getString("DebutProvision")));
-            String FinProvision = String.valueOf((curseur.getString("FinProvision")));
-            String StatutProvision = String.valueOf((curseur.getString("StatutProvision")));
+            String DebutProvision = curseur.getString("DebutProvision").replaceFirst(" 00:00:00","");
+            String FinProvision = curseur.getString("FinProvision").replaceFirst(" 00:00:00","");
             Bail bail = new DaoBail().findById(new RequeteSelectBailById(), curseur.getString("IDContrat"));
-            return new Provision(IDProvision, ValeurProvision, DebutProvision, FinProvision,StatutProvision, bail);
+
+            Provision prov = new Provision(IDProvision, ValeurProvision, DebutProvision, FinProvision, bail);
+            prov.setProvisionActifON(curseur.getString("ProvisionActifON").equals("O"));
+
+            return prov;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

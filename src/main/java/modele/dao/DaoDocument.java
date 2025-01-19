@@ -65,8 +65,11 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
             String TypeDocument = curseur.getString("TypeDocument");
             String LienDocument = curseur.getString("LienDocument");
             String dateAjout = curseur.getString("dateAjout");
-            return new Document(IDDocument, NomDocument, TypeDocument, LienDocument, dateAjout, bail);
 
+            Document doc = new Document(IDDocument, NomDocument, TypeDocument, LienDocument, dateAjout, bail);
+            doc.setArchiverON(curseur.getString("ArchiverON").equals("O"));
+
+            return doc;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

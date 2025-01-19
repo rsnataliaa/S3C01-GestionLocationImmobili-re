@@ -61,46 +61,27 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
         try {
             String IDChargeBatiment = curseur.getString("IDChargeBatiment");
             String AnneeCharge = curseur.getString("AnneeCharge");
-            String FrequenceChargeElec = curseur.getString("FrequenceChargeElec");
-            int totalCotisationTaxeFonciere = curseur.getInt("TotalDesCotisations_TF");
-            float OrdureMenagere = curseur.getFloat("OrdureMenagere");
-            float Pourcentage = curseur.getFloat("Pourcentage");
-            String frequenceChargeEau = curseur.getString("FrequenceChargeEau");
-            String StatutRegularisationBatiment = curseur.getString("StatutRegularisationBatiment");
+            Integer FrequenceChargeElec = curseur.getInt("FrequenceChargeElec");
+            Integer totalCotisationTaxeFonciere = curseur.getInt("TotalDesCotisations_TF");
+            Float OrdureMenagere = curseur.getFloat("OrdureMenagere");
+            Float Pourcentage = curseur.getFloat("Pourcentage");
+            Integer frequenceChargeEau = curseur.getInt("FrequenceChargeEau");
 
             Batiment batiment = new DaoBatiment().findById(
                     new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
 
             ChargeBatiment chargeBatiment = new ChargeBatiment(IDChargeBatiment, AnneeCharge, FrequenceChargeElec,
-                    totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, StatutRegularisationBatiment, batiment);
+                    totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, batiment);
 
-            if (curseur.getFloat("electricite") > 0.0) {
-                chargeBatiment.setMontantElectricite(curseur.getFloat("electricite"));
-            }
+            chargeBatiment.setCBActifON(curseur.getString("CBActifON").equals("O"));
+            chargeBatiment.setMontantElectricite(curseur.getObject("electricite", Float.class));
+            chargeBatiment.setMontantADeclarer(curseur.getObject("aDeclarer", Float.class));
+            chargeBatiment.setMontantEntretien(curseur.getObject("entretien", Float.class));
+            chargeBatiment.setEauConsommation(curseur.getObject("eauConsommation", Integer.class));
+            chargeBatiment.setEauTotalFacture(curseur.getObject("eauTotalFacture", Float.class));
+            chargeBatiment.setEauMontantBaseCompteur(curseur.getObject("eauCompteur", Float.class));
+            chargeBatiment.setEauPrixMoyenConsommation(curseur.getObject("eauPrixMoyenConso", Float.class));
 
-            if (curseur.getFloat("aDeclarer") > 0.0) {
-                chargeBatiment.setMontantADeclarer(curseur.getFloat("aDeclarer"));
-            }
-
-            if (curseur.getFloat("entretien") > 0.0) {
-                chargeBatiment.setMontantEntretien(curseur.getFloat("entretien"));
-            }
-
-            if (curseur.getInt("eauConsommation") > 0.0) {
-                chargeBatiment.setEauConsommation(curseur.getInt("eauConsommation"));
-            }
-
-            if (curseur.getFloat("eauTotalFacture") > 0.0) {
-                chargeBatiment.setEauTotalFacture(curseur.getFloat("eauTotalFacture"));
-            }
-
-            if (curseur.getFloat("eauCompteur") > 0.0) {
-                chargeBatiment.setEauMontantBaseCompteur(curseur.getFloat("eauCompteur"));
-            }
-
-            if (curseur.getFloat("eauPrixMoyenConso") > 0.0) {
-                chargeBatiment.setEauPrixMoyenConsommation(curseur.getFloat("eauPrixMoyenConso"));
-            }
             return chargeBatiment;
         } catch (SQLException e) {
             e.printStackTrace();

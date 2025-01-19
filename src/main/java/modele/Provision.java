@@ -1,22 +1,25 @@
 package modele;
 
+import java.util.Objects;
+
 public class Provision {
 
     private String IDProvision;
     private float ValeurProvision;
     private String DebutProvision;
     private String FinProvision;
-    private String Statut;
+    private Boolean ProvisionActifON;
     private Bail Bail;
 
-    public Provision(String IDProvision, float ValeurProvision, String DebutProvision, String FinProvision, String Statut, Bail bail) {
+    public Provision(String IDProvision, float ValeurProvision, String DebutProvision, String FinProvision, Bail bail) {
         this.IDProvision = IDProvision;
         this.ValeurProvision = ValeurProvision;
         this.DebutProvision = DebutProvision;
         this.FinProvision = FinProvision;
-        this.Statut = Statut;
+        this.ProvisionActifON = false;
         this.Bail = bail;
     }
+
 
     public String getIDProvision() {
         return this.IDProvision;
@@ -58,8 +61,12 @@ public class Provision {
         this.Bail = bail;
     }
 
-    public String getStatut() {
-        return this.Statut;
+    public Boolean getProvisionActifON() {
+        return this.ProvisionActifON;
+    }
+
+    public void setProvisionActifON(Boolean provisionActifON) {
+        this.ProvisionActifON = provisionActifON;
     }
 
     @Override
@@ -69,8 +76,25 @@ public class Provision {
                 ", ValeurProvision=" + ValeurProvision +
                 ", DebutProvision='" + DebutProvision + '\'' +
                 ", FinProvision='" + FinProvision + '\'' +
-                ", Statut='" + Statut + '\'' +
+                ", Statut='" + ProvisionActifON + '\'' +
                 ", Bail=" + Bail +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Provision provision = (Provision) o;
+        return Float.compare(ValeurProvision, provision.ValeurProvision) == 0 &&
+                Objects.equals(IDProvision, provision.IDProvision) &&
+                Objects.equals(DebutProvision, provision.DebutProvision) &&
+                Objects.equals(FinProvision, provision.FinProvision) &&
+                Objects.equals(ProvisionActifON, provision.ProvisionActifON) &&
+                Objects.equals(provision.getBail().getIDContrat(), Bail.getIDContrat());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(IDProvision, ValeurProvision, DebutProvision, FinProvision, ProvisionActifON, Bail);
     }
 }

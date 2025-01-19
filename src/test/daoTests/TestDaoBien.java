@@ -34,10 +34,12 @@ public class TestDaoBien {
 
         try {
 
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
                 daoBatiment.create(batiment1);
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
+            }
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
                 daoBatiment.create(batiment2);
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

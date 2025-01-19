@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="491.0" layoutY="36.0" text="Facture de Travaux">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <TextField layoutX="139.0" layoutY="194.0" prefHeight="37.0" prefWidth="413.0" />
+      <DatePicker layoutX="139.0" layoutY="479.0" prefHeight="37.0" prefWidth="195.0" promptText="JJ/MM/AA" />
+      <Label layoutX="141.0" layoutY="167.0" text="Numéro de la facture">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <fx:include source="../Annuler.fxml"/>
+      <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
+      <Label layoutX="128.0" layoutY="126.0" text="Modifier les informations :">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Button layoutX="559.0" layoutY="708.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="163.0" style="-fx-background-color: D36060;" text="SUPPRIMER LA FACTURE" />
+      <Button layoutX="991.0" layoutY="194.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Le devis" />
+      <TextField layoutX="813.0" layoutY="347.0" prefHeight="37.0" prefWidth="178.0" promptText="€" />
+      <Label layoutX="813.0" layoutY="315.0" text="Montant à déclarer">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <ComboBox layoutX="388.0" layoutY="479.0" prefHeight="37.0" prefWidth="171.0" promptText="Le devis" />
+      <Button layoutX="801.0" layoutY="194.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="114.0" text="Le bien" />
+      <Label layoutX="801.0" layoutY="271.0" text="Calculs :">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="140.0" layoutY="447.0" text="Date de payement">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField layoutX="377.0" layoutY="275.0" prefHeight="37.0" prefWidth="178.0" promptText="€" />
+      <Label layoutX="377.0" layoutY="243.0" text="Montant non déductible">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField layoutX="139.0" layoutY="358.0" prefHeight="72.0" prefWidth="413.0" />
+      <Label layoutX="140.0" layoutY="327.0" text="Nature des travaux">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField layoutX="139.0" layoutY="277.0" prefHeight="37.0" prefWidth="178.0" promptText="€" />
+      <Label layoutX="139.0" layoutY="245.0" text="Montant TTC">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>

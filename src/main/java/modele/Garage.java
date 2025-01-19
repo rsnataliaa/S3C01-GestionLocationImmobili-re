@@ -19,6 +19,7 @@ public class Garage extends Bien {
         return Acces;
     }
     public void setAcces(String acces) {
+        if (acces.equals("")) throw new IllegalArgumentException("Acces invalide");
         Acces = acces;
     }
 

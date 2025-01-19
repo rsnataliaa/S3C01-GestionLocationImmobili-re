@@ -3,12 +3,13 @@ import modele.dao.DaoBien;
 import modele.dao.requetes.RequeteSelectBienById;
 
 import java.sql.SQLException;
+import java.util.Objects;
 
 public class Bien {
 
     private String IDBien;
     private String NumeroFiscal;
-    private float Surface;
+    private Float Surface;
     private String StatutBien;
     private String ComplementAdresse;
 
@@ -16,7 +17,7 @@ public class Bien {
     private String IDBienAssocie;
 
 
-    public Bien(String ID, String NumFiscal, float Surface, String Statut, String compAddr, Batiment Bat, String IDBienAssocie) {
+    public Bien(String ID, String NumFiscal, Float Surface, String Statut, String compAddr, Batiment Bat, String IDBienAssocie) {
         this.IDBien = ID;
         this.NumeroFiscal = NumFiscal;
         this.Surface = Surface;
@@ -34,7 +35,7 @@ public class Bien {
         return this.NumeroFiscal;
     }
 
-    public float getSurface() {
+    public Float getSurface() {
         return this.Surface;
     }
 
@@ -61,5 +62,44 @@ public class Bien {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public void setIDBien(String IDBien) {
+        this.IDBien = IDBien;
+    }
+
+    public void setNumeroFiscal(String numeroFiscal) {
+        NumeroFiscal = numeroFiscal;
+    }
+
+    public void setSurface(Float surface) {
+        Surface = surface;
+    }
+
+    public void setStatutBien(String statutBien) {
+        StatutBien = statutBien;
+    }
+
+    public void setComplementAdresse(String complementAdresse) {
+        ComplementAdresse = complementAdresse;
+    }
+
+    public void setBatiment(modele.Batiment batiment) {
+        Batiment = batiment;
+    }
+
+    public void setIDBienAssocie(String IDBienAssocie) {
+        this.IDBienAssocie = IDBienAssocie;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Bien bien)) return false;
+        return Float.compare(Surface, bien.Surface) == 0 && Objects.equals(IDBien, bien.IDBien) && Objects.equals(NumeroFiscal, bien.NumeroFiscal) && Objects.equals(StatutBien, bien.StatutBien) && Objects.equals(ComplementAdresse, bien.ComplementAdresse) && this.getBatiment().equals(bien.getBatiment()) && Objects.equals(IDBienAssocie, bien.IDBienAssocie);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(IDBien, NumeroFiscal, Surface, StatutBien, ComplementAdresse, Batiment, IDBienAssocie);
     }
 }

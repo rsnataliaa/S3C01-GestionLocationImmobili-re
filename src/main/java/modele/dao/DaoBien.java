@@ -66,10 +66,11 @@ public class DaoBien extends DaoModele<Bien> implements Dao<Bien> {
             String Statut = curseur.getString("StatutDuBien");
             Batiment Bat = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
             String IDBienAssocie = curseur.getString("IDBienAssocier");
+
             return new Bien(ID, NumFiscal, Surface, Statut, compAddr, Bat,IDBienAssocie );
         } catch (SQLException e) {
             e.printStackTrace();
+            return null;
         }
-        return null;
     }
 }
