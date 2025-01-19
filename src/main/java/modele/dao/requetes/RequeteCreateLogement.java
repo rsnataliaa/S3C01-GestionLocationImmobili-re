@@ -8,8 +8,8 @@ import java.sql.SQLException;
 public class RequeteCreateLogement extends Requete<modele.Logement> {
     @Override
     public String requete() {
-        return "INSERT INTO SAE_Logement (NbDePieces, Equipements ,IDBien)" +
-                "VALUES (?,?,?)";
+        return "INSERT INTO SAE_Logement (NbDePiece, Equipements ,IDBien)" +
+                "VALUES (?, ?, ?)";
     }
 
     @Override
