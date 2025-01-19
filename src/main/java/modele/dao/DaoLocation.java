@@ -64,8 +64,10 @@ public class DaoLocation extends DaoModele<Location> implements Dao<Location> {
             String DateDernierLoyer = curseur.getString("DernierLoyerPayer").replaceFirst(" 00:00:00","");
             float paiementAEffectuer = curseur.getFloat("PaiementsAEffectuer");
             Locataire loc = new DaoLocataire().findById(new RequeteSelectLocataireById(), curseur.getString("IDLocataire"));
+
             Location location = new Location(bail, dateFinBail, DateDernierLoyer, paiementAEffectuer, loc);
             location.setPaiementAJour(curseur.getString("PaiementsAJour").equals("O"));
+
             return location;
         } catch (SQLException e) {
             e.printStackTrace();

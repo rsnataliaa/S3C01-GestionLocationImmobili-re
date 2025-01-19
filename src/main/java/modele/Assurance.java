@@ -18,6 +18,7 @@ public class Assurance {
     private ProtectionJuridique ProtectionJuridique;
     private Batiment Batiment;
     private String numAssurancePrec;
+
     private static final DaoAssurance daoAssurance = new DaoAssurance();
 
     public Assurance(String nContrat, Float prime, ProtectionJuridique PJ, Float quotiteJurisprudence,
@@ -76,6 +77,7 @@ public class Assurance {
     public String getNumAssurancePrec() {
         return numAssurancePrec;
     }
+
     public Assurance getAssurancePrec() {
         Assurance assurancePrec = null;
         try {

@@ -59,7 +59,7 @@ public class TestDaoProtectionJuridique {
     @Test
     @Order(3)
     public void testUpdateProtectionJuridique() {
-        ProtectionJuridique updatedProtectionJuridique = new ProtectionJuridique("PJ3", 40F, 30, "2021-01-01", "PJ2");
+        ProtectionJuridique updatedProtectionJuridique = new ProtectionJuridique("PJ3", 60F, 30, "2021-01-01", "PJ2");
 
         // Mise à jour dans la BD
         assertDoesNotThrow(() -> daoProtectionJuridique.update(updatedProtectionJuridique));

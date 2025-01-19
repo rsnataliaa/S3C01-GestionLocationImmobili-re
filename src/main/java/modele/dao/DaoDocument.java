@@ -7,8 +7,6 @@ import java.util.List;
 import modele.*;
 import modele.dao.requetes.*;
 
-import javax.print.Doc;
-
 public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
 
     @Override
@@ -67,8 +65,10 @@ public class DaoDocument extends DaoModele<Document> implements Dao<Document> {
             String TypeDocument = curseur.getString("TypeDocument");
             String LienDocument = curseur.getString("LienDocument");
             String dateAjout = curseur.getString("dateAjout");
+
             Document doc = new Document(IDDocument, NomDocument, TypeDocument, LienDocument, dateAjout, bail);
             doc.setArchiverON(curseur.getString("ArchiverON").equals("O"));
+
             return doc;
         } catch (SQLException e) {
             e.printStackTrace();

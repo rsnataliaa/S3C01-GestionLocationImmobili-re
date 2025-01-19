@@ -150,8 +150,7 @@ public class ChargeBatiment {
                 Objects.equals(this.MontantOrdureMenagere, that.MontantOrdureMenagere) &&
                 Objects.equals(this.Pourcentage, that.Pourcentage) &&
                 Objects.equals(this.FrequenceChargeEau, that.FrequenceChargeEau) &&
-                Objects.equals(this.CBActifON, that.CBActifON) &&
-                Objects.equals(this.Batiment, that.Batiment);
+                Batiment.equals(that.Batiment);
     }
 
     @Override

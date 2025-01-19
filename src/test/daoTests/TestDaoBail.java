@@ -143,37 +143,41 @@ public class TestDaoBail {
             Bail bail1 = daoBail.findById(new RequeteSelectBailById(), "BA1");
             Bail bail2 = daoBail.findById(new RequeteSelectBailById(), "BA2");
             Bail bail3 = daoBail.findById(new RequeteSelectBailById(), "BA3");
+            Bail bail4 = daoBail.findById(new RequeteSelectBailById(), "BA4");
 
-            if (bail1 != null) {
-                daoBail.delete(bail1);
-            }
-            if (bail2 != null) {
-                daoBail.delete(bail2);
+            if (bail4 != null) {
+                daoBail.delete(bail4);
             }
             if (bail3 != null) {
                 daoBail.delete(bail3);
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            if (batiment1 != null) {
-                daoBatiment.delete(batiment1);
+            if (bail2 != null) {
+                daoBail.delete(bail2);
             }
-            if (batiment2 != null) {
-                daoBatiment.delete(batiment2);
+            if (bail1 != null) {
+                daoBail.delete(bail1);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
 
         try {
+            if (bien2 != null) {
+                daoBien.delete(bien2);
+            }
             if (bien1 != null) {
                 daoBien.delete(bien1);
             }
-            if (bien2 != null) {
-                daoBien.delete(bien2);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        try {
+            if (batiment2 != null) {
+                daoBatiment.delete(batiment2);
+            }
+            if (batiment1 != null) {
+                daoBatiment.delete(batiment1);
             }
         } catch (SQLException e) {
             e.printStackTrace();

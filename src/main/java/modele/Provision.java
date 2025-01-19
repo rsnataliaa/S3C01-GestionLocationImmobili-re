@@ -85,7 +85,12 @@ public class Provision {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Provision provision = (Provision) o;
-        return Float.compare(ValeurProvision, provision.ValeurProvision) == 0 && Objects.equals(IDProvision, provision.IDProvision) && Objects.equals(DebutProvision, provision.DebutProvision) && Objects.equals(FinProvision, provision.FinProvision) && Objects.equals(ProvisionActifON, provision.ProvisionActifON) && Objects.equals(Bail, provision.Bail);
+        return Float.compare(ValeurProvision, provision.ValeurProvision) == 0 &&
+                Objects.equals(IDProvision, provision.IDProvision) &&
+                Objects.equals(DebutProvision, provision.DebutProvision) &&
+                Objects.equals(FinProvision, provision.FinProvision) &&
+                Objects.equals(ProvisionActifON, provision.ProvisionActifON) &&
+                Objects.equals(provision.getBail().getIDContrat(), Bail.getIDContrat());
     }
 
     @Override

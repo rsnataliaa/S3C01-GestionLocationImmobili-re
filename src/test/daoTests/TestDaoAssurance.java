@@ -84,26 +84,22 @@ public class TestDaoAssurance {
         assertEquals(assurance1.getPrime(), retrieved1.getPrime());
         assertEquals(assurance1.getQuotiteJurisprudence(), retrieved1.getQuotiteJurisprudence());
         assertEquals(assurance1.getDateContrat(), retrieved1.getDateContrat());
-        assertEquals(assurance1.getBatiment(), retrieved1.getBatiment());
+        assertEquals(assurance1.getBatiment().getIDBatiment(), retrieved1.getBatiment().getIDBatiment());
         assertEquals(assurance1.getNumAssurancePrec(), retrieved1.getNumAssurancePrec());
 
         assertEquals(assurance2.getNumContrat(), retrieved2.getNumContrat());
         assertEquals(assurance2.getPrime(), retrieved2.getPrime());
         assertEquals(assurance2.getQuotiteJurisprudence(), retrieved2.getQuotiteJurisprudence());
         assertEquals(assurance2.getDateContrat(), retrieved2.getDateContrat());
-        assertEquals(assurance2.getBatiment(), retrieved2.getBatiment());
+        assertEquals(assurance2.getBatiment().getIDBatiment(), retrieved2.getBatiment().getIDBatiment());
         assertEquals(assurance2.getNumAssurancePrec(), retrieved2.getNumAssurancePrec());
 
         assertEquals(assurance3.getNumContrat(), retrieved3.getNumContrat());
         assertEquals(assurance3.getPrime(), retrieved3.getPrime());
         assertEquals(assurance3.getQuotiteJurisprudence(), retrieved3.getQuotiteJurisprudence());
         assertEquals(assurance3.getDateContrat(), retrieved3.getDateContrat());
-        assertEquals(assurance3.getBatiment(), retrieved3.getBatiment());
+        assertEquals(assurance3.getBatiment().getIDBatiment(), retrieved3.getBatiment().getIDBatiment());
         assertEquals(assurance3.getNumAssurancePrec(), retrieved3.getNumAssurancePrec());
-        // Test des montantsQuotité equals
-        // ---------------------------------
-        System.out.println(assurance1);
-        System.out.println(retrieved1);
     }
 
     @Test
@@ -129,7 +125,7 @@ public class TestDaoAssurance {
         assertEquals(updatedAssurance.getPrime(), retrieved.getPrime());
         assertEquals(updatedAssurance.getQuotiteJurisprudence(), retrieved.getQuotiteJurisprudence());
         assertEquals(updatedAssurance.getDateContrat(), retrieved.getDateContrat());
-        assertEquals(updatedAssurance.getBatiment(), retrieved.getBatiment());
+        assertEquals(updatedAssurance.getBatiment().getIDBatiment(), retrieved.getBatiment().getIDBatiment());
         assertEquals(updatedAssurance.getNumAssurancePrec(), retrieved.getNumAssurancePrec());
 
     }

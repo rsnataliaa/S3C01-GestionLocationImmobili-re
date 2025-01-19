@@ -69,6 +69,7 @@ public class DaoBail extends DaoModele<Bail> implements Dao<Bail> {
 
             Bail bail = new Bail(ID, Loyer, Caution, IndiceInit, DateSignatureBail, ValeurProvisionInitiale, bien);
             bail.setBailActifON(curseur.getString("BailActifON").equals("O"));
+
             return bail;
         } catch (SQLException e) {
             e.printStackTrace();
