@@ -12,16 +12,17 @@ module com.s.demo {
 
     opens vue to javafx.fxml;
     exports vue;
-    exports utils;
     opens utils to javafx.fxml;
-    exports controller;
+    exports utils;
     opens controller to javafx.fxml;
-    exports controller.bien;
+    exports controller;
     opens controller.bien to javafx.fxml;
-    exports controller.batiment;
+    exports controller.bien;
     opens controller.batiment to javafx.fxml;
+    exports controller.batiment;
+    opens controller.location to javafx.fxml;
+    exports controller.location;
     opens modele to javafx.base;
-    
     exports modele;
 
 }
