@@ -29,23 +29,20 @@
          </font>
       </Label>
       <ComboBox fx:id="statutComboBox" layoutX="695.0" layoutY="190.0" prefHeight="37.0" prefWidth="178.0" promptText="Statut du Bien" />
-      <TextField layoutX="695.0" layoutY="400.0" prefHeight="37.0" prefWidth="178.0" />
-      <ComboBox fx:id="autresBiensComboBox" layoutX="930.0" layoutY="190.0" prefHeight="37.0" prefWidth="178.0" promptText="Associé à un autre bien" />
+      <ComboBox fx:id="autresBiensComboBox" layoutX="921.0" layoutY="190.0" prefHeight="37.0" prefWidth="178.0" promptText="Associé à un autre bien" />
       <ComboBox fx:id="batimentComboBox" layoutX="130.0" layoutY="230.0" prefHeight="37.0" prefWidth="171.0" promptText="Bâtiment *" />
       <Button layoutX="365.0" layoutY="230.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#ajouterBatiment" prefHeight="37.0" prefWidth="180.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter un nouveau Batîment" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
-      <Label layoutX="695.0" layoutY="370.0" text="Nombre de pièces">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Label>
       <Label layoutX="490.0" layoutY="764.0" text="* : informations non modifiables">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <RadioButton fx:id="logementRadioButton" layoutX="365.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" text="Logement" toggleGroup="$typeBienGroup" />
-      <RadioButton fx:id="garageRadioButton" layoutX="454.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" text="Garage" toggleGroup="$typeBienGroup" />
-      <Pane layoutX="695.0" layoutY="276.0" prefHeight="69.0" prefWidth="413.0">
+      <RadioButton fx:id="logementRadioButton" layoutX="365.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" text="Logement">
+         <toggleGroup>
+            <ToggleGroup fx:id="typeBienGroup" />
+         </toggleGroup></RadioButton>
+      <RadioButton fx:id="garageRadioButton" layoutX="454.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" selected="true" text="Garage" toggleGroup="$typeBienGroup" />
+      <Pane layoutX="695.0" layoutY="249.0" prefHeight="69.0" prefWidth="413.0">
          <children>
             <TextField fx:id="accesField" layoutY="32.0" prefHeight="37.0" prefWidth="178.0" />
             <Label layoutY="1.0" text="Accès">
@@ -67,7 +64,7 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField fx:id="surfaceField" layoutX="130.0" layoutY="473.0" prefHeight="37.0" prefWidth="178.0"/>
+      <TextField fx:id="surfaceField" layoutX="130.0" layoutY="473.0" prefHeight="37.0" prefWidth="178.0" />
       <Label layoutX="130.0" layoutY="443.0" text="Surface">
          <font>
             <Font size="18.0" />

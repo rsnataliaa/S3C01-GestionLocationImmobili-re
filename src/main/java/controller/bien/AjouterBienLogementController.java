@@ -12,6 +12,8 @@ import modele.dao.DaoLogement;
 import utils.SceneManager;
 
 import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
 
 public class AjouterBienLogementController extends AjouterBienController {
 
@@ -25,13 +27,10 @@ public class AjouterBienLogementController extends AjouterBienController {
     private Button equipementButton;
     private Logement logement;
     private DaoLogement daoLogement;
-    private DaoBien daoBien;
 
     public AjouterBienLogementController() {
         super();
         daoLogement = new DaoLogement();
-        daoBien = new DaoBien();
-
     }
 
     public void initialize() {
@@ -43,42 +42,33 @@ public class AjouterBienLogementController extends AjouterBienController {
             logement.setNbPiece(newValue.intValue());
             pieceField.clear();
             equipementField.clear();
-            System.out.println(logement.getNbPiece());
-            System.out.println(logement.getNbEquipements());
-            if (logement.getNbPiece() <= logement.getNbEquipements() ) {
-                pieceField.setDisable(true);
-                equipementField.setDisable(true);
-                equipementButton.setDisable(true);
-
-            } else {
-                pieceField.setDisable(false);
-                equipementField.setDisable(false);
-                equipementButton.setDisable(false);
-            }
         });
+
         super.initialize();
     }
 
     @FXML
     private void ajouterEquipement(ActionEvent actionEvent) {
-        if (logement.getNbPiece() == logement.getNbEquipements()+1) {
-            pieceField.setDisable(true);
-            equipementField.setDisable(true);
-            equipementButton.setDisable(true);
-            logement.setEquipement(pieceField.getText(), equipementField.getText());
-        } else {
+        try {
+            System.out.println("ici3");
             pieceField.setDisable(false);
             equipementField.setDisable(false);
             equipementButton.setDisable(false);
             logement.setEquipement(pieceField.getText(), equipementField.getText());
+            System.out.println("nbequiepement" +logement.getNbEquipements() + "nbpiece"+logement.getNbPiece());
+            nbPiecesSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(logement.getNbEquipements(), 100, nbPiecesSpinner.getValue()));
+        } catch (IllegalArgumentException e) {
+            SceneManager.showErrorDialog(e.getMessage());
         }
-        nbPiecesSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(logement.getNbEquipements(), 100, nbPiecesSpinner.getValue()));
         pieceField.clear();
         equipementField.clear();
+
     }
 
     public void ajouterBien(ActionEvent actionEvent) {
         try {
+            logement.setNbPiece(nbPiecesSpinner.getValue().intValue());
+            logement.setBien(getBien());
             daoBien.create(getBien());
             daoLogement.create(logement);
         } catch (SQLException e) {
@@ -86,4 +76,22 @@ public class AjouterBienLogementController extends AjouterBienController {
         }
         SceneManager.switchScene("Bien/ListeBien.fxml");
     }
+
+    @FXML
+    private void openPiecesEquipementsDialog() {
+        PiecesEquipementsDialogController controller = SceneManager.showDialog(
+                "Bien/Equipements.fxml", // Chemin du fichier FXML
+                "Gestion des Pièces et Équipements", // Titre de la fenêtre
+                null // Vous pouvez initialiser le contrôleur ici si nécessaire
+        );
+
+        if (controller != null) {
+            // Traitez les données retournées
+            Map<String, List<String>> piecesEquipements = controller.getPiecesEquipementsMap();
+            piecesEquipements.forEach((piece, equipements) -> {
+                System.out.println("Pièce : " + piece + ", Équipements : " + equipements);
+            });
+        }
+    }
+
 }

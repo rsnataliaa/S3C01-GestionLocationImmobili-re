@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class RequeteUpdateLogement extends Requete<modele.Logement> {
     @Override
     public String requete() {
-        return "UPDATE SAE_Logement SET NbDePiece = ?, Equipements = ? WHERE IDBien = ?";
+        return "UPDATE SAE_Logement SET NbDePieces = ?, Equipements = ? WHERE IDBien = ?";
     }
 
     @Override

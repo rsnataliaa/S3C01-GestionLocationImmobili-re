@@ -2,10 +2,7 @@ package controller.bien;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import modele.Batiment;
 import modele.Bien;
 import modele.dao.DaoBatiment;
@@ -39,7 +36,7 @@ public abstract class AjouterBienController {
     @FXML
     public TextField numFiscalField;
 
-    private DaoBien daoBien;
+    public DaoBien daoBien;
     private DaoBatiment daoBatiment;
 
     public AjouterBienController() {
@@ -49,7 +46,6 @@ public abstract class AjouterBienController {
 
     @FXML
     public void initialize() {
-        // Assurez-vous que les RadioButtons appartiennent au même groupe
         if (typeBienGroup == null) {
             typeBienGroup = new ToggleGroup();
         }
@@ -83,19 +79,24 @@ public abstract class AjouterBienController {
     }
 
     public Bien getBien() {
-        String ID = IDField.getText();
-        String numFiscal = numFiscalField.getText();
-        Float surface = Float.parseFloat(surfaceField.getText());
-        String statut = statutComboBox.getValue();
-        String complement = complementField.getText();
         try {
+            String ID = IDField.getText();
+            String numFiscal = numFiscalField.getText();
+            Float surface = Float.parseFloat(surfaceField.getText());
+            String statut = statutComboBox.getValue();
+            System.out.println("ID : " + statut);
+            String complement = complementField.getText();
             Batiment bat = daoBatiment.findById(new RequeteSelectBatimentById(), batimentComboBox.getValue());
+            if (bat ==null) SceneManager.showErrorDialog("Choisissez un batiment");
+            else {
             String bienAssoc = autresBiensComboBox.getValue();
-            System.out.println(bienAssoc);
-            return new Bien(ID, numFiscal, surface, statut, complement, bat, bienAssoc);
+            return new Bien(ID, numFiscal, surface, statut, complement, bat, bienAssoc);}
+        } catch (IllegalArgumentException e) {
+            System.err.println("Erreur : " + e.getMessage());
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        return null;
     }
 
     @FXML
@@ -105,4 +106,5 @@ public abstract class AjouterBienController {
     public void ajouterBatiment(ActionEvent actionEvent) {
         SceneManager.switchScene("Batiment/AjouterBatiment.fxml");
     }
+
 }

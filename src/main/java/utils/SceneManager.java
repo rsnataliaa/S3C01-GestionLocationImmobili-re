@@ -3,6 +3,7 @@ package utils;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
@@ -98,4 +99,41 @@ public class SceneManager {
             System.err.println("Erreur lors du chargement du fichier FXML : " + fxmlPath);
         }
     }
+
+    public static void showErrorDialog(String message) {
+        // Exemple d'affichage d'une alerte
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText("Champs manquants");
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    public static <T> T showDialog(String fxmlFile, String title, Consumer<T> controllerInitializer) {
+        try {
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("/vue/" + fxmlFile));
+            Parent root = loader.load();
+
+            // Récupérer le contrôleur
+            T controller = loader.getController();
+            if (controllerInitializer != null) {
+                controllerInitializer.accept(controller);
+            }
+
+            // Créer une nouvelle fenêtre
+            Stage dialogStage = new Stage();
+            dialogStage.setTitle(title);
+            dialogStage.initOwner(getStage()); // Définir la fenêtre parente
+            dialogStage.setScene(new Scene(root));
+            dialogStage.setResizable(false);
+            dialogStage.showAndWait();
+
+            return controller; // Retourner le contrôleur pour récupérer les données, si nécessaire
+        } catch (IOException e) {
+            e.printStackTrace();
+            showErrorDialog("Impossible de charger la fenêtre : " + fxmlFile);
+            return null;
+        }
+    }
+
 }

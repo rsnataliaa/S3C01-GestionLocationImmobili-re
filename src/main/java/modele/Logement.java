@@ -55,7 +55,7 @@ public class Logement extends Bien {
                 list.add(equipement);
                 this.Equipements.put(piece, list);
             }  else {
-                throw new IllegalArgumentException("Trop de pieces");
+                throw new IllegalArgumentException("Ajoutez des pièces");
             }
         }
     }

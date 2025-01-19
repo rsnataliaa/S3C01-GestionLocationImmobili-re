@@ -43,7 +43,7 @@
             <Font size="24.0" />
          </font>
       </Label>
-      <RadioButton fx:id="logementRadioButton" layoutX="365.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" text="Logement">
+      <RadioButton fx:id="logementRadioButton" layoutX="365.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" selected="true" text="Logement">
          <toggleGroup>
             <ToggleGroup fx:id="typeBienGroup" />
          </toggleGroup></RadioButton>
@@ -57,7 +57,7 @@
                </font>
             </Label>
             <TextField fx:id="equipementField" layoutX="235.0" layoutY="36.0" prefHeight="37.0" prefWidth="178.0" promptText="Equipement" />
-            <Button fx:id="equipementButton" layoutY="85.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#ajouterEquipement" prefHeight="37.0" prefWidth="178.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter équipement" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
+            <Button fx:id="equipementButton" layoutY="85.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#openPiecesEquipementsDialog" prefHeight="37.0" prefWidth="178.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter équipement" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
          </children>
       </Pane>
       <TextField fx:id="numFiscalField" layoutX="130.0" layoutY="393.0" prefHeight="37.0" prefWidth="413.0" />

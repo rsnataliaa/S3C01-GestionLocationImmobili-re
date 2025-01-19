@@ -25,6 +25,7 @@ public class AjouterBatimentController {
     private DatePicker dateDeConstructionPicker;
     private DaoBatiment daoBatiment;
 
+    @FXML
     private ToggleSwitch actifSwitch;
 
     @FXML
