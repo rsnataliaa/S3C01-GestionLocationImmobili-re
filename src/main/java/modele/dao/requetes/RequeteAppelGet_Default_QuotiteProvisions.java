@@ -19,7 +19,7 @@ public class RequeteAppelGet_Default_QuotiteProvisions extends Requete<Provision
             throw new IllegalArgumentException("Le paramètre ne peux être vide");
         }
         try {
-            csSt.registerOutParameter(1, Types.INTEGER);
+            csSt.registerOutParameter(1, Types.NUMERIC);
             csSt.setString(2, provision.getBail().getIDContrat());
         } catch (SQLException e) {
             e.printStackTrace();

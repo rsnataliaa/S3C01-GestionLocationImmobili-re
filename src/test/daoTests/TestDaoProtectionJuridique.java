@@ -43,9 +43,9 @@ public class TestDaoProtectionJuridique {
         assertNotNull(retrieved3);
 
         // Vérification des données
-        assertTrue(pj1.equals(retrieved1));
-        assertTrue(pj2.equals(retrieved2));
-        assertTrue(pj3.equals(retrieved3));
+        assertEquals(pj1, retrieved1);
+        assertEquals(pj2, retrieved2);
+        assertEquals(pj3, retrieved3);
     }
 
     @Test

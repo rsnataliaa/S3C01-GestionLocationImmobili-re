@@ -12,11 +12,13 @@ public class Logement extends Bien {
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
+
     public Logement(Bien bien, int nbPiece) {
         super(bien.getIDBien(), bien.getNumeroFiscal(), bien.getSurface(), bien.getStatutBien(), bien.getComplementAdresse(),bien.getBatiment(), bien.getIDBienAssocie());
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
+
     public Logement(int nbPiece) {
         super(null,null,null,null,null,null,null );
         this.NbPiece = nbPiece;
