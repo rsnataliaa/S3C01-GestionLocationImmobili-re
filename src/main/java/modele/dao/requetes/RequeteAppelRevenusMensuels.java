@@ -13,7 +13,7 @@ public class RequeteAppelRevenusMensuels extends Requete<Object> {
     @Override
     public void parametres(CallableStatement csSt, Object pasDeParametres) {
         try {
-            csSt.registerOutParameter(1, Types.NUMERIC);
+            csSt.registerOutParameter(1, Types.INTEGER);
         } catch (Exception e) {
             e.printStackTrace();
         }

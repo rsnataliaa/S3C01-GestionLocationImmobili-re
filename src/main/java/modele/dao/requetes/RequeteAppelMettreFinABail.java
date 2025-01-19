@@ -1,34 +1,36 @@
 package modele.dao.requetes;
 
+<<<<<<< HEAD
 import modele.Bail;
 import modele.dao.DaoChargeLocation;
+=======
+import modele.ChargeLocation;
+>>>>>>> parent of ed5e060 (Test DaoFonctionsSQL OK!, seul UpdatePJ no pass)
 import modele.dao.DaoLocation;
 
 import java.sql.CallableStatement;
 import java.sql.SQLException;
 import java.sql.Types;
 
-public class RequeteAppelMettreFinABail extends Requete<Bail> {
+public class RequeteAppelMettreFinABail extends Requete<ChargeLocation> {
 
     @Override
     public String requete() {
-        return "{? = call mettreFinABail(?, ?, ?, ?)}";
+        return "";
     }
 
     @Override
-    public void parametres(CallableStatement csSt, Bail bail) {
-        if (bail == null) {
+    public void parametres(CallableStatement csSt, ChargeLocation chargeLocation) {
+        if (chargeLocation == null) {
             throw new IllegalArgumentException("Le paramètre ne peux être vide");
         }
         try {
-            csSt.registerOutParameter(1, Types.NUMERIC);
-            csSt.setString(2, bail.getIDContrat());
-            csSt.setString(3, new DaoChargeLocation().findById(new RequeteSelectChargeLocationByIdBail(),
-                    bail.getIDContrat()).getIDChargeLocation());
-            csSt.setFloat(4, new DaoChargeLocation().findById(new RequeteSelectChargeLocationByIdBail(),
-                    bail.getIDContrat()).getResteACharge());
+            csSt.registerOutParameter(1, Types.INTEGER);
+            csSt.setString(2, chargeLocation.getBail().getIDContrat());
+            csSt.setString(3, chargeLocation.getIDChargeLocation());
+            csSt.setFloat(4, chargeLocation.getResteACharge());
             csSt.setFloat(5, new DaoLocation().findById(new RequeteSelectLocationById(),
-                    bail.getIDContrat()).getPaiementAEffectuer());
+                    chargeLocation.getBail().getIDContrat()).getPaiementAEffectuer());
         } catch (SQLException e) {
             e.printStackTrace();
         }

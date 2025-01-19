@@ -15,7 +15,4 @@ public abstract class Requete<T> {
 
     public void parametres(CallableStatement csSt, T donnee) {
     }
-
-    public void parametres(CallableStatement csSt, T donnee, String... id) {
-    }
 }
