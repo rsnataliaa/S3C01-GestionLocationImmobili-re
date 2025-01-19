@@ -32,7 +32,7 @@
       <ComboBox fx:id="statutComboBox" layoutX="695.0" layoutY="190.0" prefHeight="37.0" prefWidth="178.0" promptText="Statut du Bien" />
       <ComboBox fx:id="autresBiensComboBox" layoutX="930.0" layoutY="190.0" prefHeight="37.0" prefWidth="178.0" promptText="Associé à un autre bien" />
       <ComboBox fx:id="batimentComboBox" layoutX="130.0" layoutY="230.0" prefHeight="37.0" prefWidth="171.0" promptText="Bâtiment *" />
-      <Button fx:id="ajouterBatimentButton" layoutX="365.0" layoutY="230.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#ajouterBatiment" prefHeight="37.0" prefWidth="180.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter un nouveau Batîment" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
+      <Button layoutX="365.0" layoutY="230.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#ajouterBatiment" prefHeight="37.0" prefWidth="180.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter un nouveau Batîment" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
       <Label layoutX="695.0" layoutY="237.0" text="Nombre de pièces">
          <font>
             <Font size="18.0" />
@@ -50,14 +50,14 @@
       <RadioButton fx:id="garageRadioButton" layoutX="454.0" layoutY="191.0" mnemonicParsing="false" onAction="#setTypeBien" prefHeight="25.0" prefWidth="90.0" text="Garage" toggleGroup="$typeBienGroup" />
       <Pane layoutX="695.0" layoutY="316.0" prefHeight="122.0" prefWidth="413.0">
          <children>
-            <TextField fx:id="pieceField" disable="true" layoutY="36.0" prefHeight="37.0" prefWidth="178.0" text="Pièce" />
+            <TextField fx:id="pieceField" layoutY="36.0" prefHeight="37.0" prefWidth="178.0" promptText="Pièce" />
             <Label text="Equipements">
                <font>
                   <Font size="18.0" />
                </font>
             </Label>
-            <TextField fx:id="equipementField" disable="true" layoutX="235.0" layoutY="36.0" prefHeight="37.0" prefWidth="178.0" text="Equipement" />
-            <Button disable="true" layoutY="85.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#ajouterEquipement" prefHeight="37.0" prefWidth="178.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter équipement" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
+            <TextField fx:id="equipementField" layoutX="235.0" layoutY="36.0" prefHeight="37.0" prefWidth="178.0" promptText="Equipement" />
+            <Button fx:id="equipementButton" layoutY="85.0" maxHeight="50.0" maxWidth="178.0" minHeight="37.0" mnemonicParsing="false" onAction="#ajouterEquipement" prefHeight="37.0" prefWidth="178.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Ajouter équipement" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
          </children>
       </Pane>
       <TextField fx:id="numFiscalField" layoutX="130.0" layoutY="393.0" prefHeight="37.0" prefWidth="413.0" />

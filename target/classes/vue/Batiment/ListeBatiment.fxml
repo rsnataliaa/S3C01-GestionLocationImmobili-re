@@ -38,7 +38,7 @@
                         </Pane>
                         <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
                            <children>
-                              <ToggleSwitch fx:id="actifSwitch" layoutX="140.0" layoutY="620.0" prefHeight="23.0" prefWidth="73.0" selected="true" text="Actif" />
+                              <ToggleSwitch onMouseClicked="#updateTableBatiments" fx:id="actifSwitch" layoutX="140.0" layoutY="620.0" prefHeight="23.0" prefWidth="73.0" selected="true" text="Actif" />
                               <Button mnemonicParsing="false" onAction="#openAjouterBatiment" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
                            </children>
                         </HBox>

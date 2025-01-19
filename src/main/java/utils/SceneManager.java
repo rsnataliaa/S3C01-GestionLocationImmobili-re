@@ -1,12 +1,15 @@
 package utils;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.Stack;
+import java.util.function.Consumer;
 
 public class SceneManager {
     private static Stage stage;
@@ -16,6 +19,9 @@ public class SceneManager {
         SceneManager.stage = stage;
     }
 
+    public static Stage getStage() {
+        return stage;
+    }
     public static void switchScene(String fxmlFile) {
         try {
             // Vérifiez que le fichier fxmlFile n'est pas null
@@ -39,12 +45,29 @@ public class SceneManager {
 
             FXMLLoader loader = new FXMLLoader(resource);
             Scene scene = new Scene(loader.load());
-            scene.setUserData(fxmlFile); // Enregistrez le fichier FXML chargé
+            scene.setUserData(fxmlFile);
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+    public static void switchScene(String fxmlPath, Consumer<Object> controllerInitializer) {
+        try {
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("/vue/" + fxmlPath));
+            Parent root = loader.load();
+            Object controller = loader.getController();
+            if (controllerInitializer != null) {
+                controllerInitializer.accept(controller);
+            }
+            Stage stage = (Stage) getStage().getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
 
@@ -56,6 +79,23 @@ public class SceneManager {
             switchScene(previousScene); // Charger la scène précédente
         } else {
             System.out.println("Aucune scène précédente disponible.");
+        }
+    }
+
+    public static void loadInclude(Pane container, String fxmlPath) {
+        try {
+            // Charger le fichier FXML
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("/vue/" +fxmlPath));
+            Pane newContent = loader.load();
+
+            // Effacer uniquement le contenu du conteneur
+            container.getChildren().clear();
+
+            // Ajouter le contenu chargé
+            container.getChildren().add(newContent);
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.err.println("Erreur lors du chargement du fichier FXML : " + fxmlPath);
         }
     }
 }

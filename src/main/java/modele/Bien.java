@@ -9,7 +9,7 @@ public class Bien {
 
     private String IDBien;
     private String NumeroFiscal;
-    private float Surface;
+    private Float Surface;
     private String StatutBien;
     private String ComplementAdresse;
 
@@ -17,7 +17,7 @@ public class Bien {
     private String IDBienAssocie;
 
 
-    public Bien(String ID, String NumFiscal, float Surface, String Statut, String compAddr, Batiment Bat, String IDBienAssocie) {
+    public Bien(String ID, String NumFiscal, Float Surface, String Statut, String compAddr, Batiment Bat, String IDBienAssocie) {
         this.IDBien = ID;
         this.NumeroFiscal = NumFiscal;
         this.Surface = Surface;
@@ -35,7 +35,7 @@ public class Bien {
         return this.NumeroFiscal;
     }
 
-    public float getSurface() {
+    public Float getSurface() {
         return this.Surface;
     }
 
@@ -62,6 +62,34 @@ public class Bien {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public void setIDBien(String IDBien) {
+        this.IDBien = IDBien;
+    }
+
+    public void setNumeroFiscal(String numeroFiscal) {
+        NumeroFiscal = numeroFiscal;
+    }
+
+    public void setSurface(Float surface) {
+        Surface = surface;
+    }
+
+    public void setStatutBien(String statutBien) {
+        StatutBien = statutBien;
+    }
+
+    public void setComplementAdresse(String complementAdresse) {
+        ComplementAdresse = complementAdresse;
+    }
+
+    public void setBatiment(modele.Batiment batiment) {
+        Batiment = batiment;
+    }
+
+    public void setIDBienAssocie(String IDBienAssocie) {
+        this.IDBienAssocie = IDBienAssocie;
     }
 
     @Override

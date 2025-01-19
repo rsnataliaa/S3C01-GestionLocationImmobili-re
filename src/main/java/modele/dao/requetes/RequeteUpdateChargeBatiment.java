@@ -20,7 +20,7 @@ public class RequeteUpdateChargeBatiment extends Requete<ChargeBatiment> {
     @Override
     public void parametres(PreparedStatement prSt, ChargeBatiment chargeBatiment) {
         if (chargeBatiment == null) {
-            throw new IllegalArgumentException("Le Charge Batiment ne peux être vide");
+            throw new IllegalArgumentException("Le Charge Batiment ne peux Ãªtre vide");
         }
         try {
             prSt.setString(1, chargeBatiment.getAnneeCharge());

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
+<Button onAction="#annuler" layoutX="103.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="113.0"
+        style="-fx-background-color: D36060;" text="Annuler" fx:controller="controller.AnnulerController" xmlns:fx="http://javafx.com/javafx/1"/>
 
-<Button layoutX="130.0" layoutY="682.0" mnemonicParsing="false" onAction="#annuler" prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="controller.AnnulerController" />

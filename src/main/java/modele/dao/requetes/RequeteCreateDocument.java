@@ -1,7 +1,7 @@
 package modele.dao.requetes;
 
 import modele.Document;
-import modele.Location;
+
 import java.io.FileInputStream;
 
 import java.io.FileNotFoundException;

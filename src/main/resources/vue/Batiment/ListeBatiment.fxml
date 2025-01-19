@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.ToggleSwitch?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.batiment.ListeBatimentController">
    <center>
@@ -37,6 +38,7 @@
                         </Pane>
                         <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
                            <children>
+                              <ToggleSwitch onMouseClicked="#updateTableBatiments" fx:id="actifSwitch" layoutX="140.0" layoutY="620.0" prefHeight="23.0" prefWidth="73.0" selected="true" text="Actif" />
                               <Button mnemonicParsing="false" onAction="#openAjouterBatiment" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
                            </children>
                         </HBox>

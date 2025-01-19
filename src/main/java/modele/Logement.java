@@ -17,7 +17,21 @@ public class Logement extends Bien {
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
+    public Logement(int nbPiece) {
+        super(null,null,null,null,null,null,null );
+        this.NbPiece = nbPiece;
+        this.Equipements = new HashMap<String, List<String>>();
+    }
 
+    public void setBien(Bien bien) {
+        super.setIDBien(bien.getIDBien());
+        super.setNumeroFiscal(bien.getNumeroFiscal());
+        super.setSurface(bien.getSurface());
+        super.setStatutBien(bien.getStatutBien());
+        super.setComplementAdresse(bien.getComplementAdresse());
+        super.setBatiment(bien.getBatiment());
+        super.setIDBienAssocie(bien.getIDBienAssocie());
+    }
     public int getNbPiece() {
         return NbPiece;
     }
@@ -56,6 +70,9 @@ public class Logement extends Bien {
         return sb.toString();
     }
 
+    public int getNbEquipements() {
+        return this.Equipements.size();
+    }
     public void setStringEquipements(String str) {
         if (str != null && !str.equals("")) {
             Map<String, List<String>> map = new HashMap<>();
