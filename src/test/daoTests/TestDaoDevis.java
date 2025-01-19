@@ -104,10 +104,7 @@ public class TestDaoDevis {
 
         // Ajout dans la BD
         try {
-            if (daoDevis.findById(new RequeteSelectDevisById(), "D4") == null) {
-                daoDevis.create(devisToDelete);
-            }
-            System.out.println("Insertion OK !");
+            daoDevis.create(devisToDelete);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -130,7 +127,6 @@ public class TestDaoDevis {
             Devis devis1 = daoDevis.findById(new RequeteSelectDevisById(), "D1");
             Devis devis2 = daoDevis.findById(new RequeteSelectDevisById(), "D2");
             Devis devis3 = daoDevis.findById(new RequeteSelectDevisById(), "D3");
-            Devis devis4 = daoDevis.findById(new RequeteSelectDevisById(), "D4");
 
             if (devis1 != null) {
                 daoDevis.delete(devis1);
@@ -140,9 +136,6 @@ public class TestDaoDevis {
             }
             if (devis3 != null) {
                 daoDevis.delete(devis3);
-            }
-            if (devis4 != null) {
-                daoDevis.delete(devis4);
             }
         } catch (SQLException e) {
             e.printStackTrace();

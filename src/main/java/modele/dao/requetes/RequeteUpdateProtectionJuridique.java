@@ -31,13 +31,10 @@ public class RequeteUpdateProtectionJuridique extends Requete<ProtectionJuridiqu
             if (protectionJuridique.getIDProtectionJuridiquePrecedente() == null) {
                 prSt.setNull(5, java.sql.Types.VARCHAR);
             } else {
-                prSt.setString(5, protectionJuridique.getIDProtectionJuridiquePrecedente());
+                prSt.setString(5, protectionJuridique.getProtectionJuridiquePrec().getIDProtectionJuridique());
             }
-            if (protectionJuridique.getPJActifON()) {
-                prSt.setString(6, "O");
-            } else {
-                prSt.setString(6, "N");
-            }
+            if (protectionJuridique.getPJActifON()) prSt.setString(6, "O");
+            else prSt.setString(6, "N");
             prSt.setString(7, protectionJuridique.getIDProtectionJuridique());
         } catch (SQLException e) {
             e.printStackTrace();

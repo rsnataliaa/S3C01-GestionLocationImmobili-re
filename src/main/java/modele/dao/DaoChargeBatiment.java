@@ -74,14 +74,13 @@ public class DaoChargeBatiment extends DaoModele<ChargeBatiment> implements Dao<
                     totalCotisationTaxeFonciere, OrdureMenagere, Pourcentage, frequenceChargeEau, batiment);
 
             chargeBatiment.setCBActifON(curseur.getString("CBActifON").equals("O"));
-            chargeBatiment.setMontantElectricite(curseur.getObject("electricite", Float.class));
-            chargeBatiment.setMontantADeclarer(curseur.getObject("aDeclarer", Float.class));
-            chargeBatiment.setMontantEntretien(curseur.getObject("entretien", Float.class));
-            chargeBatiment.setEauConsommation(curseur.getObject("eauConsommation", Integer.class));
-            chargeBatiment.setEauTotalFacture(curseur.getObject("eauTotalFacture", Float.class));
-            chargeBatiment.setEauMontantBaseCompteur(curseur.getObject("eauCompteur", Float.class));
-            chargeBatiment.setEauPrixMoyenConsommation(curseur.getObject("eauPrixMoyenConso", Float.class));
-
+            chargeBatiment.setMontantElectricite(curseur.getFloat("electricite"));
+            chargeBatiment.setMontantADeclarer(curseur.getFloat("aDeclarer"));
+            chargeBatiment.setMontantEntretien(curseur.getFloat("entretien"));
+            chargeBatiment.setEauConsommation(curseur.getInt("eauConsommation"));
+            chargeBatiment.setEauTotalFacture(curseur.getFloat("eauTotalFacture"));
+            chargeBatiment.setEauMontantBaseCompteur(curseur.getFloat("eauCompteur"));
+            chargeBatiment.setEauPrixMoyenConsommation(curseur.getFloat("eauPrixMoyenConso"));
             return chargeBatiment;
         } catch (SQLException e) {
             e.printStackTrace();

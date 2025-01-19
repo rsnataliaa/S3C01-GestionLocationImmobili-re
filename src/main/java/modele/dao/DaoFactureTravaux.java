@@ -60,18 +60,17 @@ public class DaoFactureTravaux extends DaoModele<FactureTravaux> implements Dao<
     protected FactureTravaux creerInstance(ResultSet curseur) throws SQLException {
         try {
             String Num = curseur.getString("NumFacture");
-            float Montant = curseur.getFloat("MontantTTC");
+            Float Montant = curseur.getFloat("MontantTTC");
             String NatureTravaux = curseur.getString("NatureTravaux");
-            float MontantNonDeductible = curseur.getFloat("MontantNonDeductible");
-            float Reduction = curseur.getFloat("Reduction");
+            Float MontantNonDeductible = curseur.getFloat("MontantNonDeductible");
+            Float Reduction = curseur.getFloat("Reduction");
             String DatePaiement = String.valueOf(curseur.getString("DatePayement")).replaceFirst(" 00:00:00","");
             Devis devis = new DaoDevis().findById(new RequeteSelectDevisById(), curseur.getString("NumDevis"));
             Bien bien = new DaoBien().findById(new RequeteSelectBienById(), curseur.getString("IDBien"));
 
             FactureTravaux FT = new FactureTravaux(Num, Montant, NatureTravaux, MontantNonDeductible, Reduction, DatePaiement, devis, bien);
-            FT.setMontantADeclarer(curseur.getObject("montantADeclarer", Float.class));
+            FT.setMontantADeclarer(curseur.getFloat("montantADeclarer"));
             FT.setTravauxActifON(curseur.getString("TravauxActifON").equals("O"));
-
             return FT;
         } catch (SQLException e) {
             e.printStackTrace();

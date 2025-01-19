@@ -164,41 +164,13 @@ public class ChargeLocation {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof ChargeLocation that)) return false;
-        return NouvelIndice == that.NouvelIndice &&
-                Objects.equals(IDChargeLocation, that.IDChargeLocation) &&
-                Objects.equals(DateCharge, that.DateCharge) &&
-                Objects.equals(AncienIndice, that.AncienIndice) &&
-                Bail.equals(that.Bail) &&
-                ChargeBatiment.equals(that.ChargeBatiment);
+        if (o == null || getClass() != o.getClass()) return false;
+        ChargeLocation that = (ChargeLocation) o;
+        return NBMoisOccupation == that.NBMoisOccupation && NouvelIndice == that.NouvelIndice && Objects.equals(IDChargeLocation, that.IDChargeLocation) && Objects.equals(DateCharge, that.DateCharge) && Objects.equals(AncienIndice, that.AncienIndice) && Objects.equals(consommation, that.consommation) && Objects.equals(prixConso, that.prixConso) && Objects.equals(locationEau, that.locationEau) && Objects.equals(totalChargeEau, that.totalChargeEau) && Objects.equals(montantOrdureMenagere, that.montantOrdureMenagere) && Objects.equals(montantElectricite, that.montantElectricite) && Objects.equals(montantEntretien, that.montantEntretien) && Objects.equals(totalCharges, that.totalCharges) && Objects.equals(resteACharge, that.resteACharge) && Objects.equals(nouvelleProvision, that.nouvelleProvision) && Objects.equals(CLActifON, that.CLActifON) && Objects.equals(Bail, that.Bail) && Objects.equals(ChargeBatiment, that.ChargeBatiment);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(IDChargeLocation, DateCharge, NBMoisOccupation, NouvelIndice, AncienIndice, Bail, ChargeBatiment);
-    }
-
-    @Override
-    public String toString() {
-        return "ChargeLocation{" +
-                "IDChargeLocation='" + IDChargeLocation + '\'' +
-                ", DateCharge='" + DateCharge + '\'' +
-                ", NBMoisOccupation=" + NBMoisOccupation +
-                ", NouvelIndice=" + NouvelIndice +
-                ", AncienIndice=" + AncienIndice +
-                ", consommation=" + consommation +
-                ", prixConso=" + prixConso +
-                ", locationEau=" + locationEau +
-                ", totalChargeEau=" + totalChargeEau +
-                ", montantOrdureMenagere=" + montantOrdureMenagere +
-                ", montantElectricite=" + montantElectricite +
-                ", montantEntretien=" + montantEntretien +
-                ", totalCharges=" + totalCharges +
-                ", resteACharge=" + resteACharge +
-                ", nouvelleProvision=" + nouvelleProvision +
-                ", CLActifON=" + CLActifON +
-                ", Bail=" + Bail +
-                ", ChargeBatiment=" + ChargeBatiment +
-                '}';
+        return Objects.hash(IDChargeLocation, DateCharge, NBMoisOccupation, NouvelIndice, AncienIndice, consommation, prixConso, locationEau, totalChargeEau, montantOrdureMenagere, montantElectricite, montantEntretien, totalCharges, resteACharge, nouvelleProvision, CLActifON, Bail, ChargeBatiment);
     }
 }

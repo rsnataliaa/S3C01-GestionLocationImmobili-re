@@ -63,21 +63,22 @@ public class DaoAssurance extends DaoModele<Assurance> implements Dao<Assurance>
             float prime = curseur.getFloat("Prime");
             ProtectionJuridique PJ = new DaoProtectionJuridique().findById(new RequeteSelectProtectionJuridiqueById(), curseur.getString("IDProtectionJuridique"));
             float quotiteJurisprudence = curseur.getFloat("quotiteJurisprudence");
+            Float total = curseur.getObject("total", Float.class);
+            float augmentation = curseur.getFloat("augmentationTotal");
             String Date = String.valueOf(curseur.getDate("DateAssurance"));
             Batiment BatimentAssocie = new DaoBatiment().findById(new RequeteSelectBatimentById(), curseur.getString("IDBatiment"));
             String IDContratPrec = curseur.getString("numContratPrec");
 
             Assurance assurance = new Assurance(nContrat, prime, PJ, quotiteJurisprudence, Date, BatimentAssocie, IDContratPrec);
-
             assurance.setAssuranceActifON(curseur.getString("AssuranceActifON").equals("O"));
-            assurance.setMontantQuotite(curseur.getObject("montantQuotite", Float.class));
-            assurance.setAugmentationTotale(curseur.getObject("augmentationTotal", Float.class));
-            assurance.setTotal(curseur.getObject("total", Float.class));
+            assurance.setMontantQuotite(quotiteJurisprudence);
+            assurance.setAugmentationTotale(augmentation);
+            assurance.setTotal(total);
 
             return assurance;
         } catch (SQLException e) {
             e.printStackTrace();
-            return null;
         }
+        return null;
     }
 }
