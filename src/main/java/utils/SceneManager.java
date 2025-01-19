@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.Stack;
 
 public class SceneManager {
@@ -17,18 +18,35 @@ public class SceneManager {
 
     public static void switchScene(String fxmlFile) {
         try {
-            if (stage.getScene() != null) {
-                sceneHistory.push(stage.getScene().getRoot().getId());
-                System.out.println(stage.getScene().getRoot().getId());
+            // Vérifiez que le fichier fxmlFile n'est pas null
+            if (fxmlFile == null || fxmlFile.trim().isEmpty()) {
+                throw new IllegalArgumentException("Le fichier FXML est invalide : " + fxmlFile);
             }
 
-            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("/vue/" + fxmlFile));
+            // Ajouter la scène actuelle à l'historique si elle existe
+            if (stage.getScene() != null) {
+                String currentFXML = (String) stage.getScene().getUserData(); // Stockez le fichier actuel
+                if (currentFXML != null) {
+                    sceneHistory.push(currentFXML);
+                }
+            }
+
+            // Charger la nouvelle scène
+            URL resource = SceneManager.class.getResource("/vue/" + fxmlFile);
+            if (resource == null) {
+                throw new IllegalStateException("FXML file not found: /vue/" + fxmlFile);
+            }
+
+            FXMLLoader loader = new FXMLLoader(resource);
             Scene scene = new Scene(loader.load());
+            scene.setUserData(fxmlFile); // Enregistrez le fichier FXML chargé
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+
 
     public static void goBack() {
         if (!sceneHistory.isEmpty()) {

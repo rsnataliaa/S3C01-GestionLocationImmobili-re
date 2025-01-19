@@ -84,7 +84,7 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <Button layoutX="103.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" />
+      <fx:include source="../Annuler.fxml"/>
       <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
       <Label layoutX="128.0" layoutY="126.0" text="Modifiez les informations :">
          <font>

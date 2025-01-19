@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ListeLocatairesController">
    <center>
       <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <top>
@@ -37,7 +37,7 @@
                         <Pane prefHeight="40.0" prefWidth="496.0" />
                         <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
                            <children>
-                              <Button mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
+                              <Button onAction="#openAjouterLocataire" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
                            </children>
                         </HBox>
                      </buttons>

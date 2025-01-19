@@ -36,7 +36,7 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <Button layoutX="103.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" />
+      <fx:include source="../Annuler.fxml"/>
       <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
       <TextField layoutX="648.0" layoutY="36.0" prefHeight="37.0" prefWidth="101.0" />
       <Button layoutX="559.0" layoutY="708.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="163.0" style="-fx-background-color: D36060;" text="SUPPRIMER LE BIEN" />

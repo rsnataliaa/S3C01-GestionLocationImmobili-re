@@ -14,4 +14,12 @@ module com.s.demo {
     opens utils to javafx.fxml;
     exports controller;
     opens controller to javafx.fxml;
+    exports controller.bien;
+    opens controller.bien to javafx.fxml;
+    exports controller.batiment;
+    opens controller.batiment to javafx.fxml;
+    opens modele to javafx.base;
+    
+    exports modele;
+
 }
