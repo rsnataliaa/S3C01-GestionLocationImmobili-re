@@ -17,7 +17,32 @@ public class Logement extends Bien {
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
+    public Logement(int nbPiece) {
+        super(null,null,null,null,null,null,null );
+        this.NbPiece = nbPiece;
+        this.Equipements = new HashMap<String, List<String>>();
+    }
 
+    public Bien getBien() {
+        return new Bien(super.getIDBien(),super.getNumeroFiscal(), super.getSurface(), super.getStatutBien(), super.getComplementAdresse(), super.getBatiment(), super.getIDBienAssocie());
+    }
+    public void setEquipements(Map<String, List<String>> equipements) {
+        this.Equipements = equipements;
+    }
+
+    public Map<String, List<String>> getEquipements() {
+        return Equipements;
+    }
+
+    public void setBien(Bien bien) {
+        super.setIDBien(bien.getIDBien());
+        super.setNumeroFiscal(bien.getNumeroFiscal());
+        super.setSurface(bien.getSurface());
+        super.setStatutBien(bien.getStatutBien());
+        super.setComplementAdresse(bien.getComplementAdresse());
+        super.setBatiment(bien.getBatiment());
+        super.setIDBienAssocie(bien.getIDBienAssocie());
+    }
     public int getNbPiece() {
         return NbPiece;
     }
@@ -41,7 +66,7 @@ public class Logement extends Bien {
                 list.add(equipement);
                 this.Equipements.put(piece, list);
             }  else {
-                throw new IllegalArgumentException("Trop de pieces");
+                throw new IllegalArgumentException("Ajoutez des pièces");
             }
         }
     }
@@ -56,6 +81,9 @@ public class Logement extends Bien {
         return sb.toString();
     }
 
+    public int getNbEquipements() {
+        return this.Equipements.size();
+    }
     public void setStringEquipements(String str) {
         if (str != null && !str.equals("")) {
             Map<String, List<String>> map = new HashMap<>();
@@ -85,5 +113,13 @@ public class Logement extends Bien {
     @Override
     public int hashCode() {
         return Objects.hash(NbPiece, Equipements);
+    }
+
+    @Override
+    public String toString() {
+        return "Logement{" +
+                "Equipements=" + getStringEquipements() +
+                ", NbPiece=" + NbPiece +
+                '}';
     }
 }

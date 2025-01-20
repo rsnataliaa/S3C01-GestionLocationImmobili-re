@@ -7,7 +7,7 @@ import utils.SceneManager;
 public class AccueilController {
 
     public void openAjouterLogement(ActionEvent actionEvent) {
-        SceneManager.switchScene("Bien/AjouterBien.fxml");
+        SceneManager.switchScene("Bien/AjouterBienLogementAjouterBienLogement.fxml");
     }
 
     public void openAjouterLocataire(ActionEvent actionEvent) {

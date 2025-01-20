@@ -7,6 +7,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.ToggleSwitch?>
 
 <Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -15,7 +16,7 @@
             <Font size="36.0" />
          </font>
       </Label>
-      <Button layoutX="103.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" />
+      <fx:include source="../Annuler.fxml" />
       <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
       <Label layoutX="134.0" layoutY="157.0" text="Ajouter les informations :">
          <font>
@@ -29,15 +30,14 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="378.0" layoutY="299.0" prefHeight="37.0" prefWidth="178.0" />
+      <TextField disable="true" layoutX="378.0" layoutY="299.0" prefHeight="37.0" prefWidth="178.0" />
       <Label layoutX="378.0" layoutY="267.0" text="Ancien Indice">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <ComboBox layoutX="375.0" layoutY="376.0" prefHeight="37.0" prefWidth="184.0" promptText="Statut de la régularisation" />
-      <DatePicker layoutX="144.0" layoutY="376.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
-      <Label layoutX="144.0" layoutY="343.0" text="Date de la charge">
+      <DatePicker disable="true" layoutX="378.0" layoutY="377.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
+      <Label layoutX="378.0" layoutY="344.0" text="Date de la charge">
          <font>
             <Font size="18.0" />
          </font>
@@ -46,6 +46,12 @@
       <Label layoutX="500.0" layoutY="758.0" text="* : informations non modifiable">
          <font>
             <Font size="24.0" />
+         </font>
+      </Label>
+      <ToggleSwitch layoutX="144.0" layoutY="387.0" />
+      <Label layoutX="144.0" layoutY="344.0" text="Date de la charge">
+         <font>
+            <Font size="18.0" />
          </font>
       </Label>
    </children>

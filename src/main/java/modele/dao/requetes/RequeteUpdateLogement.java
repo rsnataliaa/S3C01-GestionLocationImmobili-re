@@ -1,9 +1,7 @@
 package modele.dao.requetes;
 
-import modele.Assurance;
 import modele.Logement;
 
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 

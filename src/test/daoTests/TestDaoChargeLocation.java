@@ -8,7 +8,6 @@ import org.junit.jupiter.api.*;
 
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -73,9 +72,11 @@ public class TestDaoChargeLocation {
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null) {
+                batiment1.setBatActifON(true);
                 daoBatiment.create(batiment1);
             }
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null) {
+                batiment2.setBatActifON(true);
                 daoBatiment.create(batiment2);
             }
         } catch (SQLException e) {

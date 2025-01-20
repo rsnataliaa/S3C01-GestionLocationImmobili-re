@@ -4,23 +4,33 @@ import java.util.Objects;
 
 public class Batiment {
 
-    private String IDBatiement;
+    private String IDBatiment;
     private String Adresse;
-    private String CP;
+    private String codePostal;
     private String Ville;
     private String DateConstruction;
+    private Boolean BatActifON;
 
 
     public Batiment(String ID, String Adresse, String CodePostal, String Ville, String Date) {
-        this.IDBatiement = ID;
+        this.IDBatiment = ID;
         this.Adresse = Adresse;
-        this.CP = CodePostal;
+        this.codePostal = CodePostal;
         this.Ville = Ville;
         this.DateConstruction = Date;
+        this.BatActifON = false;
+    }
+
+    public Boolean getBatActifON() {
+        return BatActifON;
+    }
+
+    public void setBatActifON(Boolean batActifON) {
+        BatActifON = batActifON;
     }
 
     public String getIDBatiment() {
-        return this.IDBatiement;
+        return this.IDBatiment;
     }
 
     public String getAdresse() {
@@ -28,7 +38,7 @@ public class Batiment {
     }
 
     public String getCodePostal() {
-        return this.CP;
+        return this.codePostal;
     }
 
     public String getVille() {
@@ -43,15 +53,11 @@ public class Batiment {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Batiment batiment = (Batiment) o;
-        return Objects.equals(IDBatiement, batiment.IDBatiement) &&
-                Objects.equals(Adresse, batiment.Adresse) &&
-                Objects.equals(CP, batiment.CP) &&
-                Objects.equals(Ville, batiment.Ville) &&
-                Objects.equals(DateConstruction, batiment.DateConstruction);
+        return Objects.equals(IDBatiment, batiment.IDBatiment) && Objects.equals(Adresse, batiment.Adresse) && Objects.equals(codePostal, batiment.codePostal) && Objects.equals(Ville, batiment.Ville) && Objects.equals(DateConstruction, batiment.DateConstruction) && Objects.equals(BatActifON, batiment.BatActifON);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.IDBatiement, this.Adresse, this.CP, this.Ville, this.DateConstruction);
+        return Objects.hash(IDBatiment, Adresse, codePostal, Ville, DateConstruction, BatActifON);
     }
 }

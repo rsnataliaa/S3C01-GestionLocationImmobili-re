@@ -34,15 +34,18 @@ public class TestDaoProvision {
         daoBien = new DaoBien();
         daoBail = new DaoBail();
         daoLocataire = new DaoLocataire();
+
         // Création des objets nécessaires aux tests
         batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2024-01-01");
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null) {
+                batiment1.setBatActifON(true);
                 daoBatiment.create(batiment1);
             }
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null) {
+                batiment2.setBatActifON(true);
                 daoBatiment.create(batiment2);
             }
         } catch (SQLException e) {

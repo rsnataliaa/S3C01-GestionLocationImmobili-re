@@ -1,8 +1,6 @@
 package modele.dao.requetes;
 
 import modele.Bail;
-import modele.Batiment;
-import modele.ChargeLocation;
 import modele.dao.DaoChargeLocation;
 import modele.dao.DaoLocation;
 

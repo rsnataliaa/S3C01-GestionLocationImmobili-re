@@ -1,7 +1,5 @@
 package modele.dao.requetes;
 
-import modele.ProtectionJuridique;
-
 import java.sql.CallableStatement;
 import java.sql.Date;
 import java.sql.SQLException;
@@ -16,7 +14,7 @@ public class RequeteAppelGet_Previous_PJ extends Requete<Object> {
     }
 
     @Override
-    public void parametres(CallableStatement csSt, Object noParams) {
+    public void parametres(CallableStatement csSt, Object pasDeParametres) {
         try {
             csSt.registerOutParameter(1, Types.VARCHAR);
             csSt.setDate(2, Date.valueOf(LocalDate.now()));

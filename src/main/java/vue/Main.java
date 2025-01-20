@@ -10,6 +10,7 @@ public class Main extends Application {
         SceneManager.setStage(primaryStage);
         SceneManager.switchScene("Accueil.fxml");
         primaryStage.setTitle("Application JavaFX");
+        primaryStage.setResizable(false);
         primaryStage.show();
     }
 

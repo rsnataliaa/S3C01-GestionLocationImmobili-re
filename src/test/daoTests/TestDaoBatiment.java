@@ -24,6 +24,7 @@ public class TestDaoBatiment {
     @Order(1)
     public void testCreateMultipleBatiments() {
         Batiment batiment1 = new Batiment("B1", "10 rue des Lilas", "31000", "Toulouse", "2024-01-01");
+        batiment1.setBatActifON(true);
         Batiment batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2024-02-01");
         Batiment batiment3 = new Batiment("B3", "30 boulevard des Roses", "75000", "Paris", "2024-03-01");
 
@@ -40,9 +41,9 @@ public class TestDaoBatiment {
         assertNotNull(retrieved2);
         assertNotNull(retrieved3);
 
-        assertEquals("Toulouse", retrieved1.getVille());
-        assertEquals("Bordeaux", retrieved2.getVille());
-        assertEquals("Paris", retrieved3.getVille());
+        assertEquals(batiment1, retrieved1);
+        assertEquals(batiment2, retrieved2);
+        assertEquals(batiment3, retrieved3);
     }
 
     @Test

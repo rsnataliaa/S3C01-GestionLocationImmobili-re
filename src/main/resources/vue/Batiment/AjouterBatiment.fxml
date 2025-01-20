@@ -6,49 +6,56 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.ToggleSwitch?>
 
-<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.batiment.AjouterBatimentController">
    <children>
-      <Label layoutX="415.0" layoutY="28.0" text="Ajouter le Bâtiment n°">
+      <Label layoutX="490.0" layoutY="24.0" text="Ajout d'un bâtiment">
          <font>
             <Font size="36.0" />
          </font>
       </Label>
-      <TextField layoutX="139.0" layoutY="191.0" prefHeight="37.0" prefWidth="413.0" />
-      <DatePicker layoutX="139.0" layoutY="459.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
-      <Label layoutX="139.0" layoutY="161.0" text="Adresse">
+      <TextField fx:id="adresseField" layoutX="130.0" layoutY="290.0" prefHeight="37.0" prefWidth="413.0" />
+      <DatePicker fx:id="dateDeConstructionPicker" layoutX="130.0" layoutY="530.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
+      <Label layoutX="130.0" layoutY="260.0" text="Adresse">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Button layoutX="103.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="113.0" style="-fx-background-color: D36060;" text="Annuler" />
-      <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
-      <Label layoutX="128.0" layoutY="120.0" text="Ajouter les informations :">
+      <fx:include source="../Annuler.fxml" />
+      <Button layoutX="1036.0" layoutY="682.0" mnemonicParsing="false" onAction="#ajouterBatiment" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
+      <Label layoutX="130.0" layoutY="120.0" text="Ajouter les informations :">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <TextField layoutX="773.0" layoutY="36.0" prefHeight="37.0" prefWidth="101.0" />
-      <Label layoutX="139.0" layoutY="423.0" text="Date de construction">
+      <Label layoutX="130.0" layoutY="500.0" text="Date de construction">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="139.0" layoutY="371.0" prefHeight="37.0" prefWidth="178.0" />
-      <Label layoutX="139.0" layoutY="335.0" text="Code Postal">
+      <TextField fx:id="CPField" layoutX="130.0" layoutY="450.0" prefHeight="37.0" prefWidth="178.0" />
+      <Label layoutX="130.0" layoutY="420.0" prefHeight="23.0" prefWidth="106.0" text="Code Postal">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="139.0" layoutY="279.0" prefHeight="37.0" prefWidth="413.0" />
-      <Label layoutX="139.0" layoutY="246.0" text="Ville">
+      <TextField fx:id="villeField" layoutX="130.0" layoutY="370.0" prefHeight="37.0" prefWidth="413.0" />
+      <Label layoutX="130.0" layoutY="340.0" prefHeight="27.0" prefWidth="69.0" text="Ville">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Label layoutX="485.0" layoutY="761.0" text="* : informations non modifiable">
+      <TextField fx:id="IDField" layoutX="130.0" layoutY="210.0" prefHeight="37.0" prefWidth="413.0" />
+      <Label layoutX="130.0" layoutY="180.0" text="Identifiant">
          <font>
-            <Font size="24.0" />
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <ToggleSwitch fx:id="actifSwitch" layoutX="130.0" layoutY="610.0" prefHeight="20.0" prefWidth="33.0" selected="true" />
+      <Label layoutX="130.0" layoutY="580.0" text="Exploité OUI/NON">
+         <font>
+            <Font size="18.0" />
          </font>
       </Label>
    </children>

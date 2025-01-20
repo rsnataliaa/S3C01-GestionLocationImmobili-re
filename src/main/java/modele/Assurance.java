@@ -77,7 +77,6 @@ public class Assurance {
     public String getNumAssurancePrec() {
         return numAssurancePrec;
     }
-
     public Assurance getAssurancePrec() {
         Assurance assurancePrec = null;
         try {

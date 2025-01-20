@@ -2,8 +2,9 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -11,51 +12,167 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<?import javafx.scene.layout.Pane?>
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
-   <left>
-      <fx:include source="../Menu.fxml"/>
-   </left>
-   <center>
-      <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <top>
-            <Label alignment="CENTER" text="Fiscalité" BorderPane.alignment="CENTER">
-               <font>
-                  <Font name="System Bold" size="26.0" />
-               </font>
-               <padding>
-                  <Insets top="30.0" />
-               </padding>
-            </Label>
-         </top>
-         <left>
-            <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-               <top>
-                  <ButtonBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-                     <buttons>
-                        <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0" />
-                     </buttons>
-                  </ButtonBar>
-               </top>
-               <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" />
-               </padding>
-            </BorderPane>
-         </left>
-         <center>
-            <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-               <children>
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="138.0" text="Charges des Bâtiments" />
-                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="134.0" text="Charges des locations" />
-                  <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="146.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouvelle charge de bâtiment" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
-                  <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="146.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouvelle charge de location" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
-                  <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="146.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouveau compteur d'eau de bâtiment" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
-                  <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="146.0" style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;" text="Nouvelle charge d'éléctricité" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
-               </children>
-            </HBox>
-         </center>
-      </BorderPane>
-   </center>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0"
+            prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <top>
+                <Label alignment="CENTER" text="Fiscalité" BorderPane.alignment="CENTER">
+                    <font>
+                        <Font name="System Bold" size="26.0"/>
+                    </font>
+                    <padding>
+                        <Insets top="30.0"/>
+                    </padding>
+                </Label>
+            </top>
+            <bottom>
+                <HBox alignment="CENTER" prefHeight="182.0" prefWidth="1074.0" spacing="20.0"
+                      BorderPane.alignment="CENTER">
+                    <children>
+                        <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="138.0"
+                                text="Charges des Bâtiments"/>
+                        <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false"
+                                prefHeight="50.0" prefWidth="146.0"
+                                style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;"
+                                text="Nouvelle charge de bâtiment" textAlignment="CENTER" textFill="WHITE"
+                                wrapText="true"/>
+                        <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="134.0"
+                                text="Charges des locations"/>
+                        <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false"
+                                prefHeight="50.0" prefWidth="146.0"
+                                style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;"
+                                text="Nouvelle charge de location" textAlignment="CENTER" textFill="WHITE"
+                                wrapText="true"/>
+                        <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false"
+                                prefHeight="50.0" prefWidth="146.0"
+                                style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;"
+                                text="Nouveau compteur d'eau de bâtiment" textAlignment="CENTER" textFill="WHITE"
+                                wrapText="true"/>
+                        <Button maxHeight="50.0" maxWidth="146.0" minHeight="50.0" mnemonicParsing="false"
+                                prefHeight="50.0" prefWidth="146.0"
+                                style="-fx-border-color: white; -fx-background-color: #606c5a; -fx-border-radius: 10; -fx-background-radius: 11; -fx-background-insets: 0; -fx-border-width: 2;"
+                                text="Nouvelle charge d'éléctricité" textAlignment="CENTER" textFill="WHITE"
+                                wrapText="true"/>
+                    </children>
+                </HBox>
+            </bottom>
+            <center>
+                <GridPane hgap="150.0" prefHeight="511.0" prefWidth="1074.0" BorderPane.alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                    </rowConstraints>
+                    <children>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                            <children>
+                                <Label text="Total des loyers perçus"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="€">
+                                    <VBox.margin>
+                                        <Insets/>
+                                    </VBox.margin>
+                                    <tooltip>
+                                        <Tooltip text="Ce montant permet d'évaluer les revenus locatifs bruts"/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
+                            <children>
+                                <Label text="Rentabilité brute globale"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="€">
+                                    <tooltip>
+                                        <Tooltip
+                                                text="Représente la performance financière du portefeuille immobilier en comparant les revenus locatifs totaux et les charges des bâtiments."/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
+                            <children>
+                                <Label text="Total des charges liés aux bâtiments"/>
+                                <TextField prefHeight="37.0" prefWidth="433.0" promptText="€">
+                                    <tooltip>
+                                        <Tooltip
+                                                text="Représente une vue d'ensemble des coûts opérationnels liés aux biens immobiliers"/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <children>
+                                <Label text="Montant des charges non récupérées"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="€">
+                                    <tooltip>
+                                        <Tooltip
+                                                text=" Ces charges représentent les coûts qui ne sont pas répercutés sur les locataires."/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="2">
+                            <children>
+                                <Label text="Montant total à déclarer fiscalement"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="€">
+                                    <tooltip>
+                                        <Tooltip
+                                                text="Ce nombre représente le montant total à déclarer pour la fiscalité."/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <children>
+                                <Label text="Total des montants des travaux déclarés"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="€">
+                                    <tooltip>
+                                        <Tooltip
+                                                text="Cette valeur permet de suivre les investissements liés à l’immobilier et leur impact fiscal."/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="3">
+                            <children>
+                                <Label text="Total des primes d’assurance"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="€">
+                                    <tooltip>
+                                        <Tooltip
+                                                text="Cela donne une idée des frais fixes liés à la gestion immobilière."/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                            <children>
+                                <Label text="Taux d’occupation global"/>
+                                <TextField prefHeight="37.0" prefWidth="178.0" promptText="\%">
+                                    <tooltip>
+                                        <Tooltip
+                                                text="Indicateur permettant de mesurer en partie l'efficacité locative"/>
+                                    </tooltip>
+                                </TextField>
+                            </children>
+                        </VBox>
+                    </children>
+                    <BorderPane.margin>
+                        <Insets left="150.0" right="150.0" top="20.0"/>
+                    </BorderPane.margin>
+                </GridPane>
+            </center>
+        </BorderPane>
+    </center>
+    <left>
+        <fx:include source="../Menu.fxml"/>
+    </left>
 </BorderPane>
