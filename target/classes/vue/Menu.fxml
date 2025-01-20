@@ -10,7 +10,8 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black; -fx-border-style: hidden solid hidden hidden;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SideMenuController">
+<Pane prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: black; -fx-border-style: hidden solid hidden hidden;"
+      xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SideMenuController">
    <children>
       <BorderPane prefHeight="777.0" prefWidth="206.0">
          <top>

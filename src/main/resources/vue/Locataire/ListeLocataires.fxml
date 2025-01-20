@@ -1,24 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0"
-            prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ListeLocatairesController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ListeLocatairesController">
    <center>
       <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <top>
@@ -39,24 +26,24 @@
                         <Pane prefHeight="40.0" prefWidth="496.0" />
                         <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
                            <children>
-                              <Button onAction="#openAjouterLocataire" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
+                              <Button mnemonicParsing="false" onAction="#openAjouterLocataire" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
                            </children>
                         </HBox>
                      </buttons>
                   </ButtonBar>
                </top>
                <center>
-                  <TableView prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                  <TableView fx:id="locataireTable" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                      <columns>
-                        <TableColumn prefWidth="75.0" text="Nom" />
-                        <TableColumn prefWidth="75.0" text="Prénom" />
-                        <TableColumn prefWidth="75.0" text="Adresse" />
-                        <TableColumn prefWidth="75.0" text="Code postal" />
-                        <TableColumn prefWidth="75.0" text="Ville" />
-                        <TableColumn prefWidth="75.0" text="Téléphone" />
-                        <TableColumn prefWidth="75.0" text="Mail" />
-                        <TableColumn prefWidth="75.0" text="Date de naissance" />
-                        <TableColumn prefWidth="75.0" text="Lieu de naissance" />
+                        <TableColumn fx:id="Nom" prefWidth="75.0" text="Nom" />
+                        <TableColumn fx:id="Prenom" prefWidth="75.0" text="Prénom" />
+                        <TableColumn fx:id="Adresse" prefWidth="75.0" text="Adresse" />
+                        <TableColumn fx:id="CP" prefWidth="75.0" text="Code postal" />
+                        <TableColumn fx:id="Ville" prefWidth="75.0" text="Ville" />
+                        <TableColumn fx:id="Tel" prefWidth="75.0" text="Téléphone" />
+                        <TableColumn fx:id="Mail" prefWidth="75.0" text="Mail" />
+                        <TableColumn fx:id="DateNaissance" prefWidth="75.0" text="Date de naissance" />
+                        <TableColumn fx:id="LieuNaissance" prefWidth="75.0" text="Lieu de naissance" />
                      </columns>
                      <BorderPane.margin>
                         <Insets />
@@ -74,6 +61,6 @@
       </BorderPane>
    </center>
    <left>
-      <fx:include source="../Menu.fxml"/>
+      <fx:include source="../Menu.fxml" />
    </left>
 </BorderPane>

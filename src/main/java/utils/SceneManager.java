@@ -23,19 +23,17 @@ public class SceneManager {
     public static Stage getStage() {
         return stage;
     }
+
     public static void switchScene(String fxmlFile) {
         try {
-            // Vérifiez que le fichier fxmlFile n'est pas null
             if (fxmlFile == null || fxmlFile.trim().isEmpty()) {
                 throw new IllegalArgumentException("Le fichier FXML est invalide : " + fxmlFile);
             }
 
-            // Ajouter la scène actuelle à l'historique si elle existe
+            // Ajouter la scène actuelle à l'historique uniquement si elle est différente de la nouvelle
             if (stage.getScene() != null) {
-                String currentFXML = (String) stage.getScene().getUserData(); // Stockez le fichier actuel
-                if (currentFXML != null) {
-                    sceneHistory.push(currentFXML);
-                }
+                sceneHistory.push(fxmlFile);
+                System.out.println("Ajout à l'historique : " + fxmlFile);
             }
 
             // Charger la nouvelle scène
@@ -46,12 +44,18 @@ public class SceneManager {
 
             FXMLLoader loader = new FXMLLoader(resource);
             Scene scene = new Scene(loader.load());
-            scene.setUserData(fxmlFile);
+            scene.setUserData(fxmlFile); // Définir le chemin actuel comme userData
             stage.setScene(scene);
+            System.out.println("Chargement de la scène : " + fxmlFile);
+            System.out.println("Historique actuel : " + sceneHistory);
+
         } catch (IOException e) {
             e.printStackTrace();
+            showErrorDialog("Erreur lors du chargement de la scène : " + e.getMessage());
         }
     }
+
+
 
     public static void switchScene(String fxmlPath, Consumer<Object> controllerInitializer) {
         try {
@@ -74,14 +78,25 @@ public class SceneManager {
 
     public static void goBack() {
         if (!sceneHistory.isEmpty()) {
+            while (!sceneHistory.isEmpty()) {
+                // Retirer la scène précédente de l'historique
+                String previousScene = sceneHistory.pop();
 
-            String previousScene = sceneHistory.pop();
-            System.out.println(previousScene);
-            switchScene(previousScene); // Charger la scène précédente
+                // Vérifier si la scène actuelle est la même que la scène retirée
+                String currentScene = (String) stage.getScene().getUserData();
+                if (!previousScene.equals(currentScene)) {
+                    // Charger la scène précédente si elle est différente
+                    switchScene(previousScene);
+                    System.out.println("Retour à : " + previousScene);
+                    return;
+                }
+            }
         } else {
-            System.out.println("Aucune scène précédente disponible.");
+            System.err.println("Aucune scène précédente disponible.");
         }
     }
+
+
 
     public static void loadInclude(Pane container, String fxmlPath) {
         try {
@@ -133,6 +148,24 @@ public class SceneManager {
             e.printStackTrace();
             showErrorDialog("Impossible de charger la fenêtre : " + fxmlFile);
             return null;
+        }
+    }
+
+    public static void switchSceneWithData(String fxmlPath, Consumer<Object> controllerConsumer) {
+        try {
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(fxmlPath));
+            Parent root = loader.load();
+
+            // Passer le contrôleur à la fonction consommateur
+            Object controller = loader.getController();
+            controllerConsumer.accept(controller);
+
+            Scene scene = new Scene(root);
+            Stage stage = getStage();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

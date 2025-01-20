@@ -100,4 +100,20 @@ public class ProtectionJuridique {
                 ", IDProtectionJuridiquePrecedente='" + IDProtectionJuridiquePrecedente + '\'' +
                 '}';
     }
+
+    public void setIDProtectionJuridique(String text) {
+        this.IDProtectionJuridique = text;
+    }
+
+    public void setValeurProtectionJuridique(Float valeurProtectionJuridique) {
+        this.ValeurProtectionJuridique = valeurProtectionJuridique;
+    }
+
+    public void setDatePJ(String datePJ) {
+        this.DatePJ = datePJ;
+    }
+
+    public void setNbProtectionJuridique(int nbProtectionJuridique) {
+        this.nbProtectionJuridique = nbProtectionJuridique;
+    }
 }

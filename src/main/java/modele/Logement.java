@@ -12,17 +12,26 @@ public class Logement extends Bien {
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
-
     public Logement(Bien bien, int nbPiece) {
         super(bien.getIDBien(), bien.getNumeroFiscal(), bien.getSurface(), bien.getStatutBien(), bien.getComplementAdresse(),bien.getBatiment(), bien.getIDBienAssocie());
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
-
     public Logement(int nbPiece) {
         super(null,null,null,null,null,null,null );
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
+    }
+
+    public Bien getBien() {
+        return new Bien(super.getIDBien(),super.getNumeroFiscal(), super.getSurface(), super.getStatutBien(), super.getComplementAdresse(), super.getBatiment(), super.getIDBienAssocie());
+    }
+    public void setEquipements(Map<String, List<String>> equipements) {
+        this.Equipements = equipements;
+    }
+
+    public Map<String, List<String>> getEquipements() {
+        return Equipements;
     }
 
     public void setBien(Bien bien) {
@@ -104,5 +113,13 @@ public class Logement extends Bien {
     @Override
     public int hashCode() {
         return Objects.hash(NbPiece, Equipements);
+    }
+
+    @Override
+    public String toString() {
+        return "Logement{" +
+                "Equipements=" + getStringEquipements() +
+                ", NbPiece=" + NbPiece +
+                '}';
     }
 }

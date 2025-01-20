@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.bien.PiecesEquipementsDialogController">
+    <!-- Champs pour l'ajout -->
+    <Label style="-fx-font-size: 18;" text="Ajouter des pièces et équipements" />
+    <TextField fx:id="pieceField" promptText="Nom de la pièce" />
+    <TextField fx:id="equipementField" promptText="Nom de l'équipement" />
+   <HBox alignment="CENTER" spacing="20.0">
+      <children>
+          <Button onAction="#ajouterEquipement" text="Ajouter" />
+      
+          <!-- Bouton Supprimer -->
+          <Button onAction="#supprimerEquipement" text="Supprimer" />
+      </children>
+   </HBox>
+
+    <!-- Tableau pour afficher les équipements ajoutés -->
+    <TableView fx:id="equipementsTable" prefHeight="400" prefWidth="600">
+        <columns>
+            <TableColumn prefWidth="200" text="Pièce">
+                <cellValueFactory>
+                    <PropertyValueFactory property="piece" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="400" text="Équipement">
+                <cellValueFactory>
+                    <PropertyValueFactory property="equipement" />
+                </cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>
