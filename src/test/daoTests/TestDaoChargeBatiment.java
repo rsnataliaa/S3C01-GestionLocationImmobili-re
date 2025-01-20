@@ -33,14 +33,11 @@ public class TestDaoChargeBatiment {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null) {
-                batiment1.setBatActifON(true);
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null)
                 daoBatiment.create(batiment1);
-            }
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null) {
-                batiment2.setBatActifON(true);
+            if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null)
                 daoBatiment.create(batiment2);
-            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }

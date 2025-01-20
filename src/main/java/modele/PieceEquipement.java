@@ -1,7 +1,6 @@
 package modele;
 
 public class PieceEquipement {
-
     private final String piece;
     private final String equipement;
 

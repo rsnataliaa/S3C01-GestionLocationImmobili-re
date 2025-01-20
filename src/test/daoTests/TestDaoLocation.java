@@ -48,11 +48,9 @@ public class TestDaoLocation {
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment1.getIDBatiment()) == null) {
-                batiment1.setBatActifON(true);
                 daoBatiment.create(batiment1);
             }
             if (daoBatiment.findById(new RequeteSelectBatimentById(), batiment2.getIDBatiment()) == null) {
-                batiment2.setBatActifON(true);
                 daoBatiment.create(batiment2);
             }
         } catch (SQLException e) {

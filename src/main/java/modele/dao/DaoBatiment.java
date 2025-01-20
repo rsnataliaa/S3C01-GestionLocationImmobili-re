@@ -31,9 +31,12 @@ public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
     @Override
     public void create(Batiment obj) throws SQLException {
         Batiment batiment = new DaoBatiment().findById(new RequeteSelectBatimentById(), obj.getIDBatiment());
+        System.out.println("ici1");
         if (batiment == null) {
             try {
-                miseAJour(new RequeteCreateBatiment(), obj);
+                System.out.println("ici2");
+                System.out.println(miseAJour(new RequeteCreateBatiment(), obj));
+                System.out.println("ici3");
             } catch (SQLException e) {
                 e.printStackTrace();
             }
@@ -65,14 +68,12 @@ public class DaoBatiment extends DaoModele<Batiment> implements Dao<Batiment> {
             String CodePostal = curseur.getString("CP");
             String Ville = curseur.getString("Ville");
             String Date = String.valueOf(curseur.getDate("DateConstruction"));
-
             Batiment bat = new Batiment(ID, Adresse, CodePostal, Ville, Date);
             bat.setBatActifON(curseur.getString("BatActifON").equals("O"));
-
             return bat;
         } catch (SQLException e) {
             e.printStackTrace();
-            return null;
         }
+        return null;
     }
 }

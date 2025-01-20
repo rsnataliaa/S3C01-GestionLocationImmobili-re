@@ -7,20 +7,21 @@ import modele.FactureTravaux;
 
 public class RequeteSelectFactureTravauxById extends Requete<FactureTravaux> {
 
-    @Override
-    public String requete() {
-        return "SELECT * FROM SAE_FactureTravaux WHERE NumFacture = ?";
-    }
 
-    @Override
-    public void parametres(PreparedStatement prSt, String... id) {
-        if (id.length < 1) {
-            throw new IllegalArgumentException("Un identifiant est nécessaire pour exécuter la requête.");
-        }
-        try {
-			prSt.setString(1, id[0]);
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+@Override
+public String requete() {
+    return "SELECT * FROM SAE_FactureTravaux WHERE NumFacture = ?";
+}
+
+@Override
+public void parametres(PreparedStatement prSt, String... id) {
+    if (id.length < 1) {
+        throw new IllegalArgumentException("Un identifiant est nécessaire pour exécuter la requête.");
     }
+    try {
+        prSt.setString(1, id[0]);
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
 }

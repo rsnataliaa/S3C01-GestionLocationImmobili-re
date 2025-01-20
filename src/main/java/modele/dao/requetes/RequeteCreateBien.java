@@ -30,6 +30,7 @@ public class RequeteCreateBien extends Requete<Bien> {
             } else {
                 prSt.setString(7, bien.getBienAssoscie().getIDBien());
             }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }

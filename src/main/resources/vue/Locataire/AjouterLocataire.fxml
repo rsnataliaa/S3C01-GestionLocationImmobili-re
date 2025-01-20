@@ -5,97 +5,104 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label layoutX="411.0" layoutY="28.0" text="Ajouter le Locataire n°">
+      <Label layoutX="509.0" layoutY="39.0" text="Ajouter locataire">
          <font>
             <Font size="36.0" />
          </font>
       </Label>
-      <Label layoutX="139.0" layoutY="170.0" text="Civilité">
+      <Label layoutX="150.0" layoutY="180.0" text="Civilité">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <RadioButton layoutX="219.0" layoutY="174.0" mnemonicParsing="false" text="M">
+      <RadioButton layoutX="229.0" layoutY="184.0" mnemonicParsing="false" text="M">
          <font>
             <Font size="14.0" />
          </font>
+         <toggleGroup>
+            <ToggleGroup fx:id="civiliteGroup" />
+         </toggleGroup>
       </RadioButton>
-      <RadioButton layoutX="280.0" layoutY="174.0" mnemonicParsing="false" text="Mme">
+      <RadioButton layoutX="290.0" layoutY="184.0" mnemonicParsing="false" text="Mme">
          <font>
             <Font size="14.0" />
          </font>
+         <toggleGroup>
+            <ToggleGroup fx:id="civiliteGroup" />
+         </toggleGroup>
       </RadioButton>
-      <Label layoutX="774.0" layoutY="199.0" text="Lieu de Naissance">
+      <Label layoutX="788.0" layoutY="301.0" text="Lieu de Naissance">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="139.0" layoutY="237.0" prefHeight="37.0" prefWidth="413.0" />
-      <Label layoutX="139.0" layoutY="274.0" text="Prénom">
+      <TextField layoutX="150.0" layoutY="330.0" prefHeight="37.0" prefWidth="413.0" />
+      <Label layoutX="150.0" layoutY="367.0" text="Prénom">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="139.0" layoutY="306.0" prefHeight="37.0" prefWidth="413.0" />
-      <DatePicker layoutX="139.0" layoutY="387.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
-      <Label layoutX="137.0" layoutY="352.0" text="Date de naissance">
+      <TextField layoutX="150.0" layoutY="399.0" prefHeight="37.0" prefWidth="413.0" />
+      <DatePicker layoutX="150.0" layoutY="480.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
+      <Label layoutX="150.0" layoutY="445.0" text="Date de naissance">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Label layoutX="139.0" layoutY="430.0" text="Téléphone">
+      <Label layoutX="150.0" layoutY="523.0" text="Téléphone">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="140.0" layoutY="465.0" prefHeight="37.0" prefWidth="304.0" />
-      <Label layoutX="140.0" layoutY="509.0" text="Adresse mail">
+      <TextField fx:id="telField" layoutX="150.0" layoutY="558.0" prefHeight="37.0" prefWidth="304.0" />
+      <Label layoutX="788.0" layoutY="225.0" text="Adresse mail">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="140.0" layoutY="543.0" prefHeight="37.0" prefWidth="462.0" />
-      <TextField layoutX="774.0" layoutY="231.0" prefHeight="37.0" prefWidth="413.0" />
-      <Label layoutX="774.0" layoutY="274.0" text="Adresse">
+      <TextField layoutX="788.0" layoutY="259.0" prefHeight="37.0" prefWidth="462.0" />
+      <TextField layoutX="788.0" layoutY="333.0" prefHeight="37.0" prefWidth="413.0" />
+      <Label layoutX="788.0" layoutY="376.0" text="Adresse">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="774.0" layoutY="306.0" prefHeight="37.0" prefWidth="413.0" />
-      <Label layoutX="774.0" layoutY="352.0" text="Ville">
+      <TextField layoutX="788.0" layoutY="408.0" prefHeight="37.0" prefWidth="413.0" />
+      <Label layoutX="788.0" layoutY="454.0" text="Ville">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="774.0" layoutY="382.0" prefHeight="37.0" prefWidth="298.0" />
-      <Label layoutX="774.0" layoutY="424.0" text="Code postal">
+      <TextField layoutX="788.0" layoutY="484.0" prefHeight="37.0" prefWidth="298.0" />
+      <Label layoutX="788.0" layoutY="526.0" text="Code postal">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="774.0" layoutY="457.0" prefHeight="37.0" prefWidth="298.0" />
-      <Label layoutX="140.0" layoutY="204.0" text="Nom">
+      <TextField layoutX="788.0" layoutY="559.0" prefHeight="37.0" prefWidth="114.0" />
+      <Label layoutX="150.0" layoutY="297.0" text="Nom">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <fx:include source="../Annuler.fxml"/>
-      <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
-      <Label layoutX="128.0" layoutY="126.0" text="Remplissez les informations :">
+      <fx:include source="../Annuler.fxml" />
+      <Button layoutX="1082.0" layoutY="692.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
+      <Label layoutX="138.0" layoutY="136.0" text="Modifiez les informations :">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Label layoutX="475.0" layoutY="751.0" text="* : informations non modifiable">
+      <TextField layoutX="150.0" layoutY="260.0" prefHeight="37.0" prefWidth="413.0" />
+      <Label layoutX="150.0" layoutY="227.0" text="Identifiant">
          <font>
-            <Font size="24.0" />
+            <Font size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="771.0" layoutY="36.0" prefHeight="37.0" prefWidth="101.0" />
    </children>
 </Pane>

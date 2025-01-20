@@ -16,7 +16,7 @@ public class RequeteAppelRegularisationChargesLocAnnuel extends Requete<ChargeLo
 
     @Override
     public void parametres(CallableStatement csSt, ChargeLocation chargeLocation, String... params) {
-        if (chargeLocation == null || params.length < 2) {
+        if (chargeLocation == null || params.length != 2) {
             throw new IllegalArgumentException("Le paramètre ne peux être vide");
         }
         try {

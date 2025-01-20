@@ -6,9 +6,6 @@ import modele.Devis;
 import modele.Bien;
 import modele.Batiment;
 import modele.dao.*;
-import modele.dao.requetes.RequeteDeleteBatimentById;
-import modele.dao.requetes.RequeteSelectBatimentById;
-import modele.dao.requetes.RequeteSelectBienById;
 import org.junit.jupiter.api.*;
 import modele.dao.requetes.RequeteSelectFactureTravauxById;
 
@@ -47,14 +44,8 @@ public class TestDaoFactureTravaux {
         batiment2 = new Batiment("B2", "20 avenue des Fleurs", "33000", "Bordeaux", "2004-02-01");
 
         try {
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
-                batiment1.setBatActifON(true);
-                daoBatiment.create(batiment1);
-            }
-            if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
-                batiment2.setBatActifON(true);
-                daoBatiment.create(batiment2);
-            }
+            daoBatiment.create(batiment1);
+            daoBatiment.create(batiment2);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -63,12 +54,8 @@ public class TestDaoFactureTravaux {
         bien2 = new Bien("BI2", "5678", 75.0f, "Loué", "Rez-de-chaussée", batiment2, null);
 
         try {
-            if (daoBien.findById(new RequeteSelectBienById(), "BI1") == null) {
-                daoBien.create(bien1);
-            }
-            if (daoBien.findById(new RequeteSelectBienById(), "BI2") == null) {
-                daoBien.create(bien2);
-            }
+            daoBien.create(bien1);
+            daoBien.create(bien2);
         } catch (SQLException e) {
             e.printStackTrace();
         }

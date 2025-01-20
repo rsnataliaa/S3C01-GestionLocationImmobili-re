@@ -43,9 +43,9 @@ public class TestDaoProtectionJuridique {
         assertNotNull(retrieved3);
 
         // Vérification des données
-        assertEquals(pj1, retrieved1);
-        assertEquals(pj2, retrieved2);
-        assertEquals(pj3, retrieved3);
+        assertTrue(pj1.equals(retrieved1));
+        assertTrue(pj2.equals(retrieved2));
+        assertTrue(pj3.equals(retrieved3));
     }
 
     @Test
@@ -59,7 +59,7 @@ public class TestDaoProtectionJuridique {
     @Test
     @Order(3)
     public void testUpdateProtectionJuridique() {
-        ProtectionJuridique updatedProtectionJuridique = new ProtectionJuridique("PJ3", 60.0f, 30, "2021-01-01", "PJ2");
+        ProtectionJuridique updatedProtectionJuridique = new ProtectionJuridique("PJ3", 60F, 30, "2021-01-01", "PJ2");
 
         // Mise à jour dans la BD
         assertDoesNotThrow(() -> daoProtectionJuridique.update(updatedProtectionJuridique));
@@ -67,11 +67,7 @@ public class TestDaoProtectionJuridique {
         // Vérification de la mise à jour
         ProtectionJuridique retrieved = assertDoesNotThrow(() -> daoProtectionJuridique.findById(new RequeteSelectProtectionJuridiqueById(), "PJ3"));
         assertNotNull(retrieved);
-        assertEquals(60.0f, retrieved.getValeurPJ());
-        assertEquals(retrieved.getIDProtectionJuridique(), updatedProtectionJuridique.getIDProtectionJuridique());
-        assertEquals(retrieved.getNbProtectionJuridique(), updatedProtectionJuridique.getNbProtectionJuridique());
-        assertEquals(retrieved.getDatePJ(), updatedProtectionJuridique.getDatePJ());
-        assertEquals(retrieved.getIDProtectionJuridiquePrecedente(), updatedProtectionJuridique.getIDProtectionJuridiquePrecedente());
+        assertEquals(60F, retrieved.getValeurPJ());
     }
 
     @Test

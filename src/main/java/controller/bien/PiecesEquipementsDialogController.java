@@ -6,11 +6,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import modele.PieceEquipement;
+import utils.SceneManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static utils.SceneManager.showErrorDialog;
 
 public class PiecesEquipementsDialogController {
 
@@ -23,51 +26,61 @@ public class PiecesEquipementsDialogController {
     @FXML
     private TableView<PieceEquipement> equipementsTable;
 
-    // Stocker les équipements dans une Map
     private final Map<String, List<String>> piecesEquipementsMap = new HashMap<>();
-
-    // Liste observable pour afficher dans le tableau
     private final ObservableList<PieceEquipement> equipementsList = FXCollections.observableArrayList();
+
+    private int maxPieces = 0; // Limite maximale des pièces
 
     @FXML
     public void initialize() {
-        // Configurer les colonnes du tableau
         equipementsTable.setItems(equipementsList);
     }
 
+    public void setMaxPieces(int maxPieces) {
+        this.maxPieces = maxPieces;
+    }
+
     @FXML
-    public void ajouterEquipement() {
+    private void ajouterEquipement() {
         String piece = pieceField.getText().trim();
         String equipement = equipementField.getText().trim();
 
-        // Vérifier que les champs ne sont pas vides
+        // Vérifier si les champs sont remplis
         if (piece.isEmpty() || equipement.isEmpty()) {
-            System.err.println("Les champs 'Pièce' et 'Équipement' doivent être remplis.");
+            SceneManager.showErrorDialog("Les champs 'Pièce' et 'Équipement' doivent être remplis.");
             return;
         }
 
-        // Ajouter l'équipement à la Map
+        // Vérifier si le nombre de pièces uniques dépasse la limite
+        if (!piecesEquipementsMap.containsKey(piece) && piecesEquipementsMap.size() >= maxPieces) {
+            SceneManager.showErrorDialog("Vous avez atteint la limite maximale de pièces : " + maxPieces);
+            return;
+        }
+
+        // Ajouter l'équipement à la pièce
         piecesEquipementsMap.putIfAbsent(piece, new ArrayList<>());
         piecesEquipementsMap.get(piece).add(equipement);
 
-        // Ajouter à la liste observable pour affichage
+        // Ajouter à la liste observable pour affichage dans le tableau
         equipementsList.add(new PieceEquipement(piece, equipement));
 
-        // Réinitialiser les champs de saisie
+        // Réinitialiser les champs
         pieceField.clear();
         equipementField.clear();
     }
 
+
+    public Map<String, List<String>> getPiecesEquipementsMap() {
+        return piecesEquipementsMap;
+    }
+
     @FXML
     public void supprimerEquipement() {
-        // Obtenir l'élément sélectionné
         PieceEquipement selectedItem = equipementsTable.getSelectionModel().getSelectedItem();
 
         if (selectedItem != null) {
-            // Supprimer de la liste observable
             equipementsList.remove(selectedItem);
 
-            // Supprimer de la Map
             List<String> equipements = piecesEquipementsMap.get(selectedItem.getPiece());
             if (equipements != null) {
                 equipements.remove(selectedItem.getEquipement());
@@ -76,11 +89,38 @@ public class PiecesEquipementsDialogController {
                 }
             }
         } else {
-            System.err.println("Aucun équipement sélectionné pour suppression.");
+            showErrorDialog("Aucun équipement sélectionné pour suppression.");
         }
     }
 
-    public Map<String, List<String>> getPiecesEquipementsMap() {
-        return piecesEquipementsMap;
+    public void setEquipements(Map<String, List<String>> equipements) {
+        piecesEquipementsMap.clear();
+        equipementsList.clear();
+
+        piecesEquipementsMap.putAll(equipements);
+
+        // Ajouter les équipements existants à la liste observable pour le tableau
+        equipements.forEach((piece, equipementsList) -> {
+            equipementsList.forEach(equipement -> this.equipementsList.add(new PieceEquipement(piece, equipement)));
+        });
     }
+
+    private Runnable onEquipementChanged;
+
+    public void setOnEquipementChanged(Runnable callback) {
+        this.onEquipementChanged = callback;
+    }
+
+    private void notifyEquipementChanged() {
+        if (onEquipementChanged != null) {
+            onEquipementChanged.run();
+        }
+    }
+
+    // Appelez notifyEquipementChanged() après chaque ajout ou suppression d'une pièce.
+    public void removePiece(String piece) {
+        piecesEquipementsMap.remove(piece); // Supprime la pièce
+        notifyEquipementChanged();   // Notifie le changement
+    }
+
 }

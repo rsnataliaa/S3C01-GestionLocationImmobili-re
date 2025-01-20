@@ -41,11 +41,9 @@ public class TestDaoLogement {
 
         try {
             if (daoBatiment.findById(new RequeteSelectBatimentById(), "B1") == null) {
-                batiment1.setBatActifON(true);
                 daoBatiment.create(batiment1);
             }
             if (daoBatiment.findById(new RequeteSelectBatimentById(), "B2") == null) {
-                batiment2.setBatActifON(true);
                 daoBatiment.create(batiment2);
             }
         } catch (SQLException e) {

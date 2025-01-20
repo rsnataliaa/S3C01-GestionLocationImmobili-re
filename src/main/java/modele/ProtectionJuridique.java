@@ -100,4 +100,28 @@ public class ProtectionJuridique {
                 ", IDProtectionJuridiquePrecedente='" + IDProtectionJuridiquePrecedente + '\'' +
                 '}';
     }
+
+    public void setIDProtectionJuridique(String IDProtectionJuridique) {
+        this.IDProtectionJuridique = IDProtectionJuridique;
+    }
+
+    public Float getValeurProtectionJuridique() {
+        return ValeurProtectionJuridique;
+    }
+
+    public void setValeurProtectionJuridique(Float valeurProtectionJuridique) {
+        ValeurProtectionJuridique = valeurProtectionJuridique;
+    }
+
+    public void setNbProtectionJuridique(Integer nbProtectionJuridique) {
+        this.nbProtectionJuridique = nbProtectionJuridique;
+    }
+
+    public void setDatePJ(String datePJ) {
+        DatePJ = datePJ;
+    }
+
+    public void setIDProtectionJuridiquePrecedente(String IDProtectionJuridiquePrecedente) {
+        this.IDProtectionJuridiquePrecedente = IDProtectionJuridiquePrecedente;
+    }
 }
