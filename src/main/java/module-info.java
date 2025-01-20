@@ -9,7 +9,8 @@ module com.s.demo {
     requires java.desktop;
     requires org.controlsfx.controls;
 
-
+    opens modele to javafx.base;
+    exports modele;
     opens vue to javafx.fxml;
     exports vue;
     opens utils to javafx.fxml;
@@ -22,7 +23,4 @@ module com.s.demo {
     exports controller.batiment;
     opens controller.location to javafx.fxml;
     exports controller.location;
-    opens modele to javafx.base;
-    exports modele;
-
 }

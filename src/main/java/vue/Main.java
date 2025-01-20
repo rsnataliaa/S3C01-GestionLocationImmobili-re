@@ -11,17 +11,12 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        try {
-            primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/maison.png"))));
-            SceneManager.setStage(primaryStage);
-            SceneManager.switchScene("Accueil.fxml");
-            primaryStage.setTitle("Application JavaFX");
-            primaryStage.setResizable(false);
-            primaryStage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-            System.out.println("Erreur de l'application : " + e.getMessage());
-        }
+        primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/maison.png"))));
+        SceneManager.setStage(primaryStage);
+        SceneManager.switchScene("Accueil.fxml");
+        primaryStage.setTitle("Application JavaFX");
+        primaryStage.setResizable(false);
+        primaryStage.show();
     }
 
     public static void main(String[] args) {

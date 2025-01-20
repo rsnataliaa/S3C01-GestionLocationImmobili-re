@@ -9,6 +9,7 @@ public class SideMenuController {
     public void openAccueil(MouseEvent event) {
         SceneManager.switchScene("Accueil.fxml");
     }
+
     public void openLogements(ActionEvent event) {
         SceneManager.switchScene("Bien/ListeBien.fxml");
     }
@@ -18,7 +19,7 @@ public class SideMenuController {
     }
 
     public void openLocations(ActionEvent event) {
-        SceneManager.switchScene("Location/ListeLocation.fxml");
+        SceneManager.switchScene("Location/ListeLocations.fxml");
     }
 
     public void openBatiments(ActionEvent event) {
