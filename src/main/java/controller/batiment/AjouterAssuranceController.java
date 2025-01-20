@@ -10,7 +10,6 @@ import modele.Batiment;
 import modele.ProtectionJuridique;
 import modele.dao.DaoAssurance;
 import modele.dao.DaoBatiment;
-import modele.dao.DaoModele;
 import modele.dao.DaoProtectionJuridique;
 import modele.dao.requetes.RequeteSelectBatimentById;
 import modele.dao.requetes.RequeteSelectProtectionJuridiqueById;

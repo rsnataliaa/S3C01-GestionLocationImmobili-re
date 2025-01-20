@@ -6,17 +6,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
-import modele.Assurance;
 import modele.ProtectionJuridique;
 import modele.dao.DaoProtectionJuridique;
-import modele.dao.requetes.RequeteSelectAssurancesByBatiment;
 import modele.dao.requetes.RequeteSelectProtectionJuridiqueById;
 import utils.SceneManager;
 
 import java.sql.Date;
 import java.sql.SQLException;
-import java.util.List;
-import java.util.stream.Collectors;
 
 
 public class AfficherProtectionJuridique {

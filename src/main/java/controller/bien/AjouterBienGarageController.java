@@ -2,13 +2,9 @@ package controller.bien;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextField;
 import modele.Garage;
-import modele.dao.DaoBien;
 import modele.dao.DaoGarage;
-import modele.dao.DaoLogement;
 import utils.SceneManager;
 
 import java.sql.SQLException;

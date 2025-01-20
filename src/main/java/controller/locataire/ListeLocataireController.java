@@ -52,7 +52,7 @@ public class ListeLocataireController {
         Nom.setCellValueFactory(new PropertyValueFactory<>("Nom"));
         Prenom.setCellValueFactory(new PropertyValueFactory<>("Prenom"));
         Adresse.setCellValueFactory(new PropertyValueFactory<>("Adresse"));
-        CP.setCellValueFactory(new PropertyValueFactory<>("CodePostal"));
+        CP.setCellValueFactory(new PropertyValueFactory<>("CP"));
         Ville.setCellValueFactory(new PropertyValueFactory<>("Ville"));
         Tel.setCellValueFactory(new PropertyValueFactory<>("Telephone"));
         Mail.setCellValueFactory(new PropertyValueFactory<>("Email"));
@@ -62,7 +62,8 @@ public class ListeLocataireController {
 
         try {
             if (!daoLocataire.findAll().isEmpty()) {
-                locataireTable.setItems(FXCollections.observableArrayList(daoLocataire.findAll()));
+                locataireTable.setItems(FXCollections.observableArrayList(daoLocataire.findAll().stream()
+                        .collect(Collectors.toList())));
             }
         } catch (SQLException e) {
             e.printStackTrace();
