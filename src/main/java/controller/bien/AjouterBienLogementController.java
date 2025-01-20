@@ -18,8 +18,13 @@ import java.util.Map;
 public class AjouterBienLogementController extends AjouterBienController {
 
     @FXML
+    private TextField equipementField;
+    @FXML
+    private TextField pieceField;
+    @FXML
     private Spinner<Integer> nbPiecesSpinner;
     @FXML
+    private Button equipementButton;
     private Logement logement;
     private DaoLogement daoLogement;
 
@@ -31,36 +36,34 @@ public class AjouterBienLogementController extends AjouterBienController {
     public void initialize() {
         SpinnerValueFactory<Integer> valueFactory = new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100, 1);
         nbPiecesSpinner.setValueFactory(valueFactory);
+        nbPiecesSpinner.setEditable(true);
+        logement = new Logement(nbPiecesSpinner.getValue());
         nbPiecesSpinner.valueProperty().addListener((observable, oldValue, newValue) -> {
-            int nbPiecesExistantes = logement.getEquipements().size(); // Nombre de pièces déjà ajoutées
-            if (newValue < nbPiecesExistantes) {
-                // Rétablir la valeur précédente immédiatement
-                nbPiecesSpinner.getValueFactory().setValue(oldValue);
-            }
+            logement.setNbPiece(newValue.intValue());
+            pieceField.clear();
+            equipementField.clear();
         });
 
-        // Initialiser le logement avec la valeur actuelle du Spinner
-        logement = new Logement(nbPiecesSpinner.getValue());
-
-        // Appeler l'initialisation de la classe parente
         super.initialize();
     }
 
-    private void updateMinPieces() {
-        int nbPiecesExistantes = logement.getEquipements().size(); // Récupère le nombre actuel de pièces
-        int currentValue = nbPiecesSpinner.getValue(); // Valeur actuelle du Spinner
-
-        // Ajuste la valeur minimale du Spinner
-        nbPiecesSpinner.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(nbPiecesExistantes, 100, currentValue)
-        );
-
-        // Si la valeur actuelle est inférieure au minimum, la corrige
-        if (currentValue < nbPiecesExistantes) {
-            nbPiecesSpinner.getValueFactory().setValue(nbPiecesExistantes);
+    @FXML
+    private void ajouterEquipement(ActionEvent actionEvent) {
+        try {
+            System.out.println("ici3");
+            pieceField.setDisable(false);
+            equipementField.setDisable(false);
+            equipementButton.setDisable(false);
+            logement.setEquipement(pieceField.getText(), equipementField.getText());
+            System.out.println("nbequiepement" +logement.getNbEquipements() + "nbpiece"+logement.getNbPiece());
+            nbPiecesSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(logement.getNbEquipements(), 100, nbPiecesSpinner.getValue()));
+        } catch (IllegalArgumentException e) {
+            SceneManager.showErrorDialog(e.getMessage());
         }
-    }
+        pieceField.clear();
+        equipementField.clear();
 
+    }
 
     public void ajouterBien(ActionEvent actionEvent) {
         try {
@@ -77,27 +80,14 @@ public class AjouterBienLogementController extends AjouterBienController {
     @FXML
     private void openPiecesEquipementsDialog() {
         PiecesEquipementsDialogController controller = SceneManager.showDialog(
-                "Bien/Equipements.fxml",
-                "Gestion des Pièces et Équipements",
-                dialogController -> {
-                    // Définir les équipements existants (si disponibles)
-                    dialogController.setEquipements(logement.getEquipements());
-                    dialogController.setMaxPieces(nbPiecesSpinner.getValue().intValue());
-                    int nbPiecesExistantes = logement.getEquipements().size();
-
-                    nbPiecesSpinner.setValueFactory(
-                            new SpinnerValueFactory.IntegerSpinnerValueFactory(nbPiecesExistantes, 100, nbPiecesSpinner.getValue())
-                    );
-                    dialogController.setOnEquipementChanged(this::updateMinPieces);
-                }
+                "Bien/Equipements.fxml", // Chemin du fichier FXML
+                "Gestion des Pièces et Équipements", // Titre de la fenêtre
+                null // Vous pouvez initialiser le contrôleur ici si nécessaire
         );
 
         if (controller != null) {
+            // Traitez les données retournées
             Map<String, List<String>> piecesEquipements = controller.getPiecesEquipementsMap();
-            logement.setEquipements(piecesEquipements);
-
-            updateMinPieces();
-
             piecesEquipements.forEach((piece, equipements) -> {
                 System.out.println("Pièce : " + piece + ", Équipements : " + equipements);
             });

@@ -102,17 +102,4 @@ public class Bien {
     public int hashCode() {
         return Objects.hash(IDBien, NumeroFiscal, Surface, StatutBien, ComplementAdresse, Batiment, IDBienAssocie);
     }
-
-    @Override
-    public String toString() {
-        return "Bien{" +
-                "IDBien='" + IDBien + '\'' +
-                ", NumeroFiscal='" + NumeroFiscal + '\'' +
-                ", Surface=" + Surface +
-                ", StatutBien='" + StatutBien + '\'' +
-                ", ComplementAdresse='" + ComplementAdresse + '\'' +
-                ", Batiment=" + Batiment +
-                ", IDBienAssocie='" + IDBienAssocie + '\'' +
-                '}';
-    }
 }

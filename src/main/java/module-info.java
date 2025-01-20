@@ -21,7 +21,10 @@ module com.s.demo {
     exports controller.batiment;
     opens controller.batiment to javafx.fxml;
     opens modele to javafx.base;
-    
     exports modele;
+    opens controller.location to javafx.fxml;
+    exports controller.location;
+    opens controller.locataire to javafx.fxml;
+    exports controller.locataire;
 
 }

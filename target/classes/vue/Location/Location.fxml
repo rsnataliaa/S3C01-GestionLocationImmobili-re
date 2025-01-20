@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.ToggleSwitch?>
+
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;"
+      xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.location.AfficherLocationController">
+    <Label layoutX="560.0" layoutY="50.0" text="Location">
+        <font>
+            <Font size="36.0"/>
+        </font>
+    </Label>
+    <DatePicker fx:id="DateSignatureBail" layoutX="100.0" layoutY="320.0" prefHeight="37.0" prefWidth="198.0"
+                promptText="JJ/MM/AA"/>
+    <Label layoutX="397.0" layoutY="379.0" text="Indice Initial">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <TextField fx:id="IndiceInitial" layoutX="397.0" layoutY="413.0" prefHeight="37.0" prefWidth="178.0"/>
+    <Label layoutX="100.0" layoutY="288.0" text="Date de début du bail">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <fx:include source="../Annuler.fxml"/>
+    <Button onAction="#updateLocation" layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0"
+            style="-fx-background-color: #94C9A9;" text="Valider"/>
+    <Label layoutX="86.0" layoutY="143.0" text="Modifier les informations :">
+        <font>
+            <Font size="24.0"/>
+        </font>
+    </Label>
+    <Button layoutX="559.0" layoutY="708.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="163.0"
+            style="-fx-background-color: D36060;" text="Supprimer la location"/>
+    <Button layoutX="996.0" layoutY="316.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="133.0"
+            text="Charge de la location"/>
+    <Label layoutX="400.0" layoutY="474.0" text="Montant provision">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <TextField fx:id="ValeurProvisionInitiale" layoutX="400.0" layoutY="507.0" prefHeight="37.0" prefWidth="178.0"
+               promptText="€"/>
+    <Button layoutX="996.0" layoutY="240.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="133.0"
+            text="Le locataire"/>
+    <Button layoutX="794.0" layoutY="240.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="133.0" text="Le bien"/>
+    <ComboBox layoutX="756.0" layoutY="396.0" prefHeight="37.0" prefWidth="171.0" promptText="Type de bail"/>
+    <TextField fx:id="Caution" layoutX="100.0" layoutY="507.0" prefHeight="37.0" prefWidth="178.0" promptText="€"/>
+    <Label layoutX="101.0" layoutY="475.0" text="Caution TTC">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <Label layoutX="397.0" layoutY="288.0" text="Date de fin du bail">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <DatePicker fx:id="DateFinBail" layoutX="397.0" layoutY="321.0" prefHeight="37.0" prefWidth="198.0"
+                promptText="JJ/MM/AA"/>
+    <Button layoutX="794.0" layoutY="316.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="133.0"
+            text="Documents"/>
+    <ToggleSwitch fx:id="paiementAJour" layoutX="469.0" layoutY="231.0" prefHeight="18.0" prefWidth="40.0"/>
+    <Label layoutX="402.0" layoutY="197.0" text="Paiement à jour (O/N)">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <Label layoutX="102.0" layoutY="194.0" text="Identifiant">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <TextField fx:id="IDContrat" layoutX="101.0" layoutY="227.0" prefHeight="37.0" prefWidth="178.0"/>
+    <Label layoutX="100.0" layoutY="380.0" text="Loyer TTC">
+        <font>
+            <Font size="18.0"/>
+        </font>
+    </Label>
+    <TextField fx:id="LoyerTTC" layoutX="100.0" layoutY="413.0" prefHeight="37.0" prefWidth="178.0" promptText="€"/>
+</Pane>

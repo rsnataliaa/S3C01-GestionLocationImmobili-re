@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #B8CBD0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.batiment.AfficherProtectionJuridique">
+   <children>
+      <Label layoutX="481.0" layoutY="32.0" text="Protection Juridique">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <fx:include source="../Annuler.fxml" />
+      <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" onAction="#modifierPJ" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: #94C9A9;" text="Valider" />
+      <Label layoutX="128.0" layoutY="126.0" text="Ajoutez les informations :">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Button layoutX="583.0" layoutY="682.0" mnemonicParsing="false" onAction="#supprimerPJ" prefHeight="52.0" prefWidth="114.0" style="-fx-background-color: D36060;" text="Supprimer" textAlignment="CENTER" />
+      <TextField fx:id="valeurField" layoutX="140.0" layoutY="298.0" prefHeight="37.0" prefWidth="178.0" promptText="€" />
+      <Label layoutX="141.0" layoutY="266.0" text="Valeur">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField fx:id="nbLogementsField" layoutX="695.0" layoutY="218.0" prefHeight="37.0" prefWidth="184.0" />
+      <Label layoutX="695.0" layoutY="266.0" text="Augmentation de la Valeur">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="695.0" layoutY="182.0" text="Nombre de Logements">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField fx:id="augValeurField" editable="false" layoutX="695.0" layoutY="298.0" prefHeight="37.0" prefWidth="184.0" />
+      <Label layoutX="140.0" layoutY="186.0" text="Identifiant">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextField fx:id="IDField" editable="false" layoutX="140.0" layoutY="213.0" prefHeight="37.0" prefWidth="178.0" />
+      <DatePicker fx:id="datePJPicker" layoutX="142.0" layoutY="386.0" prefHeight="37.0" prefWidth="198.0" promptText="JJ/MM/AA" />
+      <Label graphicTextGap="0.0" layoutX="141.0" layoutY="352.0" prefHeight="27.0" prefWidth="162.0" text="Date">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Button fx:id="afficherPJPrecButton" layoutX="695.0" layoutY="386.0" mnemonicParsing="false" onAction="#afficherPJPrec" prefHeight="37.0" prefWidth="198.0" text="Afficher Protection Juridique Prec" />
+   </children>
+</Pane>

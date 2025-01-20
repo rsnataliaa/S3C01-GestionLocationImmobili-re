@@ -17,11 +17,14 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ListeLocationController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #b8cbd0;" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include source="../Menu.fxml"/>
+   </left>
    <center>
       <BorderPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <top>
-            <Label alignment="CENTER" text="Locations" BorderPane.alignment="CENTER">
+            <Label alignment="CENTER" text="Charges de la Location" BorderPane.alignment="CENTER">
                <font>
                   <Font name="System Bold" size="26.0" />
                </font>
@@ -42,7 +45,7 @@
                         </Pane>
                         <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="649.0" spacing="30.0">
                            <children>
-                              <Button onAction="#openAjouterLocation" mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
+                              <Button mnemonicParsing="false" prefWidth="100.0" style="-fx-background-color: #94C9A9;" text="Ajouter" />
                            </children>
                         </HBox>
                      </buttons>
@@ -66,7 +69,4 @@
          </center>
       </BorderPane>
    </center>
-   <left>
-      <fx:include source="../Menu.fxml"/>
-   </left>
 </BorderPane>

@@ -32,8 +32,8 @@ public class SceneManager {
 
             // Ajouter la scène actuelle à l'historique uniquement si elle est différente de la nouvelle
             if (stage.getScene() != null) {
-                    sceneHistory.push(fxmlFile);
-                    System.out.println("Ajout à l'historique : " + fxmlFile);
+                sceneHistory.push(fxmlFile);
+                System.out.println("Ajout à l'historique : " + fxmlFile);
             }
 
             // Charger la nouvelle scène
@@ -168,5 +168,4 @@ public class SceneManager {
             e.printStackTrace();
         }
     }
-
 }
