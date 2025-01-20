@@ -48,8 +48,14 @@ public class ListeLocationController {
     private ToggleSwitch actifSwitch;
 
     public void openAjouterLocation(ActionEvent actionEvent) {
-        SceneManager.switchScene("Location/AjouterLocation.fxml");
+        try {
+            SceneManager.switchScene("Location/AjouterLocation.fxml");
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Error loading AjouterLocation.fxml: " + e.getMessage());
+        }
     }
+
 
     @FXML
     public void initialize() {

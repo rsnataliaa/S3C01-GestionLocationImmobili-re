@@ -30,8 +30,8 @@
          <Font size="18.0"/>
       </font>
    </Label>
-   <fx:include source="../Annuler.fxml"></fx:include>
-   <Button layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0"
+   <fx:include source="../Annuler.fxml"/>
+   <Button onAction="#updateLocation" layoutX="1072.0" layoutY="682.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="114.0"
            style="-fx-background-color: #94C9A9;" text="Valider"/>
    <Label layoutX="86.0" layoutY="143.0" text="Modifier les informations :">
       <font>
@@ -66,8 +66,6 @@
    </Label>
    <DatePicker fx:id="DateFinBail" layoutX="397.0" layoutY="321.0" prefHeight="37.0" prefWidth="198.0"
                promptText="JJ/MM/AA"/>
-   <ComboBox fx:id="Statut" layoutX="996.0" layoutY="396.0" prefHeight="37.0" prefWidth="171.0"
-             promptText="Statut actuel du bail"/>
    <Button layoutX="794.0" layoutY="316.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="133.0"
            text="Documents"/>
    <ToggleSwitch fx:id="paiementAJour" layoutX="469.0" layoutY="231.0" prefHeight="18.0" prefWidth="40.0"/>
