@@ -5,7 +5,8 @@ public class Garage extends Bien {
     private String Acces;
 
     public Garage(Bien bien, String acces) {
-        super(bien.getIDBien(), bien.getNumeroFiscal(), bien.getSurface(), bien.getStatutBien(), bien.getComplementAdresse(), bien.getBatiment(), bien.getIDBienAssocie());
+        super(bien.getIDBien(), bien.getNumeroFiscal(), bien.getSurface(), bien.getStatutBien(),
+                bien.getComplementAdresse(), bien.getBatiment(), bien.getIDBienAssocie());
         this.Acces = acces;
     }
 

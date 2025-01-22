@@ -7,13 +7,15 @@ public class Logement extends Bien {
     private int NbPiece;
     private Map<String, List<String>> Equipements;
 
-    public Logement(String ID, String NumFiscal, float Surface, String Statut, String compAddr, Batiment Bat, String IDBienAssocie, int nbPiece) {
+    public Logement(String ID, String NumFiscal, float Surface, String Statut, String compAddr, Batiment Bat,
+                    String IDBienAssocie, int nbPiece) {
         super(ID, NumFiscal, Surface, Statut, compAddr, Bat, IDBienAssocie);
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
     public Logement(Bien bien, int nbPiece) {
-        super(bien.getIDBien(), bien.getNumeroFiscal(), bien.getSurface(), bien.getStatutBien(), bien.getComplementAdresse(),bien.getBatiment(), bien.getIDBienAssocie());
+        super(bien.getIDBien(), bien.getNumeroFiscal(), bien.getSurface(), bien.getStatutBien(),
+                bien.getComplementAdresse(),bien.getBatiment(), bien.getIDBienAssocie());
         this.NbPiece = nbPiece;
         this.Equipements = new HashMap<String, List<String>>();
     }
@@ -24,14 +26,15 @@ public class Logement extends Bien {
     }
 
     public Bien getBien() {
-        return new Bien(super.getIDBien(),super.getNumeroFiscal(), super.getSurface(), super.getStatutBien(), super.getComplementAdresse(), super.getBatiment(), super.getIDBienAssocie());
+        return new Bien(super.getIDBien(),super.getNumeroFiscal(), super.getSurface(), super.getStatutBien(),
+                super.getComplementAdresse(), super.getBatiment(), super.getIDBienAssocie());
     }
     public void setEquipements(Map<String, List<String>> equipements) {
         this.Equipements = equipements;
     }
 
     public Map<String, List<String>> getEquipements() {
-        return Equipements;
+        return this.Equipements;
     }
 
     public void setBien(Bien bien) {
@@ -44,7 +47,7 @@ public class Logement extends Bien {
         super.setIDBienAssocie(bien.getIDBienAssocie());
     }
     public int getNbPiece() {
-        return NbPiece;
+        return this.NbPiece;
     }
 
     public void setNbPiece(int nbPiece) {
@@ -107,7 +110,8 @@ public class Logement extends Bien {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Logement logement = (Logement) o;
-        return NbPiece == logement.NbPiece && Objects.equals(Equipements, logement.Equipements);
+        return NbPiece == logement.NbPiece &&
+                Objects.equals(Equipements, logement.Equipements);
     }
 
     @Override

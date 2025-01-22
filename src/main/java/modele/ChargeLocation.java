@@ -67,43 +67,43 @@ public class ChargeLocation {
     }
 
     public Float getConsommation() {
-        return consommation;
+        return this.consommation;
     }
 
     public Float getPrixConso() {
-        return prixConso;
+        return this.prixConso;
     }
 
     public Float getLocationEau() {
-        return locationEau;
+        return this.locationEau;
     }
 
     public Float getTotalChargeEau() {
-        return totalChargeEau;
+        return this.totalChargeEau;
     }
 
     public Float getMontantOrdureMenagere() {
-        return montantOrdureMenagere;
+        return this.montantOrdureMenagere;
     }
 
     public Float getMontantElectricite() {
-        return montantElectricite;
+        return this.montantElectricite;
     }
 
     public Float getMontantEntretien() {
-        return montantEntretien;
+        return this.montantEntretien;
     }
 
     public Float getTotalCharges() {
-        return totalCharges;
+        return this.totalCharges;
     }
 
     public Float getResteACharge() {
-        return resteACharge;
+        return this.resteACharge;
     }
 
     public Float getNouvelleProvision() {
-        return nouvelleProvision;
+        return this.nouvelleProvision;
     }
 
     public Boolean getCLActifON() {
@@ -175,7 +175,8 @@ public class ChargeLocation {
 
     @Override
     public int hashCode() {
-        return Objects.hash(IDChargeLocation, DateCharge, NBMoisOccupation, NouvelIndice, AncienIndice, Bail, ChargeBatiment);
+        return Objects.hash(IDChargeLocation, DateCharge, NBMoisOccupation, NouvelIndice,
+                AncienIndice, Bail, ChargeBatiment);
     }
 
     @Override

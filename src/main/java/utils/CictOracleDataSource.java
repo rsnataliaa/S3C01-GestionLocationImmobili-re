@@ -9,7 +9,6 @@ public class CictOracleDataSource extends OracleDataSource {
 
     private static Connection connection = null;
 
-
     private CictOracleDataSource(String userName, String mdp) throws SQLException {
         this.setURL("jdbc:oracle:thin:@telline.univ-tlse3.fr:1521:etupre");
         this.setUser(userName);
@@ -17,6 +16,7 @@ public class CictOracleDataSource extends OracleDataSource {
         connection = this.getConnection();
     }
 
+//    // Variante pour la connexion à la BD locale
 //    private CictOracleDataSource(String userName, String mdp) throws SQLException {
 //        this.setURL("jdbc:oracle:thin:@127.0.0.1:1521:orcl");
 //        this.setUser(userName);
@@ -33,7 +33,7 @@ public class CictOracleDataSource extends OracleDataSource {
         }
     }
 
-
+//    // Variante pour la connexion à la BD locale
 //    public static Connection getConnectionBD() {
 //        if (connection == null) {
 //            try {

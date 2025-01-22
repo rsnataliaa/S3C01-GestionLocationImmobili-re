@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import modele.Batiment;
-import modele.dao.Dao;
 import modele.dao.DaoBatiment;
 import org.controlsfx.control.ToggleSwitch;
 import utils.SceneManager;

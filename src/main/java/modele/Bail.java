@@ -27,11 +27,11 @@ public class Bail {
     }
 
     public Boolean getBailActifON() {
-        return BailActifON;
+        return this.BailActifON;
     }
 
     public void setBailActifON(Boolean bailActifON) {
-        BailActifON = bailActifON;
+        this.BailActifON = bailActifON;
     }
 
     public String getIDContrat() {
@@ -43,7 +43,7 @@ public class Bail {
     }
 
     public float getCaution() {
-        return Caution;
+        return this.Caution;
     }
 
     public int getIndiceInitial() {
@@ -78,6 +78,7 @@ public class Bail {
 
     @Override
     public int hashCode() {
-        return Objects.hash(IDContrat, LoyerTTC, Caution, IndiceInitial, DateSignatureBail, ValeurProvisionInitiale, BailActifON, Bien);
+        return Objects.hash(IDContrat, LoyerTTC, Caution, IndiceInitial, DateSignatureBail,
+                ValeurProvisionInitiale, BailActifON, Bien);
     }
 }

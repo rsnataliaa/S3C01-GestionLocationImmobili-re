@@ -12,7 +12,8 @@ public class Document {
     private Boolean ArchiverON;
     private Bail bail;
 
-    public Document(String IDDocument, String NomDocument, String TypeDocument, String LienDocument, String  dateAjout, Bail contrat) {
+    public Document(String IDDocument, String NomDocument, String TypeDocument, String LienDocument,
+                    String  dateAjout, Bail contrat) {
         this.iDDocument = IDDocument;
         this.nomDocument = NomDocument;
         this.typeDocument = TypeDocument;
@@ -23,11 +24,11 @@ public class Document {
     }
 
     public Boolean getArchiverON() {
-        return ArchiverON;
+        return this.ArchiverON;
     }
 
     public void setArchiverON(Boolean archiverON) {
-        ArchiverON = archiverON;
+        this.ArchiverON = archiverON;
     }
 
     public String getDateAjout() {
