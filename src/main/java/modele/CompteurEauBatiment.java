@@ -17,7 +17,8 @@ public class CompteurEauBatiment {
     private Boolean CEBBatActifON;
     private ChargeBatiment chargeBatiment;
 
-    public CompteurEauBatiment(String NumCompteur, int IndiceCompteur, Float MontantFactureEau , Float PartieFixe, String DateChargeEau, String numCompteurEauPrec, ChargeBatiment chargeBatiment) {
+    public CompteurEauBatiment(String NumCompteur, int IndiceCompteur, Float MontantFactureEau , Float PartieFixe,
+                               String DateChargeEau, String numCompteurEauPrec, ChargeBatiment chargeBatiment) {
         this.NumCompteur = NumCompteur;
         this.IndiceCompteur = IndiceCompteur;
         this.MontantFactureEau = MontantFactureEau;
@@ -47,47 +48,47 @@ public class CompteurEauBatiment {
     }
 
     public String getNumCompteur() {
-        return NumCompteur;
+        return this.NumCompteur;
     }
 
     public void setNumCompteur(String numCompteur) {
-        NumCompteur = numCompteur;
+        this.NumCompteur = numCompteur;
     }
 
     public int getIndiceCompteur() {
-        return IndiceCompteur;
+        return this.IndiceCompteur;
     }
 
     public void setIndiceCompteur(int indiceCompteur) {
-        IndiceCompteur = indiceCompteur;
+        this.IndiceCompteur = indiceCompteur;
     }
 
     public Float getMontantFactureEau() {
-        return MontantFactureEau;
+        return this.MontantFactureEau;
     }
 
     public void setMontantFactureEau(Float MontantFactureEau) {
-        MontantFactureEau = MontantFactureEau;
+        this.MontantFactureEau = MontantFactureEau;
     }
 
     public Float getPartieFixe() {
-        return PartieFixe;
+        return this.PartieFixe;
     }
 
     public void setPartieFixe(Float partieFixe) {
-        PartieFixe = partieFixe;
+        this.PartieFixe = partieFixe;
     }
 
     public Float getPartieVariable() {
-        return PartieVariable;
+        return this.PartieVariable;
     }
 
     public String getDateChargeEau() {
-        return DateChargeEau;
+        return this.DateChargeEau;
     }
 
     public void setDateChargeEau(String dateChargeEau) {
-        DateChargeEau = dateChargeEau;
+        this.DateChargeEau = dateChargeEau;
     }
 
     public void setnumCompteurEauPrec(String numCompteurEauPrec) {
@@ -95,7 +96,7 @@ public class CompteurEauBatiment {
     }
 
     public ChargeBatiment getChargeBatiment() {
-        return chargeBatiment;
+        return this.chargeBatiment;
     }
 
     public void setChargeBatiment(ChargeBatiment chargeBatiment) {
@@ -103,7 +104,7 @@ public class CompteurEauBatiment {
     }
 
     public Boolean getCEBBatActifON() {
-        return CEBBatActifON;
+        return this.CEBBatActifON;
     }
 
     public void setCEBBatActifON(Boolean CEBBatActifON) {

@@ -11,10 +11,10 @@ public class PieceEquipement {
     }
 
     public String getPiece() {
-        return piece;
+        return this.piece;
     }
 
     public String getEquipement() {
-        return equipement;
+        return this.equipement;
     }
 }

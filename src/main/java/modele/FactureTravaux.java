@@ -29,11 +29,11 @@ public class FactureTravaux {
     }
 
     public Boolean getTravauxActifON() {
-        return TravauxActifON;
+        return this.TravauxActifON;
     }
 
     public void setTravauxActifON(Boolean travauxActifON) {
-        TravauxActifON = travauxActifON;
+        this.TravauxActifON = travauxActifON;
     }
 
     public String getNumFacture() {

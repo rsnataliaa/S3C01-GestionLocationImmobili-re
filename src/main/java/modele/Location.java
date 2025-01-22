@@ -13,7 +13,8 @@ public class Location extends Bail {
 
     public Location(Bail bail, String dateFinBail, String DateDernierLoyer,
                     Float paiementAEffectuer, Locataire loc) {
-        super(bail.getIDContrat(), bail.getLoyerTTC(), bail.getCaution(), bail.getIndiceInitial(), bail.getDateSignatureBail(), bail.getValeurProvisionInitiale(), bail.getBien());
+        super(bail.getIDContrat(), bail.getLoyerTTC(), bail.getCaution(), bail.getIndiceInitial(),
+                bail.getDateSignatureBail(), bail.getValeurProvisionInitiale(), bail.getBien());
         super.setBailActifON(bail.getBailActifON());
         this.DateFinBail = dateFinBail;
         this.DateDernierLoyer = DateDernierLoyer;
@@ -67,12 +68,17 @@ public class Location extends Bail {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Location location = (Location) o;
-        return Objects.equals(DateFinBail, location.DateFinBail) && Objects.equals(DateDernierLoyer, location.DateDernierLoyer) && Objects.equals(PaiementAEffectuer, location.PaiementAEffectuer) && Objects.equals(paiementAJour, location.paiementAJour) && Objects.equals(Locataire, location.Locataire);
+        return Objects.equals(DateFinBail, location.DateFinBail) &&
+                Objects.equals(DateDernierLoyer, location.DateDernierLoyer) &&
+                Objects.equals(PaiementAEffectuer, location.PaiementAEffectuer) &&
+                Objects.equals(paiementAJour, location.paiementAJour) &&
+                Objects.equals(Locataire, location.Locataire);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), DateFinBail, DateDernierLoyer, PaiementAEffectuer, paiementAJour, Locataire);
+        return Objects.hash(super.hashCode(), DateFinBail, DateDernierLoyer, PaiementAEffectuer,
+                paiementAJour, Locataire);
     }
 
     @Override

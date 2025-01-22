@@ -30,7 +30,7 @@ public class ProtectionJuridique {
     }
 
     public Boolean getPJActifON() {
-        return PJActifON;
+        return this.PJActifON;
     }
 
     public void setPJActifON(Boolean PJActifON) {
@@ -65,7 +65,6 @@ public class ProtectionJuridique {
         ProtectionJuridique protectionJuridiquePrec = null;
         try {
             protectionJuridiquePrec = daoProtectionJuridique.findById(new RequeteSelectProtectionJuridiqueById(), this.getIDProtectionJuridiquePrecedente());
-            return protectionJuridiquePrec;
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -80,12 +79,18 @@ public class ProtectionJuridique {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         ProtectionJuridique that = (ProtectionJuridique) o;
-        return Objects.equals(IDProtectionJuridique, that.IDProtectionJuridique) && Objects.equals(ValeurProtectionJuridique, that.ValeurProtectionJuridique) && Objects.equals(nbProtectionJuridique, that.nbProtectionJuridique) && Objects.equals(DatePJ, that.DatePJ)  && Objects.equals(PJActifON, that.PJActifON) && Objects.equals(IDProtectionJuridiquePrecedente, that.IDProtectionJuridiquePrecedente);
+        return Objects.equals(IDProtectionJuridique, that.IDProtectionJuridique) &&
+                Objects.equals(ValeurProtectionJuridique, that.ValeurProtectionJuridique) &&
+                Objects.equals(nbProtectionJuridique, that.nbProtectionJuridique) &&
+                Objects.equals(DatePJ, that.DatePJ) &&
+                Objects.equals(PJActifON, that.PJActifON) &&
+                Objects.equals(IDProtectionJuridiquePrecedente, that.IDProtectionJuridiquePrecedente);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(IDProtectionJuridique, ValeurProtectionJuridique, nbProtectionJuridique, DatePJ, augmentationProtectionJuridique, PJActifON, IDProtectionJuridiquePrecedente);
+        return Objects.hash(IDProtectionJuridique, ValeurProtectionJuridique, nbProtectionJuridique,
+                DatePJ, augmentationProtectionJuridique, PJActifON, IDProtectionJuridiquePrecedente);
     }
 
     @Override

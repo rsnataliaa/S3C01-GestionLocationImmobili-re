@@ -33,6 +33,7 @@ public class CictOracleDataSource extends OracleDataSource {
         }
     }
 
+//    // Variante pour la connexion à la BD locale
 //    public static Connection getConnectionBD() {
 //        if (connection == null) {
 //            try {

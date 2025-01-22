@@ -69,23 +69,23 @@ public class Bien {
     }
 
     public void setNumeroFiscal(String numeroFiscal) {
-        NumeroFiscal = numeroFiscal;
+        this.NumeroFiscal = numeroFiscal;
     }
 
     public void setSurface(Float surface) {
-        Surface = surface;
+        this.Surface = surface;
     }
 
     public void setStatutBien(String statutBien) {
-        StatutBien = statutBien;
+        this.StatutBien = statutBien;
     }
 
     public void setComplementAdresse(String complementAdresse) {
-        ComplementAdresse = complementAdresse;
+        this.ComplementAdresse = complementAdresse;
     }
 
     public void setBatiment(modele.Batiment batiment) {
-        Batiment = batiment;
+        this.Batiment = batiment;
     }
 
     public void setIDBienAssocie(String IDBienAssocie) {
@@ -95,7 +95,13 @@ public class Bien {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Bien bien)) return false;
-        return Float.compare(Surface, bien.Surface) == 0 && Objects.equals(IDBien, bien.IDBien) && Objects.equals(NumeroFiscal, bien.NumeroFiscal) && Objects.equals(StatutBien, bien.StatutBien) && Objects.equals(ComplementAdresse, bien.ComplementAdresse) && this.getBatiment().equals(bien.getBatiment()) && Objects.equals(IDBienAssocie, bien.IDBienAssocie);
+        return Float.compare(Surface, bien.Surface) == 0 &&
+                Objects.equals(IDBien, bien.IDBien) &&
+                Objects.equals(NumeroFiscal, bien.NumeroFiscal) &&
+                Objects.equals(StatutBien, bien.StatutBien) &&
+                Objects.equals(ComplementAdresse, bien.ComplementAdresse) &&
+                this.getBatiment().equals(bien.getBatiment()) &&
+                Objects.equals(IDBienAssocie, bien.IDBienAssocie);
     }
 
     @Override

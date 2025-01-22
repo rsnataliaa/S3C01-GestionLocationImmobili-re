@@ -155,7 +155,11 @@ public class ChargeBatiment {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.IDChargeBatiment, this.AnneeCharge, this.FrequenceChargeElec, this.MontantElectricite, this.TotalCotisationTaxeFonciere, this.MontantOrdureMenagere, this.MontantADeclarer, this.Pourcentage, this.MontantEntretien, this.FrequenceChargeEau, this.eauConsommation, this.eauTotalFacture, this.eauMontantBaseCompteur, this.eauPrixMoyenConsommation, this.Batiment);
+        return Objects.hash(this.IDChargeBatiment, this.AnneeCharge, this.FrequenceChargeElec,
+                this.MontantElectricite, this.TotalCotisationTaxeFonciere, this.MontantOrdureMenagere,
+                this.MontantADeclarer, this.Pourcentage, this.MontantEntretien, this.FrequenceChargeEau,
+                this.eauConsommation, this.eauTotalFacture, this.eauMontantBaseCompteur,
+                this.eauPrixMoyenConsommation, this.Batiment);
     }
 
     @Override

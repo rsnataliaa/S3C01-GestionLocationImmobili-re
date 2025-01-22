@@ -26,7 +26,7 @@ public class Assurance {
         this.numContrat = nContrat;
         this.Prime = prime;
         this.quotiteJurisprudence = quotiteJurisprudence;
-        assuranceActifON = false;
+        this.assuranceActifON = false;
         this.montantQuotite = null;
         this.total = null;
         this.augmentationTotale = null;
@@ -39,49 +39,50 @@ public class Assurance {
 
 
     public String getNumContrat() {
-        return numContrat;
+        return this.numContrat;
     }
 
     public Float getPrime() {
-        return Prime;
+        return this.Prime;
     }
 
     public Float getQuotiteJurisprudence() {
-        return quotiteJurisprudence;
+        return this.quotiteJurisprudence;
     }
 
     public Float getMontantQuotite() {
-        return montantQuotite;
+        return this.montantQuotite;
     }
 
     public Float getTotal() {
-        return total;
+        return this.total;
     }
 
     public Float getAugmentationTotal() {
-        return augmentationTotale;
+        return this.augmentationTotale;
     }
 
     public String getDateContrat() {
-        return dateContrat;
+        return this.dateContrat;
     }
 
     public ProtectionJuridique getProtectionJuridique() {
-        return ProtectionJuridique;
+        return this.ProtectionJuridique;
     }
 
     public Batiment getBatiment() {
-        return Batiment;
+        return this.Batiment;
     }
 
     public String getNumAssurancePrec() {
-        return numAssurancePrec;
+        return this.numAssurancePrec;
     }
+
     public Assurance getAssurancePrec() {
         Assurance assurancePrec = null;
         try {
             assurancePrec = daoAssurance.findById(new RequeteSelectAssuranceById(), this.numAssurancePrec);
-        }catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return assurancePrec;
@@ -99,12 +100,8 @@ public class Assurance {
         this.augmentationTotale = augmentationTotale;
     }
 
-    public void setNumContrat(String numContrat) {
-        this.numContrat = numContrat;
-    }
-
     public void setPrime(Float prime) {
-        Prime = prime;
+        this.Prime = prime;
     }
 
     public void setQuotiteJurisprudence(Float quotiteJurisprudence) {
@@ -112,14 +109,15 @@ public class Assurance {
     }
 
     public Boolean getAssuranceActifON() {
-        return assuranceActifON;
+        return this.assuranceActifON;
     }
+
     public void setAssuranceActifON(Boolean assuranceActifON) {
         this.assuranceActifON = assuranceActifON;
     }
 
     public Float getAugmentationTotale() {
-        return augmentationTotale;
+        return this.augmentationTotale;
     }
 
     public void setDateContrat(String dateContrat) {
@@ -127,11 +125,11 @@ public class Assurance {
     }
 
     public void setProtectionJuridique(modele.ProtectionJuridique protectionJuridique) {
-        ProtectionJuridique = protectionJuridique;
+        this.ProtectionJuridique = protectionJuridique;
     }
 
     public void setBatiment(modele.Batiment batiment) {
-        Batiment = batiment;
+        this.Batiment = batiment;
     }
 
     public void setNumAssurancePrec(String numAssurancePrec) {
@@ -142,7 +140,14 @@ public class Assurance {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Assurance assurance = (Assurance) o;
-        return Objects.equals(numContrat, assurance.numContrat) && Objects.equals(Prime, assurance.Prime) && Objects.equals(quotiteJurisprudence, assurance.quotiteJurisprudence) && Objects.equals(assuranceActifON, assurance.assuranceActifON) && Objects.equals(dateContrat, assurance.dateContrat) && Objects.equals(ProtectionJuridique, assurance.ProtectionJuridique) && Objects.equals(Batiment, assurance.Batiment) && Objects.equals(numAssurancePrec, assurance.numAssurancePrec);
+        return Objects.equals(numContrat, assurance.numContrat) &&
+                Objects.equals(Prime, assurance.Prime) &&
+                Objects.equals(quotiteJurisprudence, assurance.quotiteJurisprudence) &&
+                Objects.equals(assuranceActifON, assurance.assuranceActifON) &&
+                Objects.equals(dateContrat, assurance.dateContrat) &&
+                Objects.equals(ProtectionJuridique, assurance.ProtectionJuridique) &&
+                Objects.equals(Batiment, assurance.Batiment) &&
+                Objects.equals(numAssurancePrec, assurance.numAssurancePrec);
     }
 
     @Override
@@ -165,6 +170,8 @@ public class Assurance {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.numContrat, this.Prime, this.quotiteJurisprudence, this.montantQuotite, this.total, this.augmentationTotale, this.dateContrat, this.ProtectionJuridique, this.Batiment, this.numAssurancePrec);
+        return Objects.hash(this.numContrat, this.Prime, this.quotiteJurisprudence, this.montantQuotite,
+                this.total, this.augmentationTotale, this.dateContrat, this.ProtectionJuridique,
+                this.Batiment, this.numAssurancePrec);
     }
 }
